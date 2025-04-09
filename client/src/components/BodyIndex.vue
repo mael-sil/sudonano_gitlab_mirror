@@ -26,8 +26,6 @@
 
 <style scoped>
 
-#body{
-  background-color: black;
-}
+
 
 </style>
