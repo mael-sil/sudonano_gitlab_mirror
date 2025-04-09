@@ -1,19 +1,14 @@
-<script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
-import Body from './components/BodyIndex.vue'
-import Header from './components/HeaderIndex.vue'
+<script setup>
+
 </script>
 
 <template>
-  <header>
-      <Header/>
-  </header>
-  <body>
-    <Body/>
-  </body>
-
-
+  <div id="app">
+    <router-view />
+  </div>
 </template>
+
+
 
 <style scoped>
 
