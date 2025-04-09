@@ -2,6 +2,8 @@
 import { ref } from 'vue';
 import Connexion from '../components/Connexion.vue'
 import Inscription from '../components/Inscription.vue'
+import HautPage from '../components/HautPage.vue';
+import PiedPage from '../components/PiedPage.vue';
 
 const page = ref<boolean>(true);
 
@@ -21,6 +23,8 @@ function changeForm(event: Event): void {
 </script>
 
 <template>
+
+    <HautPage/>
     <main>
         <nav>
             <p  id="onglet-connexion" @click="changeForm">Connexion</p>
@@ -33,6 +37,8 @@ function changeForm(event: Event): void {
 
 
     </main>
+
+    <PiedPage/>
 
 
 </template>
