@@ -1,14 +1,14 @@
-<script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
+<script setup>
+
 </script>
 
 <template>
-  <header>
-      <HelloWorld msg="You did it!" />
-  </header>
-
-
+  <div id="app">
+    <router-view />
+  </div>
 </template>
+
+
 
 <style scoped>
 
