@@ -1,11 +1,16 @@
 <script setup lang="ts">
 import HelloWorld from './components/HelloWorld.vue'
+import Body from './components/BodyIndex.vue'
+import Header from './components/HeaderIndex.vue'
 </script>
 
 <template>
   <header>
-      <HelloWorld msg="You did it!" />
+      <Header/>
   </header>
+  <body>
+    <Body/>
+  </body>
 
 
 </template>
