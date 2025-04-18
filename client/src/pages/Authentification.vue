@@ -16,7 +16,7 @@ function changeForm(event: Event): void {
     if (element.id === 'onglet-inscription') {
         page.value = false;
     }
-    
+
 }
 
 
@@ -24,11 +24,11 @@ function changeForm(event: Event): void {
 
 <template>
 
-    <HautPage/>
+    <HautPage />
     <main>
         <nav>
-            <p  id="onglet-connexion" @click="changeForm">Connexion</p>
-            <p  id="onglet-inscription" @click="changeForm"  >Inscription</p>
+            <p id="onglet-connexion" @click="changeForm" :class="{ active: page }">Connexion</p>
+            <p id="onglet-inscription" @click="changeForm" :class="{ active: !page }">Inscription</p>
         </nav>
         <div id="formulaire">
             <Connexion v-if="page" />
@@ -38,7 +38,7 @@ function changeForm(event: Event): void {
 
     </main>
 
-    <PiedPage/>
+    <PiedPage />
 
 
 </template>
@@ -81,7 +81,7 @@ nav {
 }
 
 nav p {
-    margin: 2rem 8rem;
+    margin: 2rem 4.5vw 2rem 4.5vw;
     color: white;
 
     font-size: 1.5rem;
@@ -93,7 +93,7 @@ nav p {
     background-color: #4D022E;
     color: white;
 
-    width: 40rem;
+    width: 40vw;
     padding: 1rem 1rem;
     margin-bottom: 6rem;
 
@@ -112,8 +112,6 @@ h3 {
 button {
     margin-top: 2.5rem;
     padding: 0.5rem 5rem;
-
-
 }
 
 button,
@@ -133,5 +131,30 @@ input {
 
 label {
     margin-bottom: 0.5rem;
+}
+
+
+.active {
+    text-decoration: underline;
+    outline-color: #4D022E;
+
+    text-shadow:
+        -1px -1px 0 #974575,
+        1px -1px 0 #974575,
+        -1px 1px 0 #974575,
+        1px 1px 0 #974575;
+}
+
+@media (max-width: 800px) {
+    #formulaire {
+
+        width: auto;
+
+        input {
+            padding: 0.5rem 3.5rem;
+
+        }
+
+    }
 }
 </style>
