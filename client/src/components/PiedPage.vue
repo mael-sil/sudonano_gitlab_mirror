@@ -17,12 +17,12 @@
 <style scoped>
 .pied {
   display: flex;
-  background-image: url('/fond.jpg');
+  background-image: linear-gradient(to top, rgba(0, 0, 0, 0) 70%, black 100%),url('/fond.jpg');
   background-size: cover;
   color: white;
   height: 20rem;
   justify-content: space-between;
-  padding-left: 80px;
+  padding: 0rem 2rem;
 }
 
 .content {
