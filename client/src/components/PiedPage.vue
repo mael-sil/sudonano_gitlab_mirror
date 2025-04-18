@@ -53,4 +53,34 @@ img {
   width: 30px;
   height: 30px;
 }
+@media (max-width: 341px), (min-width: 341px) and (max-width:341) {
+    .pied {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 7.5rem;
+      padding-left: 0;
+    }
+    .content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      height: auto;
+      width: auto;
+    }
+    .caption {
+      margin: 0;
+      text-align: center;
+    }
+    .icons {
+      display: flex;
+      flex-direction: row;
+      margin-bottom: 0;
+      gap: 10px;
+      height: auto;
+      width: auto;
+    }
+}
 </style>

@@ -5,7 +5,7 @@
 </script>
 
 <template>
-  <div class='pied'>
+  <div class='haut'>
     <div class="content">
       <h1 class="caption">SudoNano</h1>
       <div>
@@ -18,7 +18,7 @@
 </template>
 
 <style scoped>
-.pied {
+.haut {
   display: flex;
   background-image: url('/fond.jpg');
   background-size: cover;
@@ -49,5 +49,25 @@ img{
   width: 90px;
   padding-right: 1rem;
 }
+ @media (max-width: 341px), (min-width: 341px) and (max-width:341)
+  {
+    .haut{
+      display: flex;
+      align-items: center;
+      height: 7.5rem;
+    }
+    .content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-left: 35px;
+      height: 50%;
+      width: 50%;
+
+    }
+    .caption {
+      margin: 0;
+    }
+  }
 
 </style>
