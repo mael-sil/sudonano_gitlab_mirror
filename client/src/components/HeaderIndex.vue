@@ -26,13 +26,13 @@
 
 
 #header{
+
   display: flex;
   flex-direction: column;
   align-items: center;
   background-image: url("/fond.jpg");
   background-size: cover;
   color: white;
-  height: 50vh;
   font-family: 'Inter', sans-serif; /* Applique la police Inter */
 }
 
@@ -43,7 +43,7 @@
 
 img{
   margin-left: 2rem;
-  width: 90px;
+  width: 10rem;
 }
 
 h1{
@@ -66,7 +66,9 @@ button{
   border-radius: 5px;
   padding: 1rem;
   font-size: large;
-  margin-top: 2rem;
+  margin-bottom: 1rem;
+
+
 
 }
 
