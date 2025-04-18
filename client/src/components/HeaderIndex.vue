@@ -30,6 +30,7 @@
   flex-direction: column;
   align-items: center;
   background-image: url("/fond.jpg");
+  background-size: cover;
   color: white;
   height: 50vh;
   font-family: 'Inter', sans-serif; /* Applique la police Inter */
