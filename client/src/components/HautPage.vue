@@ -8,9 +8,9 @@
   <div class='haut'>
     <div class="content">
       <h1 class="caption">SudoNano</h1>
-      <div class="bouton">
+      <div>
         <slot>
-          <img src='/Items.png'>
+          <img src="/alien.png" alt="alien"/>
         </slot>
       </div>
     </div>
@@ -65,5 +65,11 @@
       margin: 0;
     }
   }
+
+
+img{
+  width: 90px;
+  padding-right: 1rem;
+}
 
 </style>

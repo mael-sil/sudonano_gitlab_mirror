@@ -10,7 +10,7 @@
 
     <div class="titre">
     <h1> SudoNano </h1>
-    <img src="/Items.png" alt="alien"/>
+    <img src="/alien.png" alt="alien"/>
     </div>
    <p>Sauras-tu résoudre la grille avant tes adversaires tout en évitant leurs pièges ? </p>
 
