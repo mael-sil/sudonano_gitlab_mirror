@@ -18,6 +18,7 @@
 .pied {
   display: flex;
   background-image: url('/fond.jpg');
+  background-size: cover;
   color: white;
   height: 20rem;
   justify-content: space-between;
