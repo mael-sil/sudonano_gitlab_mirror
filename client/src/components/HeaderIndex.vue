@@ -60,6 +60,9 @@ p:first-of-type{
   margin-left: 1.5rem;
 }
 
+p{
+  font-size: 1.3rem;
+}
 h2{
 font-weight: lighter;
 }
