@@ -30,11 +30,16 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-image: url("/fond.jpg");
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 70%, black 100%),url("/fond.jpg");
   background-size: cover;
   color: white;
   font-family: 'Inter', sans-serif; /* Applique la police Inter */
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
 }
+
+
 
 .titre{
   display: flex;
@@ -55,6 +60,9 @@ p:first-of-type{
   margin-left: 1.5rem;
 }
 
+p{
+  font-size: 1.3rem;
+}
 h2{
 font-weight: lighter;
 }
@@ -66,9 +74,7 @@ button{
   border-radius: 5px;
   padding: 1rem;
   font-size: large;
-  margin-bottom: 1rem;
-
-
+  margin-bottom: 5rem;
 
 }
 
