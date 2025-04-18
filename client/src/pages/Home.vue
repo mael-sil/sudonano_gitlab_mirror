@@ -23,4 +23,6 @@ import Footer from '../components/PiedPage.vue'
 
 <style scoped>
 
+
+
 </style>
