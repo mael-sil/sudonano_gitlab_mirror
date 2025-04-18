@@ -45,10 +45,6 @@
   align-items: center;
 }
 
-img{
-  width: 90px;
-  padding-right: 1rem;
-}
  @media (max-width: 341px), (min-width: 341px) and (max-width:341)
   {
     .haut{
@@ -69,5 +65,11 @@ img{
       margin: 0;
     }
   }
+
+
+img{
+  width: 90px;
+  padding-right: 1rem;
+}
 
 </style>
