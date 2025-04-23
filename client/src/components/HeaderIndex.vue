@@ -75,7 +75,9 @@ button{
   padding: 1rem;
   font-size: large;
   margin-bottom: 5rem;
-
+  transition: all 0.5s ease;
 }
-
+#play:hover {
+  transform: scale(1.2);
+}
 </style>

@@ -40,7 +40,6 @@
 
 .icons {
   display: flex;
-  flex-direction: row;
   align-items: flex-end;
   margin-bottom: 30px;
   gap: 10px;
@@ -58,8 +57,7 @@ img {
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 7.5rem;
-      padding-left: 0;
+      background-size: cover;
     }
     .content {
       display: flex;
@@ -67,8 +65,6 @@ img {
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      height: auto;
-      width: auto;
     }
     .caption {
       margin: 0;

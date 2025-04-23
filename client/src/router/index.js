@@ -1,10 +1,12 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import Home from '../pages/Home.vue'
 import Authentification from '../pages/Authentification.vue'
+import Dashboard from '../pages/Dashboard.vue'
 
 const routes = [
   { path: '/', component: Home },
   { path: '/authentification', component: Authentification },
+  {path: '/dashboard', component: Dashboard },
 
 ]
 

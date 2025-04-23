@@ -8,7 +8,7 @@
   <div class='haut'>
     <div class="content">
       <h1 class="caption">SudoNano</h1>
-      <div>
+      <div class="modif">
         <slot>
           <img src="/alien.png" alt="alien"/>
         </slot>
@@ -44,11 +44,14 @@
   display: flex;
   align-items: center;
 }
-
+.modif{
+  align-self: center;
+}
  @media (max-width: 341px), (min-width: 341px) and (max-width:341)
   {
     .haut{
       display: flex;
+      justify-content: center;
       align-items: center;
       height: 7.5rem;
     }
