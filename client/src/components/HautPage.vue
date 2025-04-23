@@ -20,12 +20,12 @@
 <style scoped>
 .haut {
   display: flex;
-  background-image: url('/fond.jpg');
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 70%, black 100%),url('/fond.jpg');
   background-size: cover;
   color: white;
   height: 10rem;
   justify-content: space-between;
-  padding-left: 80px;
+  padding: 0px 2rem;
 }
 
 .content {
