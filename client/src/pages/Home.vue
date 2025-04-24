@@ -6,9 +6,9 @@ import Footer from '../components/PiedPage.vue'
 </script>
 
 <template>
-  <header>
+
       <Header/>
-  </header>
+
 
   <main>
 
@@ -40,9 +40,9 @@ import Footer from '../components/PiedPage.vue'
 
   </main>
 
-  <footer>
+
     <Footer/>
-  </footer>
+
 
 
 </template>
