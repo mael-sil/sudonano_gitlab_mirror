@@ -14,7 +14,7 @@ import PiedPage from '../components/PiedPage.vue';
   <main>
     <div id="body">
       <div class="perso">
-        <img src='/test.png' alt="test">
+        <img src='/avatar1.png' alt="test">
         <p class="mess"> Bienvenue !</p>
         <p>Statistiques <br /><br />
          Victoires Solo: <br />
@@ -56,6 +56,7 @@ import PiedPage from '../components/PiedPage.vue';
   background-color: purple;
   color: white;
   border: none;
+  margin-bottom: 2rem ;
   height: 3rem;
   font-size: 1.2rem;
   transition: all 0.5s ease;
