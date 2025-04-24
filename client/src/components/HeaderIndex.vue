@@ -1,4 +1,11 @@
 <script setup lang="ts">
+import Connexion from './Connexion.vue';
+
+function connexion(event : Event): void{
+  event.preventDefault();
+  window.location.href= "./authentification"
+}
+
 
 </script>
 
@@ -15,7 +22,7 @@
    <p>Sauras-tu résoudre la grille avant tes adversaires tout en évitant leurs pièges ? </p>
 
    <form>
-     <button name="play" id="play"> PLAY GAME </button>
+     <button name="play" id="play" @click="connexion"> PLAY GAME </button>
    </form>
 
   </div>
@@ -33,17 +40,18 @@
   background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 70%, black 100%),url("/fond.jpg");
   background-size: cover;
   color: white;
-  font-family: 'Inter', sans-serif; /* Applique la police Inter */
+  font-family: 'Inter', sans-serif;
   justify-content: center;
   text-align: center;
   padding: 2rem;
+  text-shadow: 5px 5px 5px black;
 }
 
 
 
 .titre{
   display: flex;
-  align-items: center; /* Aligne l'image et le titre verticalement */
+  align-items: center;
 }
 
 img{
@@ -58,13 +66,13 @@ h1{
 p:first-of-type{
   align-self: flex-start ;
   margin-left: 1.5rem;
+  color: white;
 }
 
 p{
   font-size: 1.3rem;
-}
-h2{
-font-weight: lighter;
+  color: #e0e0e0;
+  font-weight: bold;
 }
 
 button{
@@ -72,6 +80,7 @@ button{
   color: white;
   border: 0;
   border-radius: 5px;
+  border: 2px solid white;
   padding: 1rem;
   font-size: large;
   margin-bottom: 5rem;
@@ -80,4 +89,29 @@ button{
 #play:hover {
   transform: scale(1.2);
 }
+
+
+@media (max-width: 800px)
+  {
+    #header{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1rem;
+
+    }
+
+    h1{
+      font-size: 10vw;
+    }
+
+
+    p{
+      font-size: 0.6rem;
+    }
+
+    img{
+      width: 8vh;;
+    }
+  }
 </style>
