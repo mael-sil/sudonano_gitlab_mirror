@@ -1,0 +1,95 @@
+<script setup lang="ts">
+import { ref } from 'vue';
+
+const emit = defineEmits(['close','createSalon','joinSalon'])
+const salonCode = ref('')
+const handleCreateSalon = () =>{
+  emit('createSalon')
+  emit('close')
+}
+const handleSubmit = () => {
+  if (salonCode.value.length === 6) {
+    emit('close')
+    emit('joinSalon', salonCode.value)
+  }
+}
+</script>
+
+<template>
+  <div class="choixNb" v-bind="$attrs">
+    <button class="close-btn" @click="emit('close')">×</button>
+  <div class="titre">
+    <p>Rejoindre le salon avec le code</p>
+    <form @submit.prevent="handleSubmit">
+    <input
+      v-model="salonCode"
+      class="inp1"
+      name="codeSalon"
+      type="text"
+      placeholder="Entrez le code du salon"
+      maxlength="6"
+      pattern="[A-Za-z0-9]+"
+      required
+    >
+        <button type="submit" class="submit-btn">Rejoindre</button>
+      </form>
+  </div>
+  <div class="else">
+    <p class="else1">OU</p>
+    <button class="buttonCreate" @click="handleCreateSalon"> Créer un salon </button>
+  </div>
+</div>
+</template>
+
+<style scoped>
+.choixNb{
+  display: flex;
+  flex-direction: column;
+
+}
+.titre{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: white;
+  font-size: 1.5rem;
+}
+.else1{
+  display: flex;
+  justify-content: center;
+  color: white;
+  font-size: 1.5rem;
+}
+.else{
+  display: flex;
+  flex-direction: column;
+}
+.buttonCreate , .submit-btn{
+  background-color: purple;
+  color: white;
+  border: none;
+  height: 4rem;
+  width: auto;
+  font-size: 1.2rem;
+  transition: all 0.5s ease;
+}
+.buttonCreate:hover, .submit-btn:hover {
+  background-color: #6c157e;
+}
+.close-btn {
+  position: absolute;
+  top: -3.5rem;
+  right: -4.5rem;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 3rem;
+  cursor: pointer;
+}
+.inp1 {
+  font-size: 1.2rem;
+  border-radius: 4px;
+  text-align: center;
+}
+
+</style>
