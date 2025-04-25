@@ -85,6 +85,7 @@ const toggleOverlay = (type?: string, code?: string) => {
   background-color: purple;
   color: white;
   border: none;
+  margin-bottom: 2rem ;
   height: 3rem;
   font-size: 1.2rem;
   transition: all 0.5s ease;
