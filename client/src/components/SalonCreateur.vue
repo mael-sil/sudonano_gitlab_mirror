@@ -10,7 +10,14 @@
     { id: 1, name: 'Pierre Pliff',iconPath:'/test.png'},
     { id: 2, name: 'Slalom dd',iconPath:'/test2.png'},
   ])
-  const emit = defineEmits(['close'])
+
+  const emit = defineEmits<{
+  close:[]
+}>()
+
+
+
+
 </script>
 
 <template>
@@ -31,7 +38,7 @@
       </div>
     </div>
     <div class="boutons">
-      <button class="begin">Commencer la partie</button>
+      <button class="begin" >Commencer la partie</button>
       <button class="quit" @click="emit('close')">Fermer le salon</button>
     </div>
   </div>

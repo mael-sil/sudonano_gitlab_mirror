@@ -1,29 +1,47 @@
-<script setup>
+<script setup lang="ts">
 import Header from '../components/HautPage.vue'
 import Footer from '../components/PiedPage.vue'
-import Grille from '../components/Grille.vue'
-import Clavier from '../components/Clavier.vue';
-import Classement from '../components/Classement.vue';
+import Grille from '@/components/Grille.vue'
+import ClavierMulti from '@/components/ClavierMulitjoueur.vue';
+import Classement from '@/components/Classement.vue';
+import ClavierSolo from '@/components/ClavierSolo.vue'
+import Abandon from '@/components/Abandon.vue';
+
+import {ref} from 'vue'
+
+const props = defineProps({
+  typejeu :
+  {type: String,
+  default: "solo"}
+});
+
+console.log("Valeur de typejeu :", props.typejeu);
+
+const showOverlay = ref(false);
+
+
 </script>
 
 <template>
 
     <Header>
 
-      <button class="abandonner"> J'abandonne </button>
-
+      <button class="abandonner" @click="showOverlay = true"> J'abandonne </button>
+      <Abandon :visible="showOverlay" @close="showOverlay=false"></Abandon>
     </Header>
 
     <main>
-      <div id="grille">
+      <div id="grille" :class="{ solo: props.typejeu !== 'multiplayer' }">
       <Grille/>
       </div>
       <div id="clavier">
 
-        <Clavier/>
+        <ClavierMulti v-if="props.typejeu === 'multiplayer'"/>
+        <ClavierSolo v-else/>
+
       </div>
-      <div id="classement">
-      <Classement/>
+      <div id="classement" v-if="typejeu === 'multiplayer'">
+      <Classement  />
       </div>
     </main>
 
@@ -44,12 +62,13 @@ main{
   overflow-x: hidden;
 }
 
-
-
 #grille{
   grid-column: 1/3;
   grid-row: 1/3;
   padding-left: 2rem;
+}
+#grille.solo {
+  margin-left: 10rem; /* Décale la grille vers la droite */
 }
 
 #clavier{
@@ -58,13 +77,13 @@ main{
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 10rem;
+  margin-top: 8rem;
 }
 
 #classement{
   margin-top: 5rem;
   margin-left: 2rem;
-  border: 4px solid purple;
+
   grid-column: 4/6;
   grid-row: 1/3;
 }
@@ -79,6 +98,9 @@ main{
   font-size: 1.2rem;
   transition: all 0.5s ease;
 }
+.abandonner:hover {
+  transform: scale(1.2);
+}
 
 
 @media (max-width: 800px) {
@@ -90,56 +112,37 @@ main{
       width: 100%;
     }
 
-
-    /* Adapte la disposition principale */
     main {
         display: flex;
         flex-direction: column;
         align-items: center;
+        justify-content: center;
         gap: 2rem;
     }
 
-    /* Réduction de la grille */
+
     #grille {
         padding-left: 0;
-        width: 80vw; /* Adapte la largeur de la grille */
-        align-self: center;
+    }
+    #grille.solo {
+        margin-left: 0;
     }
 
-    /* Ajustement du clavier */
     #clavier {
-        width: 10vw;
-        margin-top: 2rem;
+        width: 7vw;
+        margin-top: 0.5rem;
         align-items: center;
+        display: flex;
+        flex-direction: column-reverse;
     }
 
-    /* Classement en une colonne */
+
     #classement {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        width: 90%;
+        width: 80%;
         margin: 2rem auto;
     }
 
-    /* Boutons "Malus" et "Bonus" ajustés */
-    .multijoueur {
-        flex-direction: column;
-        gap: 0.5rem;
-        align-items: center;
-    }
 
-    .malus, .bonus {
-        width: 100%; /* Prend toute la largeur disponible */
-    }
-
-    /* Ajustement des boutons du clavier */
-    button {
-        width: 3rem;
-        height: 3rem;
-
-}
 }
 
 

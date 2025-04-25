@@ -1,4 +1,9 @@
-<script setup>
+<script setup lang="ts">
+
+import { ref } from 'vue';
+
+const typejeu = ref<string>('solo');
+
 
 </script>
 
@@ -6,7 +11,7 @@
 
 <div id="titre">
   <h2>Progression : 20%</h2>
-  <h2>10 Pts</h2>
+  <h2  v-if="typejeu === 'multiplayer'">10 Pts</h2>
 </div>
 
 
@@ -87,15 +92,11 @@
 
 @media (max-width: 800px) {
     .sudoku {
-        width: 80vw; /* Adapte la largeur à l'écran */
-        max-width: 400px; /* Taille maximale plus petite */
+        width: 80vw;
+        max-width: 400px;
         align-items: center;
     }
 
-    .sudoku td {
-        width: 30px;
-        height: 30px;
-    }
 
     #titre{
       justify-content: flex-start;
