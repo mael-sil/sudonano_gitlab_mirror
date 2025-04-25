@@ -1,98 +1,41 @@
+<script setup lang="ts">
+import { ref } from 'vue';
 
-<script setup>
+const joueurs = ref([
+  { id: 1, img:"/avatar1.png", nom: "Pierre Pliff", score: 52 },
+  { id: 2, img:"/avatar2.png", nom: "Slalom dd", score: 31 },
+  { id: 3, img:"/avatar3.png", nom: "Petit Pois", score: 10},
+  { id: 4, img:"/avatar4.png", nom: "Infierno", score: 0 },
+  { id: 5, img:"/avatar5.png", nom: "Hater du 69", score: 0 },
+  { id: 6, img:"/avatar6.png", nom: "Amandine du 38", score: 0},
+  { id: 7, img:"/avatar7.png", nom: "Feu rouge du 42", score: 0 },
+  { id: 8, img:"/avatar8.png", nom: "Solange", score: 0 },
+]);
+
 
 </script>
 
 <template>
 
-
+<div id="all">
 <h2>
   Classement
 </h2>
 
 <div id="classement">
-  <div class="column">
-    <div class="participant">
+
+    <div class="participant" v-for="p in joueurs" :key="p.id">
     <div class="avatar">
-    <img src='/avatar1.png' alt="test" />
+    <img :src="p.img" alt="test" />
     </div>
     <p> 1er  </p>
-    <p> Pierre Pliff  </p>
-    <p> 52 % </p>
+    <p> {{ p.nom }} </p>
+    <p> {{ p.score }} % </p>
     </div>
 
 
-    <div class="participant">
-    <div class="avatar">
-    <img src='/avatar2.png' alt="test" />
-    </div>
-    <p> 2ème  </p>
-    <p> Slalom dd  </p>
-    <p> 31 % </p>
-    </div>
 
-    <div class="participant">
-    <div class="avatar">
-    <img src='/avatar3.png' alt="test" />
-    </div>
-    <p> 3ème  </p>
-    <p> Petit Pois  </p>
-    <p> 10 % </p>
-    </div>
-
-    <div class="participant">
-    <div class="avatar">
-    <img src='/avatar4.png' alt="test" />
-    </div>
-    <p> 4ème  </p>
-    <p> Infierno  </p>
-    <p> 0 % </p>
-    </div>
-  </div>
-
-  <div class="column">
-    <div class="participant">
-    <div class="avatar">
-    <img src='/avatar5.png' alt="test" />
-    </div>
-    <p> 5ème  </p>
-    <p> Hater du 69  </p>
-    <p> 0 % </p>
-    </div>
-
-
-    <div class="participant">
-    <div class="avatar">
-    <img src='/avatar6.png' alt="test" />
-    </div>
-    <p> 6ème  </p>
-    <p>Amandine du 38 </p>
-    <p> 0 % </p>
-    </div>
-
-    <div class="participant">
-    <div class="avatar">
-    <img src='/avatar7.png' alt="test" />
-    </div>
-    <p> 7ème  </p>
-    <p>Feu rouge du 42 </p>
-    <p> 0 % </p>
-    </div>
-
-    <div class="participant">
-    <div class="avatar">
-    <img src='/avatar8.png' alt="test" />
-    </div>
-    <p> 8ème  </p>
-    <p> Solange </p>
-    <p> 0 % </p>
-    </div>
-
-
-  </div>
-
-
-
+</div>
 
 </div>
 
@@ -101,7 +44,9 @@
 
 
 <style scoped>
-
+#all{
+  border: 4px solid purple;
+}
 
 h2{
   color: white;
@@ -110,7 +55,6 @@ h2{
 #classement{
   display: grid;
   grid-template-columns: 1fr 1fr;
-
   gap: 1rem;
   color: white;
   justify-content: center;
@@ -156,7 +100,6 @@ img{
 }
 
 
-
 p:nth-child(2) {
   grid-row: 1/2;
   grid-column: 3/4;
@@ -171,7 +114,20 @@ p:nth-child(3) {
 p:nth-child(4) {
   grid-row: 1/2;
   grid-column: 4/5;
+  text-shadow: 0 0 10px rgba(255, 0, 255, 0.6);
 }
 
 
+@media (max-width: 800px) {
+
+h2{
+text-align: center;
+}
+#classement{
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+}
 </style>
