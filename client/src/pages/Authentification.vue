@@ -45,8 +45,22 @@ function changeForm(event: Event): void {
 
 
 <style>
+
+.errorField{
+  padding: 0rem 1rem;
+  margin: 0.5rem 0rem;
+}
+
+.error {
+    visibility: visible;
+    color: white;
+
+    background-color: red;
+    border-radius: 0.4rem;
+}
+
 .hidden {
-    display: none;
+  visibility: hidden;
 }
 
 .field {
@@ -110,7 +124,7 @@ h3 {
 }
 
 button {
-    margin-top: 2.5rem;
+    margin-top: 1rem;
     padding: 0.5rem 5rem;
 }
 
