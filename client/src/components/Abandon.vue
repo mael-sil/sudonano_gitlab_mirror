@@ -72,6 +72,7 @@ function quitter(){
   border: none;
   padding: 0.5rem 1rem;
   transition: all 0.5s ease;
+  cursor: pointer;
 }
 .fermer:hover, .quitter:hover {
   transform: scale(1.2);

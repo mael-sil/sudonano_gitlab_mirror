@@ -82,6 +82,7 @@ const toggleOverlay = (type?: string, code?: string) => {
 }
 
 .deco {
+  cursor: pointer;
   background-color: purple;
   color: white;
   border: none;

@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import { useRouter } from 'vue-router';
 const emit = defineEmits(['toggle-overlay'])
+const router = useRouter();
 function solo(event : Event): void{
-  event.preventDefault();
-  window.location.href= "/game";
+  router.push('/game');
 }
 </script>
 
@@ -37,6 +38,7 @@ function solo(event : Event): void{
   padding: 2rem;
 }
 .join {
+  cursor: pointer;
   background-color: purple;
   color: white;
   border: none;

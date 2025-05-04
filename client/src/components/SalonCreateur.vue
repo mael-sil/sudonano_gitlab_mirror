@@ -73,6 +73,7 @@
   gap: 1.5rem;
 }
 .begin, .quit {
+  cursor: pointer;
   background-color: purple;
   color: white;
   border: none;

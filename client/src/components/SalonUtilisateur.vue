@@ -66,6 +66,7 @@
   gap: 1.5rem;
 }
  .quit {
+  cursor: pointer;
   background-color: purple;
   color: white;
   border: none;
@@ -77,6 +78,7 @@
   background-color: #6c157e;
 }
 .wait{
+  cursor: pointer;
   color:white;
   font-size: 1.5rem;
   transition: all 0.5s ease;

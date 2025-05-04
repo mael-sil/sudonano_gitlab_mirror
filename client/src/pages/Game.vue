@@ -90,6 +90,7 @@ main{
 
 
 .abandonner {
+  cursor: pointer;
   background-color: purple;
   color: white;
   margin-bottom: 2rem ;

@@ -72,11 +72,13 @@ const handleSubmit = () => {
   width: auto;
   font-size: 1.2rem;
   transition: all 0.5s ease;
+  cursor: pointer;
 }
 .buttonCreate:hover, .submit-btn:hover {
   background-color: #6c157e;
 }
 .close-btn {
+  cursor: pointer;
   position: absolute;
   top: -3.5rem;
   right: -4.5rem;
