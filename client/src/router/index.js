@@ -33,7 +33,7 @@ router.beforeEach((to, from, next) => {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}}`,
+          Authorization: `Bearer ${token}`,
         },
       })
         .then(function (response) {
