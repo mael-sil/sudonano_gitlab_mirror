@@ -12,7 +12,7 @@ import {ref} from 'vue'
 const props = defineProps({
   typejeu :
   {type: String,
-  default: "multiplayer"}
+  default: "solo"}
 });
 
 console.log("Valeur de typejeu :", props.typejeu);
