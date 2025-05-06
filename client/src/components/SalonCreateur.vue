@@ -1,6 +1,8 @@
 <script setup lang="ts">
   import { ref } from 'vue'
-
+  import { useRouter } from 'vue-router';
+  import { useGameStore } from '@/stores/gameStore'
+  const router = useRouter();
   interface Player {
     id:number
     name: string
@@ -14,9 +16,12 @@
   const emit = defineEmits<{
   close:[]
 }>()
+const gameStore = useGameStore()
 
-
-
+function choisirMulti() {
+  gameStore.setTypeJeu('multi')
+  router.push('/game')
+}
 
 </script>
 
@@ -38,7 +43,7 @@
       </div>
     </div>
     <div class="boutons">
-      <button class="begin" >Commencer la partie</button>
+      <button class="begin" @click="choisirMulti">Commencer la partie</button>
       <button class="quit" @click="emit('close')">Fermer le salon</button>
     </div>
   </div>
