@@ -301,11 +301,6 @@ onMounted(() => {
   border-color: #388e3c;
 }
 
-.check-btn {
-  background-color: #ff9800;
-  color: white;
-  border-color: #f57c00;
-}
 
 .erase-btn {
   background-color: #f44336;

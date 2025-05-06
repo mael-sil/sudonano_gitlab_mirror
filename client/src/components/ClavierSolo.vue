@@ -18,6 +18,7 @@ function setNumber(chiffre: number) {
 </script>
 
 <template>
+
   <div id="boutons">
     <div class="ligne1">
       <button
