@@ -26,7 +26,7 @@ exports.register = (req, res) => {
       console.log(result);
 
       const token = jwt.sign({ id: result.insertId }, "your_jwt_secret", {
-        expiresIn: 744,
+        expiresIn: "1h",
       });
 
       res.status(201).json({ auth: true, token });
@@ -54,7 +54,7 @@ exports.login = (req, res) => {
     }
 
     const token = jwt.sign({ id: user.id }, "your_jwt_secret", {
-      expiresIn: 744,
+      expiresIn: "1h",
     });
 
     console.log(token);
