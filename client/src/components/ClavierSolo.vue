@@ -47,6 +47,7 @@
   }
 
   button{
+    cursor: pointer;
     padding: 2rem;
     margin-top: 0;
     background-color: purple;

@@ -64,11 +64,13 @@ const selectNbPlayers = (nb: number) => {
   width: 2rem;
   font-size: 1.2rem;
   transition: all 0.5s ease;
+  cursor: pointer;
 }
 .nb:hover {
   background-color: #6c157e;
 }
 .close-btn {
+  cursor: pointer;
   position: absolute;
   top: -2rem;
   right: -3rem;

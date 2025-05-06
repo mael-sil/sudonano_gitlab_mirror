@@ -85,9 +85,11 @@ button{
   font-size: large;
   margin-bottom: 5rem;
   transition: all 0.5s ease;
+  cursor: pointer;
 }
 #play:hover {
   transform: scale(1.2);
+
 }
 
 
