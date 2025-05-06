@@ -149,12 +149,12 @@ onMounted(() => {
     <h2>Progression : 20%</h2>
     <h2 v-if="gameStore.typeJeu === 'multi'">10 Pts</h2>
   </div>
-    <!-- Affichage de la difficulté -->
+
     <div class="difficulty">
       Difficulté: {{ puzzleData.difficulty }}
     </div>
 
-    <!-- Grille de Sudoku -->
+
     <div class="sudoku-container">
       <div class="sudoku-grid">
         <div
@@ -210,7 +210,7 @@ onMounted(() => {
   align-items: center;
   margin: 20px auto;
   max-width: 600px;
-  margin-left: 30px;
+  margin-left: 15px;
 }
 
 .sudoku-grid {
@@ -267,18 +267,6 @@ onMounted(() => {
   z-index: 2;
   color: #333;
 }
-
-.same-value {
-  background-color: #c8e6c9;
-  color: #333;
-}
-
-.controls {
-  margin-top: 20px;
-  width: 100%;
-}
-
-
 
 .game-controls {
   display: flex;
