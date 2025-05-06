@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-
 const joueurs = ref([
   { id: 1, img:"/avatar1.png", nom: "Pierre Pliff", score: 52 },
   { id: 2, img:"/avatar2.png", nom: "Slalom dd", score: 31 },
@@ -11,123 +10,91 @@ const joueurs = ref([
   { id: 7, img:"/avatar7.png", nom: "Feu rouge du 42", score: 0 },
   { id: 8, img:"/avatar8.png", nom: "Solange", score: 0 },
 ]);
-
-
 </script>
-
 <template>
-
 <div id="all">
 <h2>
   Classement
 </h2>
-
 <div id="classement">
-
     <div class="participant" v-for="p in joueurs" :key="p.id">
     <div class="avatar">
-    <img :src="p.img" alt="test" />
+      <img :src="p.img" alt="test" />
     </div>
-    <p> 1er  </p>
-    <p> {{ p.nom }} </p>
-    <p> {{ p.score }} % </p>
+    <div class="infos">
+      <p class="rang"> 1er </p>
+      <p class="nom"> {{ p.nom }} </p>
+      <p class="score"> {{ p.score }} % </p>
     </div>
-
-
-
+    </div>
 </div>
-
 </div>
-
 </template>
-
-
-
 <style scoped>
 #all{
   border: 4px solid purple;
 }
-
 h2{
   color: white;
 }
-
 #classement{
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+  gap: 0.5rem;
   color: white;
   justify-content: center;
   margin: 1rem;
 }
-
-
-
 .participant{
-  display: grid;
-  align-items: center;
-  text-align: center;
-}
-
-.column {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  align-items: center;
+  padding: 0.5rem;
+  position: relative;
 }
-
 .avatar{
-  grid-column: 1/2;
-  grid-row: 1/3;
   margin-right: 1rem;
-  margin-top: 0.5rem;
   width: 8vh;
   height: 8vh;
   border-radius: 50%;
   background: conic-gradient(purple 0% 52%, transparent 52% 100%);
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
-
 img{
-
   width: 7vh;
   height: 7vh;
   border-radius: 50%;
   background-color: white;
+}
+.infos {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+}
+.infos .rang {
+  position: absolute;
+  top: -0.1;
+  right: -0.005;
 
 }
-
-
-p:nth-child(2) {
-  grid-row: 1/2;
-  grid-column: 3/4;
+.infos .nom {
   font-weight: bold;
+  margin-bottom: 0.3rem;
 }
-
-p:nth-child(3) {
-  grid-row: 2/3;
-  grid-column: 3/4;
-}
-
-p:nth-child(4) {
-  grid-row: 1/2;
-  grid-column: 4/5;
+.infos .score {
   text-shadow: 0 0 10px rgba(255, 0, 255, 0.6);
 }
-
-
 @media (max-width: 800px) {
-
 h2{
-text-align: center;
+  text-align: center;
 }
 #classement{
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
 }
-
 }
 </style>

@@ -1,5 +1,9 @@
 <script setup lang="ts">
 const emit = defineEmits(['toggle-overlay'])
+function solo(event : Event): void{
+  event.preventDefault();
+  window.location.href= "/game";
+}
 </script>
 
 <template>
@@ -18,7 +22,7 @@ const emit = defineEmits(['toggle-overlay'])
         <p class="mess"> Rejoindre une partie  </p>
         <button class="join" @click="$emit('toggle-overlay', 'multiplayer')"> Partage une partie avec d'autres joueurs connectés</button>
         <button class="join" @click="$emit('toggle-overlay', 'friends')"> Partage une partie avec tes amis</button>
-        <button class="join"> Jouer au Sudoku en solo</button>
+        <button class="join" @click="solo"> Jouer au Sudoku en solo</button>
       </div>
     </div>
   </main>
