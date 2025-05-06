@@ -8,6 +8,7 @@ import ChoixAmis from '../components/ChoixAmis.vue';
 import SalonCreateur from '../components/SalonCreateur.vue';
 import SalonUtilisateur from '@/components/SalonUtilisateur.vue';
 import ChargementMulti from '@/components/ChargementMulti.vue';
+import { useRouter } from 'vue-router';
 
 const overlayType = ref<string>('');
 const showOverlay = ref(false);
@@ -23,12 +24,20 @@ const toggleOverlay = (type?: string, code?: string) => {
   showOverlay.value= !showOverlay.value;
   console.log("test overlay");
 }
+
+const router = useRouter();
+
+function listenLogout():void
+{
+  localStorage.removeItem("token");
+  router.push("/")
+}
 </script>
 
 <template>
   <div class="dashboard-container">
     <HautPage >
-      <button class="deco"> Se déconnecter</button>
+      <button class="deco" @click="listenLogout"> Se déconnecter</button>
     </HautPage>
 
      <MainDashboard @toggle-overlay="toggleOverlay"/>
