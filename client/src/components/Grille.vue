@@ -22,7 +22,10 @@ const selectedCell = reactive<Cell>({ row: -1, col: -1 });
 const isLoading = ref(true);
 const hasError = ref(false);
 const gameCompleted = ref(false);
-const mistakes = ref(0);
+const completedRows = ref<boolean[]>(Array(9).fill(false));
+const colCompleted = ref(false);
+const blockCompleted = ref(false);
+const points = ref(0);
 
 watch(() => gameStore.chiffreSelectionne, (newChiffre) => {
   if (newChiffre !== null) {
@@ -46,6 +49,27 @@ function selectCell(row: number, col: number): void {
     selectedCell.col = col;
   }
 }
+function sameRow(row: number, col: number) {
+  if (selectedCell.row === -1) return false;
+  // Même ligne ou colonne
+  if (row === selectedCell.row) return true;
+}
+function sameCol(row: number, col: number) {
+  if (selectedCell.row === -1) return false;
+  // Même ligne ou colonne
+  if (col === selectedCell.col) return true;
+}
+function sameBlock(row: number, col: number): boolean {
+  if (selectedCell.row === -1) return false;
+
+  // Même bloc 3x3
+  const blockRow = Math.floor(row / 3);
+  const blockCol = Math.floor(col / 3);
+  const selectedBlockRow = Math.floor(selectedCell.row / 3);
+  const selectedBlockCol = Math.floor(selectedCell.col / 3);
+
+  return blockRow === selectedBlockRow && blockCol === selectedBlockCol;
+}
 function setNumber(num: number): void {
   const { row, col } = selectedCell;
 
@@ -54,10 +78,9 @@ function setNumber(num: number): void {
   }
 
   sudokuGrid.value[row][col] = num;
+  checkRowCompletion(row);
 
-  if (num !== 0 && num !== solutionGrid.value[row][col]) {
-    mistakes.value++;
-  }
+  console.log(points.value);
 
   checkGameCompletion();
   if (gameStore.chiffreSelectionne === num) {
@@ -68,7 +91,30 @@ function canSetNumber(num: number): boolean {
   const { row, col } = selectedCell;
   return row !== -1 && col !== -1 && !isPrefilled(row, col);
 }
+function checkRowCompletion(row: number): void {
+  // Vérifie si la ligne n'a pas déjà été comptée
+  if (completedRows.value[row]) {
+    return; // Si la ligne a déjà été comptée, on sort de la fonction
+  }
 
+  let isRowComplete = true;
+
+  // Vérifier chaque cellule de la ligne
+  for (let col = 0; col < 9; col++) {
+    // Si une cellule est vide ou incorrecte, la ligne n'est pas complète
+    if (sudokuGrid.value[row][col] === 0 || sudokuGrid.value[row][col] !== solutionGrid.value[row][col]) {
+      isRowComplete = false;
+      break;
+    }
+  }
+
+  // Si la ligne est complète et n'a pas déjà été comptée
+  if (isRowComplete) {
+    points.value++; // Ajouter un point
+    completedRows.value[row] = true; // Marquer la ligne comme comptée
+    console.log(`Ligne ${row} complétée! Points: ${points.value}`);
+  }
+}
 function checkGameCompletion(): void {
   for (let row = 0; row < 9; row++) {
     for (let col = 0; col < 9; col++) {
@@ -126,7 +172,7 @@ function fetchSudokuData(): void {
       selectedCell.row = -1;
       selectedCell.col = -1;
       gameCompleted.value = false;
-      mistakes.value = 0;
+      points.value = 0;
       isLoading.value = false;
     })
     .catch(error => {
@@ -183,7 +229,7 @@ onMounted(() => {
       </div>
 
         <div v-if="gameCompleted" class="game-completed">
-        Félicitations ! Vous avez résolu le puzzle avec {{ mistakes }} erreur(s).
+        Félicitations ! Vous avez résolu le puzzle avec {{ points }} point(s).
       </div>
   </div>
   </div>
