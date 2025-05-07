@@ -24,8 +24,9 @@ function changeForm(event: Event): void {
 
 <template>
 
-    <HautPage />
-    <main>
+
+    <main id="authmain">
+      <div id="auth">
         <nav>
             <p id="onglet-connexion" @click="changeForm" :class="{ active: page }">Connexion</p>
             <p id="onglet-inscription" @click="changeForm" :class="{ active: !page }">Inscription</p>
@@ -34,11 +35,11 @@ function changeForm(event: Event): void {
             <Connexion v-if="page" />
             <Inscription v-else />
         </div>
-
+      </div>
 
     </main>
 
-    <PiedPage />
+
 
 
 </template>
@@ -55,7 +56,7 @@ function changeForm(event: Event): void {
     visibility: visible;
     color: white;
 
-    background-color: red;
+    background-color: #974575;
     border-radius: 0.4rem;
 }
 
@@ -78,38 +79,45 @@ form {
     align-content: center;
 }
 
-main {
-    display: flex;
-    flex-direction: column;
-
-
-    align-content: center;
-    align-items: center;
-
-    background-color: black;
+#authmain {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-image: url('/fond.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  height: 100vh;
 }
 
 nav {
     display: flex;
     flex-direction: row;
+
+    justify-content: space-evenly;
+    align-items: center;
+    margin-bottom: 2rem;
 }
 
 nav p {
-    margin: 2rem 4.5vw 2rem 4.5vw;
-    color: white;
+    margin: 0;
+    color: lightgrey;
 
     font-size: 1.5rem;
 }
 
 
 
-#formulaire {
-    background-color: #4D022E;
+#auth {
+    background-color: black;
+    box-shadow: 0 0 30px black;
+
+
+
     color: white;
 
-    width: 40vw;
-    padding: 1rem 1rem;
-    margin-bottom: 6rem;
+    padding: 2rem 2rem;
+    margin: 0.5rem;
 
     border-radius: 0.4rem;
 }
@@ -126,21 +134,27 @@ h3 {
 button {
     margin-top: 1rem;
     padding: 0.5rem 5rem;
-}
 
-button,
-input {
-    background-color: white;
+    background-color: black;
+    color: white;
+    border: 2px solid white;
     border-radius: 0.4rem;
 }
 
+
+
 input {
+    background-color: black;
+    color: white;
     padding: 0.5rem 5rem;
     text-align: center;
+    border: none;
+    border-bottom: solid 2px #974575;
 }
 
 ::placeholder {
     text-align: center;
+    color: lightgrey;
 }
 
 label {
@@ -150,13 +164,8 @@ label {
 
 .active {
     text-decoration: underline;
-    outline-color: #4D022E;
-
-    text-shadow:
-        -1px -1px 0 #974575,
-        1px -1px 0 #974575,
-        -1px 1px 0 #974575,
-        1px 1px 0 #974575;
+    text-decoration-color: #974575;
+    color: white;
 }
 
 @media (max-width: 800px) {
