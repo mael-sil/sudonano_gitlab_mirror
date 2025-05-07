@@ -68,6 +68,7 @@ function canSetNumber(num: number): boolean {
   const { row, col } = selectedCell;
   return row !== -1 && col !== -1 && !isPrefilled(row, col);
 }
+
 function checkGameCompletion(): void {
   for (let row = 0; row < 9; row++) {
     for (let col = 0; col < 9; col++) {
@@ -240,7 +241,7 @@ onMounted(() => {
   align-items: center;
   border: 1px solid #ccc;
   font-size: 18px;
-  background-color: rgb(64, 60, 65);
+  background-color: rgb(88, 82, 90);
   color: purple;
   transition: all 0.3s ease;
   cursor: pointer;
@@ -300,9 +301,9 @@ onMounted(() => {
   margin-top: 20px;
   padding: 10px;
   text-align: center;
-  background-color: #dff0d8;
-  color: #3c763d;
-  border: 1px solid #d6e9c6;
+  background-color: #6e2e74;
+  color: white;
+  border: 1px solid #3c2a41;
   border-radius: 4px;
 }
 
