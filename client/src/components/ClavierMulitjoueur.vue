@@ -1,5 +1,20 @@
 <script setup lang="ts">
+import { useGameStore } from '@/stores/gameStore'
+import { ref, computed } from 'vue'
 
+const gameStore = useGameStore()
+
+// Numéro sélectionné pour mise en évidence
+const selected = computed(() => gameStore.chiffreSelectionne)
+
+function setNumber(chiffre: number) {
+  // Si le chiffre est déjà sélectionné, le désélectionner
+  if (gameStore.chiffreSelectionne === chiffre) {
+    gameStore.setChiffreSelectionne(Infinity)
+  } else {
+    gameStore.setChiffreSelectionne(chiffre)
+  }
+}
 </script>
 
 <template>
@@ -14,22 +29,27 @@
 </div>
 
 <div id="boutons">
-
-  <div class="ligne1">
-    <button class="1">1</button>
-    <button class="2">2</button>
-    <button class="3">3</button>
-    <button class="4">4</button>
-   </div>
-   <div class="ligne2">
-    <button class="5">5</button>
-    <button class="6">6</button>
-    <button class="7">7</button>
-    <button class="8">8</button>
-    <button class="9">9</button>
-   </div>
-
-</div>
+    <div class="ligne1">
+      <button
+        v-for="n in 4"
+        :key="n"
+        @click="setNumber(n)"
+        :class="{ 'selected': selected === n }"
+      >
+        {{ n }}
+      </button>
+    </div>
+    <div class="ligne2">
+      <button
+        v-for="m in 5"
+        :key="m+4"
+        @click="setNumber(m+4)"
+        :class="{ 'selected': selected === m+4 }"
+      >
+        {{ m+4 }}
+      </button>
+    </div>
+  </div>
 
 
 </template>
