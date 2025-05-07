@@ -6,17 +6,10 @@ import ClavierMulti from '@/components/ClavierMulitjoueur.vue';
 import Classement from '@/components/Classement.vue';
 import ClavierSolo from '@/components/ClavierSolo.vue'
 import Abandon from '@/components/Abandon.vue';
-
+import { useGameStore } from '@/stores/gameStore'
 import {ref} from 'vue'
 
-const props = defineProps({
-  typejeu :
-  {type: String,
-  default: "solo"}
-});
-
-console.log("Valeur de typejeu :", props.typejeu);
-
+const gameStore = useGameStore()
 const showOverlay = ref(false);
 
 
@@ -31,16 +24,14 @@ const showOverlay = ref(false);
     </Header>
 
     <main>
-      <div id="grille" :class="{ solo: props.typejeu !== 'multiplayer' }">
       <Grille/>
-      </div>
       <div id="clavier">
 
-        <ClavierMulti v-if="props.typejeu === 'multiplayer'"/>
-        <ClavierSolo v-else/>
+        <Claviermulti v-if="gameStore.typeJeu === 'multi'" />
+        <ClavierSolo/>
 
       </div>
-      <div id="classement" v-if="typejeu === 'multiplayer'">
+      <div id="classement" v-if="gameStore.typeJeu === 'multi'">
       <Classement  />
       </div>
     </main>
