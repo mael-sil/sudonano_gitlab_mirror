@@ -23,9 +23,12 @@ const isLoading = ref(true);
 const hasError = ref(false);
 const gameCompleted = ref(false);
 const completedRows = ref<boolean[]>(Array(9).fill(false));
-const colCompleted = ref(false);
-const blockCompleted = ref(false);
+const completedColumns = ref<boolean[]>(Array(9).fill(false));
+const completedBlocks = ref<boolean[]>(Array(9).fill(false));
 const points = ref(0);
+
+const isGameLocked = ref(false);
+const PENALTY_DELAY = 2000;
 
 watch(() => gameStore.chiffreSelectionne, (newChiffre) => {
   if (newChiffre !== null) {
@@ -49,76 +52,140 @@ function selectCell(row: number, col: number): void {
     selectedCell.col = col;
   }
 }
-function sameRow(row: number, col: number) {
-  if (selectedCell.row === -1) return false;
-  // Même ligne ou colonne
-  if (row === selectedCell.row) return true;
-}
-function sameCol(row: number, col: number) {
-  if (selectedCell.row === -1) return false;
-  // Même ligne ou colonne
-  if (col === selectedCell.col) return true;
-}
-function sameBlock(row: number, col: number): boolean {
-  if (selectedCell.row === -1) return false;
 
-  // Même bloc 3x3
-  const blockRow = Math.floor(row / 3);
-  const blockCol = Math.floor(col / 3);
-  const selectedBlockRow = Math.floor(selectedCell.row / 3);
-  const selectedBlockCol = Math.floor(selectedCell.col / 3);
-
-  return blockRow === selectedBlockRow && blockCol === selectedBlockCol;
-}
 function setNumber(num: number): void {
   const { row, col } = selectedCell;
 
-  if (row === -1 || col === -1 || isPrefilled(row, col)) {
+  if (isGameLocked.value || row === -1 || col === -1 || isPrefilled(row, col)) {
     return;
   }
+  const isCorrectChoice = solutionGrid.value[row][col] === num;
+  if (isCorrectChoice){
+    sudokuGrid.value[row][col] = num;
 
-  sudokuGrid.value[row][col] = num;
-  checkRowCompletion(row);
+    checkRowCompletion(row);
+    checkColumnCompletion(col);
 
-  console.log(points.value);
+    const blockRow = Math.floor(row / 3);
+    const blockCol = Math.floor(col / 3);
+    checkBlockCompletion(blockRow, blockCol);
 
-  checkGameCompletion();
+    console.log(points.value);
+
+    checkGameCompletion();
+  }else {
+    sudokuGrid.value[row][col] = num;
+    isGameLocked.value = true;
+
+    console.log("Mauvais choix! Le jeu est bloqué pendant quelques secondes.");
+
+    setTimeout(() => {
+      sudokuGrid.value[row][col] = 0;
+
+      isGameLocked.value = false;
+
+      console.log("Le jeu est de nouveau jouable.");
+    }, PENALTY_DELAY);
+  }
+
+
   if (gameStore.chiffreSelectionne === num) {
     gameStore.setChiffreSelectionne(null);
   }
 }
+
+
 function canSetNumber(num: number): boolean {
   const { row, col } = selectedCell;
   return row !== -1 && col !== -1 && !isPrefilled(row, col);
 }
 function checkRowCompletion(row: number): void {
-  // Vérifie si la ligne n'a pas déjà été comptée
+
   if (completedRows.value[row]) {
-    return; // Si la ligne a déjà été comptée, on sort de la fonction
+    return;
   }
 
   let isRowComplete = true;
 
-  // Vérifier chaque cellule de la ligne
+
   for (let col = 0; col < 9; col++) {
-    // Si une cellule est vide ou incorrecte, la ligne n'est pas complète
+
     if (sudokuGrid.value[row][col] === 0 || sudokuGrid.value[row][col] !== solutionGrid.value[row][col]) {
       isRowComplete = false;
       break;
     }
   }
 
-  // Si la ligne est complète et n'a pas déjà été comptée
+
   if (isRowComplete) {
-    points.value++; // Ajouter un point
-    completedRows.value[row] = true; // Marquer la ligne comme comptée
+    points.value++;
+    completedRows.value[row] = true;
     console.log(`Ligne ${row} complétée! Points: ${points.value}`);
+  }
+}
+function checkColumnCompletion(col: number): void {
+
+  if (completedRows.value[col]) {
+    return;
+  }
+
+  let isColumnComplete = true;
+
+
+  for (let row = 0; row < 9; row++) {
+    if (sudokuGrid.value[row][col] === 0 || sudokuGrid.value[row][col] !== solutionGrid.value[row][col]) {
+      isColumnComplete = false;
+      break;
+    }
+  }
+
+  if (isColumnComplete) {
+    points.value++;
+    completedColumns.value[col] = true;
+    console.log(`Colonne ${col} complétée! Points: ${points.value}`);
+  }
+}
+
+function checkBlockCompletion(blockRow: number, blockCol: number): void {
+
+  const blockIndex = blockRow * 3 + blockCol;
+  if (completedBlocks.value[blockIndex]) {
+    return;
+  }
+
+  let isBlockComplete = true;
+
+
+  const startRow = blockRow * 3;
+  const startCol = blockCol * 3;
+
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 3; c++) {
+      const row = startRow + r;
+      const col = startCol + c;
+
+
+      if (sudokuGrid.value[row][col] === 0 ||
+          sudokuGrid.value[row][col] !== solutionGrid.value[row][col]) {
+        isBlockComplete = false;
+        break;
+      }
+    }
+
+    if (!isBlockComplete) {
+      break;
+    }
+  }
+  if (isBlockComplete) {
+    points.value += 2;
+    completedBlocks.value[blockIndex] = true;
+    console.log(`Bloc ${blockIndex} complété! Points: ${points.value}`);
   }
 }
 function checkGameCompletion(): void {
   for (let row = 0; row < 9; row++) {
     for (let col = 0; col < 9; col++) {
-      // Si une cellule est vide ou incorrecte, le jeu n'est pas terminé
+
       if (sudokuGrid.value[row][col] === 0 || sudokuGrid.value[row][col] !== solutionGrid.value[row][col]) {
         gameCompleted.value = false;
         return;
@@ -152,10 +219,12 @@ function fetchSudokuData(): void {
   isLoading.value = true;
   hasError.value = false;
 
-  fetch('https://localhost:3000/api/sudoku')
+  fetch('https://localhost:3000/api/sudoku', {
+  method: 'GET'
+})
     .then(response => {
       if (!response.ok) {
-        throw new Error('Erreur réseau ou serveur');
+        throw new Error(`${response.status}`);
       }
       return response.json();
     })
@@ -215,6 +284,7 @@ onMounted(() => {
             class="sudoku-cell"
             :class="{'prefilled': isPrefilled(rowIndex,cellIndex),
                       'selected' : isSelected(rowIndex,cellIndex),
+
             }"
             @click="selectCell(rowIndex, cellIndex)"
             >

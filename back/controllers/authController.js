@@ -1,5 +1,6 @@
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const axios = require('axios');
 
 const userModel = require("../models/userModel");
 
@@ -81,16 +82,4 @@ exports.verifyToken = (req, res) => {
 
     res.status(200).json({ message: "Token is valid", user: req.user });
   });
-};
-exports.requeteApi = async (req, res) => {
-    try {
-        const response = await axios.get('https://youdosudoku.com/api/');
-        res.json(response.data);
-    } catch (error) {
-        console.error('Erreur lors de la récupération du puzzle:', error);
-        res.status(500).json({ 
-            error: 'Erreur lors de la récupération du puzzle',
-            details: error.message 
-        });
-    }
 };

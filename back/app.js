@@ -3,7 +3,7 @@ const https = require('https');
 const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
-const axios = require('axios');
+
 
 const app = express();
 
@@ -16,6 +16,7 @@ app.use(cors({
 app.use(express.json());
 
 const authRouter = require('./routes/auth');
+const apiRouter = require('./routes/api');
 
 const sslOptions = {
     key: fs.readFileSync(path.join(__dirname, 'cert', 'key.pem')),
@@ -29,8 +30,8 @@ app.get('/', (req, res) => {
 });
 
 app.use('/auth', authRouter);
+app.use('/api', apiRouter);
 
-// Créer serveur HTTPS
 https.createServer(sslOptions, app).listen(3000, () => {
     console.log('HTTPS Server running at https://localhost:3000');
 });
