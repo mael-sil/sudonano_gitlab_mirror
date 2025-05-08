@@ -71,10 +71,6 @@ watch(
 </script>
 
 <template>
-  <div class="dashboard-container">
-    <HautPage >
-      <button class="deco" @click="logout"> Se déconnecter</button>
-    </HautPage>
 
 
   <main class="dashboard-container">
