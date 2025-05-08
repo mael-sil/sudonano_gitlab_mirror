@@ -38,6 +38,7 @@ function listenLogin(event: Event): void{
   .then(function(data){
   console.log(data)
   localStorage.setItem("token",data.token)
+  localStorage.setItem("username",data.username)
   router.push("/dashboard")
   })
   .catch(function(error){

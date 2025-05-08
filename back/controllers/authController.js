@@ -29,7 +29,7 @@ exports.register = (req, res) => {
         expiresIn: "1h",
       });
 
-      res.status(201).json({ auth: true, token });
+      res.status(201).json({ auth: true, token: token, username: username });
     });
   });
 };
@@ -59,7 +59,7 @@ exports.login = (req, res) => {
 
     console.log(token);
 
-    res.status(200).json({ auth: true, token });
+    res.status(200).json({ auth: true, token: token, username: username });
   });
 };
 
