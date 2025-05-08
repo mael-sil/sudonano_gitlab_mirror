@@ -7,10 +7,13 @@ const userModel = require("../models/userModel");
 exports.register = (req, res) => {
   const { mail, username, password } = req.body;
 
+
   const hashedPassword = bcrypt.hashSync(password, 8);
 
   // Insérer l'utilisateur dans la base de données
   userModel.getUserByUsername(username, (err, user) => {
+
+
     if (err) {
       return res.status(500).json("Error checking user");
     }
@@ -24,7 +27,7 @@ exports.register = (req, res) => {
         return res.status(500).json("Error registering user");
       }
 
-      console.log(result);
+      console.log("User created successfully:", result);
 
       const token = jwt.sign({ id: result.insertId }, "your_jwt_secret", {
         expiresIn: "1h",
@@ -39,6 +42,7 @@ exports.login = (req, res) => {
   const { username, password } = req.body;
 
   console.log(req.body);
+
 
   userModel.getUserByUsername(username, (err, user) => {
     if (err) {
@@ -57,6 +61,8 @@ exports.login = (req, res) => {
     const token = jwt.sign({ id: user.id }, "your_jwt_secret", {
       expiresIn: "1h",
     });
+
+    console.log("User logged in:", user);
 
     console.log(token);
 

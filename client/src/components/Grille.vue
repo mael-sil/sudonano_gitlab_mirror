@@ -32,9 +32,11 @@ onMounted(() => {
 </script>
 
 <template>
+
+  <!-- Affichage selon l'état de chargement -->
   <div v-if="gameStore.isLoading">Chargement du puzzle...</div>
-  <div v-else-if="gameStore.hasError">Une erreur est survenue lors du chargement du puzzle.</div>
-  <div v-else>
+  <div v-else-if="gameStore.hasError">Une erreur est survenue lors du chargement du puzzle</div>
+  <div id="game-container">
     <div id="titre">
       <h2>Progression : {{gameStore.gameProgressPercentage}}%</h2>
       <h2 v-if="gameStore.typeJeu === 'multi'">{{ gameStore.points }} Pts</h2>
@@ -101,6 +103,7 @@ onMounted(() => {
   margin-right: 20px;
 }
 
+
 .difficulty {
   margin-bottom: 10px;
   font-weight: bold;
@@ -115,6 +118,8 @@ onMounted(() => {
   text-align: center;
   margin-bottom: 10px;
 }
+
+
 
 .sudoku-container {
   display: flex;
@@ -150,8 +155,8 @@ onMounted(() => {
   justify-content: center;
   align-items: center;
   border: 1px solid #ccc;
-  font-size: clamp(16px, 4vw, 18px);
-  background-color: rgb(88, 82, 90);
+  font-size: 18px;
+  background-color: black;
   color: purple;
   transition: background-color 0.3s ease, color 0.3s ease;
   cursor: pointer;
@@ -200,8 +205,7 @@ onMounted(() => {
 .game-controls button {
   padding: 8px 15px;
   border: 1px solid #2b113b;
-  background-color: #621769;
-  color: whitesmoke; /* Couleur de texte par défaut pour les boutons */
+  background-color: purple;
   cursor: pointer;
   border-radius: 4px;
   transition: background-color 0.2s ease;
@@ -244,9 +248,11 @@ onMounted(() => {
 
 @media (max-width: 800px) {
   .sudoku-container {
-    width: 95vw;
-    max-width: 100%;
+    width: 80vw;
+    max-width: 400px;
+    margin-left: 0;
   }
+
 
   #titre{
     justify-content: space-around;

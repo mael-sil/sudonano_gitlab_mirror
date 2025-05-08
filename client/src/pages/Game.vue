@@ -23,18 +23,21 @@ const showOverlay = ref(false);
       <Abandon :visible="showOverlay" @close="showOverlay=false"></Abandon>
     </Header>
 
-    <main>
+  <main>
+
+    <div id="global">
       <Grille/>
       <div id="clavier">
-
         <Claviermulti v-if="gameStore.typeJeu === 'multi'" />
         <ClavierSolo/>
+      </div>
 
-      </div>
-      <div id="classement" v-if="gameStore.typeJeu === 'multi'">
+
+    <div id="classement" v-if="gameStore.typeJeu === 'multi'">
       <Classement  />
-      </div>
-    </main>
+    </div>
+  </div>
+  </main>
 
 
     <Footer/>
@@ -42,24 +45,17 @@ const showOverlay = ref(false);
 
 </template>
 
-
-
 <style scoped>
 
 main{
-  display: grid;
-  justify-items: start;
-  align-items: start;
-  overflow-x: hidden;
+  background-color:black;
 }
 
-#grille{
-  grid-column: 1/3;
-  grid-row: 1/3;
-  padding-left: 2rem;
-}
-#grille.solo {
-  margin-left: 10rem; /* Décale la grille vers la droite */
+
+#global{
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap
 }
 
 #clavier{
@@ -69,14 +65,6 @@ main{
   flex-direction: column;
   align-items: center;
   margin-top: 8rem;
-}
-
-#classement{
-  margin-top: 5rem;
-  margin-left: 2rem;
-
-  grid-column: 4/6;
-  grid-row: 1/3;
 }
 
 
@@ -112,6 +100,11 @@ main{
         gap: 2rem;
     }
 
+    #global{
+
+      flex-direction: column;
+      align-items: center;
+    }
 
     #grille {
         padding-left: 0;
