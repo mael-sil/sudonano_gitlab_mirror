@@ -2,16 +2,16 @@
   import { ref } from 'vue'
   import { useRouter } from 'vue-router';
   import { useGameStore } from '@/stores/gameStore'
+  import type { Player } from '@/models/player';
+  import { storeToRefs } from 'pinia';
+  import { useSalonStore } from '@/stores/salonStore';
+import { deleteRoom } from '@/services/socket';
+
   const router = useRouter();
-  interface Player {
-    id:number
-    name: string
-    iconPath: string
-  }
-  const players = ref<Player[]>([
-    { id: 1, name: 'Pierre Pliff',iconPath:'/test.png'},
-    { id: 2, name: 'Slalom dd',iconPath:'/test2.png'},
-  ])
+
+  const salonStore = useSalonStore();
+
+  const { joueurs } = storeToRefs(salonStore);
 
   const emit = defineEmits<{
   close:[]
@@ -23,17 +23,23 @@ function choisirMulti() {
   router.push('/game')
 }
 
+function listenQuit(){
+  deleteRoom(salonStore);
+
+  emit('close')
+}
+
 </script>
 
 <template>
   <div class="salon">
 
     <div class="hautPage">
-      <h1 class="nomSalon">Salon #1750</h1>
+      <h1 class="nomSalon">Salon #{{String(salonStore.codeSalon).padStart(4,'0')}}</h1>
       <p class="envoiCode">Envoyez le code à vos amis pour qu'ils puissent vous rejoindre</p>
     </div>
     <div class="listeJoueurs">
-      <div v-for="player in players"
+      <div v-for="player in joueurs"
         :key="player.id"
         class="player-container">
         <img :src="player.iconPath"
@@ -44,7 +50,7 @@ function choisirMulti() {
     </div>
     <div class="boutons">
       <button class="begin" @click="choisirMulti">Commencer la partie</button>
-      <button class="quit" @click="emit('close')">Fermer le salon</button>
+      <button class="quit" @click="listenQuit">Fermer le salon</button>
     </div>
   </div>
 </template>

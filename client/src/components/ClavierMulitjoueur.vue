@@ -10,7 +10,7 @@ const selected = computed(() => gameStore.chiffreSelectionne)
 function setNumber(chiffre: number) {
   // Si le chiffre est déjà sélectionné, le désélectionner
   if (gameStore.chiffreSelectionne === chiffre) {
-    gameStore.setChiffreSelectionne(Infinity)
+    gameStore.setChiffreSelectionne(null)
   } else {
     gameStore.setChiffreSelectionne(chiffre)
   }

@@ -11,6 +11,7 @@ function listenLogin(event: Event): void{
   const form = event.target as HTMLFormElement; // 👈 on "force" le type ici
   const formData = new FormData(form);
 
+  console.log(formData)
 
 
   fetch('https://localhost:3000/auth/login', {
@@ -38,7 +39,7 @@ function listenLogin(event: Event): void{
   .then(function(data){
   console.log(data)
   localStorage.setItem("token",data.token)
-  localStorage.setItem("user", data.username)
+  localStorage.setItem("username",data.username)
   router.push("/dashboard")
   })
   .catch(function(error){
