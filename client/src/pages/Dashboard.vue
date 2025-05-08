@@ -16,13 +16,11 @@ const salonCode = ref('');
 const toggleOverlay = (type?: string, code?: string) => {
   if (type){
   overlayType.value =type;
-  console.log("test type overlay");
     if (code) {
       salonCode.value = code;
     }
   }
   showOverlay.value= !showOverlay.value;
-  console.log("test overlay");
 }
 
 const router = useRouter();
