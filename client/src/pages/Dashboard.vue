@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 
 import MainDashboard from '../components/MainDashboard.vue';
 import ChoixNb from '../components/ChoixNb.vue';
@@ -33,10 +33,10 @@ const toggleOverlay = (type?: string, code?: string) => {
 
 const router = useRouter();
 
-function listenLogout():void
+function logout():void
 {
   localStorage.removeItem("token");
-  localStorage.removeItem("user");
+  localStorage.removeItem("username");
   router.push("/")
 }
 
@@ -67,9 +67,7 @@ watch(
   }
 );
 
-function watch(arg0: () => { show: boolean; type: string; }, arg1: ({ show, type }: { show: any; type: any; }) => void) {
-  throw new Error('Function not implemented.');
-}
+
 </script>
 
 <template>
@@ -78,7 +76,7 @@ function watch(arg0: () => { show: boolean; type: string; }, arg1: ({ show, type
   <main class="dashboard-container">
 
     <header>
-      <button class="deco" @click="listenLogout"> Se déconnecter</button>
+      <button class="deco" @click="logout"> Se déconnecter</button>
     </header>
      <MainDashboard @toggle-overlay="toggleOverlay"/>
 
