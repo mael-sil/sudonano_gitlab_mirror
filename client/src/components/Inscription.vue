@@ -38,8 +38,10 @@ function listenRegister(event: Event): void {
       }
     })
     .then(function (data) {
-      console.log(data)
-      localStorage.setItem("token", data.token)
+      console.log("Response data:", data);
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("user", data.user);
+
       router.push("/dashboard")
     })
     .catch(function (error) {

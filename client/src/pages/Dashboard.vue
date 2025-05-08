@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import HautPage from '../components/HautPage.vue';
-import PiedPage from '../components/PiedPage.vue';
+
 import MainDashboard from '../components/MainDashboard.vue';
 import ChoixNb from '../components/ChoixNb.vue';
 import ChoixAmis from '../components/ChoixAmis.vue';
@@ -25,24 +24,29 @@ const toggleOverlay = (type?: string, code?: string) => {
   console.log("test overlay");
 }
 
+
+
 const router = useRouter();
 
 function listenLogout():void
 {
   localStorage.removeItem("token");
+  localStorage.removeItem("user");
   router.push("/")
 }
 </script>
 
 <template>
-  <div class="dashboard-container">
-    <HautPage >
-      <button class="deco" @click="listenLogout"> Se déconnecter</button>
-    </HautPage>
 
+
+  <main class="dashboard-container">
+
+    <header>
+      <button class="deco" @click="listenLogout"> Se déconnecter</button>
+    </header>
      <MainDashboard @toggle-overlay="toggleOverlay"/>
 
-    <PiedPage />
+
     <teleport to="body">
       <ChoixNb
         v-if="showOverlay && overlayType === 'multiplayer'"
@@ -71,14 +75,14 @@ function listenLogout():void
           @close="toggleOverlay"
           />
     </teleport>
-  </div>
+
+</main>
 </template>
 <style scoped>
 #body{
   display: flex;
   flex-direction: row;
   justify-content: space-around;
-  width: 100%;
   padding: 2rem;
 }
 .join {
@@ -92,10 +96,10 @@ function listenLogout():void
 
 .deco {
   cursor: pointer;
-  background-color: purple;
+  background-color: black;
   color: white;
   border: none;
-  margin-bottom: 2rem ;
+  margin-bottom: 5rem ;
   height: 3rem;
   font-size: 1.2rem;
   transition: all 0.5s ease;
@@ -105,8 +109,12 @@ function listenLogout():void
   transform: scale(1.1);
 }
 .dashboard-container {
-  position: absolute;
-  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-image: url('/fond.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
   height: 100vh;
 }
 .overlay {
@@ -119,6 +127,14 @@ function listenLogout():void
   padding: 2rem;
   border: 3px solid purple;
   border-radius: 8px;
+}
+
+header{
+  display: flex;
+  width: 100%;
+  justify-content: flex-end;
+  margin-right: 5vh;
+
 }
 </style>
 

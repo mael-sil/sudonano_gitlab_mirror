@@ -145,7 +145,7 @@ onMounted(() => {
   <!-- Affichage selon l'état de chargement -->
   <div v-if="isLoading">Chargement du puzzle...</div>
   <div v-else-if="hasError">Une erreur est survenue lors du chargement du puzzle</div>
-  <div v-else-if="puzzleData">
+  <div id="game-container" v-else-if="puzzleData">
     <div id="titre">
     <h2>Progression : 20%</h2>
     <h2 v-if="gameStore.typeJeu === 'multi'">10 Pts</h2>
@@ -198,12 +198,15 @@ onMounted(() => {
   margin-left: 20px;
 }
 
+
 .difficulty {
   margin-bottom: 10px;
   font-weight: bold;
   color: white;
   margin-left: 30px;
 }
+
+
 
 .sudoku-container {
   display: flex;
@@ -241,7 +244,7 @@ onMounted(() => {
   align-items: center;
   border: 1px solid #ccc;
   font-size: 18px;
-  background-color: rgb(88, 82, 90);
+  background-color: black;
   color: purple;
   transition: all 0.3s ease;
   cursor: pointer;
@@ -279,7 +282,7 @@ onMounted(() => {
 .game-controls button {
   padding: 8px 15px;
   border: 1px solid #2b113b;
-  background-color: #621769;
+  background-color: purple;
   cursor: pointer;
   border-radius: 4px;
 }
@@ -311,7 +314,9 @@ onMounted(() => {
   .sudoku-container {
     width: 80vw;
     max-width: 400px;
+    margin-left: 0;
   }
+
 
   #titre{
     justify-content: flex-start;
