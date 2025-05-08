@@ -1,5 +1,6 @@
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const axios = require('axios');
 
 const userModel = require("../models/userModel");
 
@@ -32,7 +33,7 @@ exports.register = (req, res) => {
         expiresIn: "1h",
       });
 
-      res.status(201).json({ auth: true, token, username: username});
+      res.status(201).json({ auth: true, token: token, username: username });
     });
   });
 };
@@ -65,7 +66,7 @@ exports.login = (req, res) => {
 
     console.log(token);
 
-    res.status(200).json({ auth: true, token, username: user.username });
+    res.status(200).json({ auth: true, token: token, username: username });
   });
 };
 

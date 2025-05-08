@@ -8,35 +8,71 @@ import SalonCreateur from '../components/SalonCreateur.vue';
 import SalonUtilisateur from '@/components/SalonUtilisateur.vue';
 import ChargementMulti from '@/components/ChargementMulti.vue';
 import { useRouter } from 'vue-router';
+import { connectSocket, createRoomAndJoin, disconnectSocket, joinRoom } from '@/services/socket';
+import { useSalonStore } from '@/stores/salonStore';
 
 const overlayType = ref<string>('');
 const showOverlay = ref(false);
-const salonCode = ref('');
+const salonCode = ref<number>(-1);
 const toggleOverlay = (type?: string, code?: string) => {
+  console.log('debut toggle overlay')
   if (type){
   overlayType.value =type;
-  console.log("test type overlay");
+  console.log(type);
     if (code) {
-      salonCode.value = code;
+      salonCode.value = parseInt(code);
+      console.log(code)
     }
   }
   showOverlay.value= !showOverlay.value;
-  console.log("test overlay");
+  console.log(showOverlay.value);
+  console.log('fin toggle overlay')
 }
 
 
 
 const router = useRouter();
 
-function listenLogout():void
+function logout():void
 {
   localStorage.removeItem("token");
-  localStorage.removeItem("user");
+  localStorage.removeItem("username");
   router.push("/")
 }
+
+const username = ref<string>('')
+
+const savedUsername = localStorage.getItem("username");
+
+if(savedUsername!==null)
+{
+  username.value=savedUsername
+}else{
+  logout();
+}
+
+const salonStore = useSalonStore();
+
+watch(
+  () => ({ show: showOverlay.value, type: overlayType.value }),
+  ({ show, type }) => {
+    if (show && type === 'createSalon') {
+      createRoomAndJoin(username.value, salonStore);
+    }else if(show && type === 'joinSalon'){
+      joinRoom(salonCode.value,username.value, salonStore);
+    }
+    else if (!show || (show && type !== 'createSalon')) {
+      disconnectSocket();
+    }
+  }
+);
 </script>
 
 <template>
+  <div class="dashboard-container">
+    <HautPage >
+      <button class="deco" @click="logout"> Se déconnecter</button>
+    </HautPage>
 
 
   <main class="dashboard-container">
