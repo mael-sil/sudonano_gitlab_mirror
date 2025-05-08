@@ -5,7 +5,6 @@
 <template>
   <div class='pied'>
     <div class="content">
-      <h1 class="caption">SudoNano</h1>
       <div class="icons">
         <img src='/fbicon.svg' alt="Facebook">
         <img src='/igicon.svg' alt="Instagram">
