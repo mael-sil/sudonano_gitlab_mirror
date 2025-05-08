@@ -1,27 +1,44 @@
 <script setup lang="ts">
-  import { ref } from 'vue'
+  import { storeToRefs } from 'pinia';
+import { ref, watch } from 'vue'
+import { useSalonStore } from '@/stores/salonStore';
+import { leaveRoom } from '@/services/socket';
 
-  interface Player {
-    id:number
-    name: string
-    iconPath: string
-  }
-  const players = ref<Player[]>([
-    { id: 1, name: 'Pierre Pliff',iconPath:'/test.png'},
-    { id: 2, name: 'Slalom dd',iconPath:'/test2.png'},
-  ])
+
+  const salonStore = useSalonStore();
+
+  const { joueurs } = storeToRefs(salonStore);
+
   const emit = defineEmits(['close'])
+
+  watch(joueurs, (newJoueurs) => {
+    if (newJoueurs.length === 0) {
+      console.log('vide');
+
+      alert('Le créateur du salon a supprimé le salon')
+      emit('close');
+    }
+  });
+
+
+
+  function listenQuit(){
+    leaveRoom(salonStore);
+
+
+    emit('close');
+  }
 </script>
 
 <template>
   <div class="salon">
 
     <div class="hautPage">
-      <h1 class="nomSalon">Salon #1750</h1>
+      <h1 class="nomSalon">Salon #{{String(salonStore.codeSalon).padStart(4,'0')}}</h1>
       <p class="envoiCode">Envoyez le code à vos amis pour qu'ils puissent vous rejoindre</p>
     </div>
     <div class="listeJoueurs">
-      <div v-for="player in players"
+      <div v-for="player in joueurs"
         :key="player.id"
         class="player-container">
         <img :src="player.iconPath"
@@ -32,7 +49,7 @@
     </div>
     <div class="boutons">
       <p class="wait">Patientez pendant que le créateur lance sa partie...</p>
-      <button class="quit" @click="emit('close')">Quitter le salon</button>
+      <button class="quit" @click="listenQuit">Quitter le salon</button>
     </div>
   </div>
 </template>

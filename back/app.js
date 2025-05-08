@@ -4,6 +4,7 @@ const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
 const axios = require('axios');
+const { setupSocketServer } = require('./socket');
 
 const app = express();
 
@@ -44,6 +45,12 @@ app.get('/api/sudoku', async (req, res) => {
 app.use('/auth', authRouter);
 
 // Créer serveur HTTPS
-https.createServer(sslOptions, app).listen(3000, () => {
+const httpsServer = https.createServer(sslOptions, app)
+
+setupSocketServer(httpsServer);
+
+httpsServer.listen(3000, () => {
     console.log('HTTPS Server running at https://localhost:3000');
 });
+
+
