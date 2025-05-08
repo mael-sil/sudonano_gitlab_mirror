@@ -3,6 +3,8 @@ const https = require('https');
 const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
+const axios = require('axios');
+const { setupSocketServer } = require('./socket');
 
 
 const app = express();
@@ -32,6 +34,13 @@ app.get('/', (req, res) => {
 app.use('/auth', authRouter);
 app.use('/api', apiRouter);
 
-https.createServer(sslOptions, app).listen(3000, () => {
+// Créer serveur HTTPS
+const httpsServer = https.createServer(sslOptions, app)
+
+setupSocketServer(httpsServer);
+
+httpsServer.listen(3000, () => {
     console.log('HTTPS Server running at https://localhost:3000');
 });
+
+

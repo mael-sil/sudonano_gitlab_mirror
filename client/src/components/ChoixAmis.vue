@@ -8,10 +8,10 @@ const handleCreateSalon = () =>{
   emit('close')
 }
 const handleSubmit = () => {
-  if (salonCode.value.length === 6) {
+  //if (salonCode.value.length === 6) {
     emit('close')
     emit('joinSalon', salonCode.value)
-  }
+  //}
 }
 </script>
 
