@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, watch } from 'vue';
+import { onMounted, watch, onBeforeUnmount } from 'vue';
 import { useGameStore } from '@/stores/gameStore';
 import { BLANK_CHAR } from '@/engine/gameEngine'; // Pour le bouton effacer
 
@@ -16,12 +16,28 @@ function handleCellClick(row: number, col: number): void {
   gameStore.selectGridCell(row, col);
 }
 
+function handleKeyDown(event: KeyboardEvent) {
+  const key = event.key
+  if (/^[1-9]$/.test(key)) {
+    gameStore.enterNumberInSelectedCell(parseInt(key))
+  }
+
+
+  if (key === 'Delete') {
+    gameStore.enterNumberInSelectedCell(0)
+  }
+}
+onMounted(() => {
+  window.addEventListener('keydown', handleKeyDown)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', handleKeyDown)
+})
+
+
 function handleNewGame(): void {
   gameStore.startNewGame();
-}
-
-function handleErase(): void {
-  gameStore.eraseSelectedNumber();
 }
 
 onMounted(() => {
@@ -77,15 +93,10 @@ onMounted(() => {
 
       <div class="game-controls">
         <button @click="handleNewGame" class="new-game-btn" :disabled="gameStore.isGameLocked">Nouveau jeu</button>
-        <button
-            @click="handleErase"
-            class="erase-btn"
-            :disabled="!gameStore.selectedCell || gameStore.isGameLocked || gameStore.isCellPrefilled(gameStore.selectedCell.row, gameStore.selectedCell.col)"
-        >Effacer</button>
       </div>
 
       <div v-if="gameStore.isGameCompleted" class="game-completed">
-        Félicitations ! Vous avez résolu le puzzle avec {{ gameStore.points }} point(s).
+        Félicitations ! Vous avez résolu le puzzle avec {{ gameStore.points }} points.
       </div>
     </div>
   </div>
@@ -115,8 +126,14 @@ onMounted(() => {
 .penalty-message {
   color: red;
   font-weight: bold;
+  font-size: 2rem;
   text-align: center;
   margin-bottom: 10px;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  top: 50%;
+  left: 50%;
+  position: fixed;
 }
 
 
@@ -228,10 +245,6 @@ onMounted(() => {
   background-color: #5cb85c;
 }
 
-.erase-btn {
-  background-color: #f44336;
-  border-color: #d32f2f;
-}
 .erase-btn:hover:not(:disabled) {
   background-color: #e5534b;
 }
@@ -240,10 +253,16 @@ onMounted(() => {
   margin-top: 20px;
   padding: 10px;
   text-align: center;
+  font-size: 2rem;
   background-color: #6e2e74;
   color: white;
   border: 1px solid #3c2a41;
   border-radius: 4px;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  top: 50%;
+  left: 50%;
+  position: fixed;
 }
 
 @media (max-width: 800px) {
