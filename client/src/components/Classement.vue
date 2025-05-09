@@ -13,9 +13,6 @@ const joueurs = ref([
 </script>
 <template>
 <div id="all">
-<h2>
-  Classement
-</h2>
 <div id="classement">
     <div class="participant" v-for="p in joueurs" :key="p.id">
     <div class="avatar">
@@ -32,18 +29,27 @@ const joueurs = ref([
 </template>
 <style scoped>
 #all{
-  border: 4px solid purple;
+
+  border-radius: 4rem;
+  background-color: purple;
+  box-shadow: 0 0 30px rgba(255, 0, 255, 0.6);
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2rem;
 }
 h2{
   color: white;
+  align-items: center;
+
 }
 #classement{
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
+  display: flex;
+  flex-direction: row;
   color: white;
-  justify-content: center;
-  margin: 1rem;
+
 }
 .participant{
   display: flex;

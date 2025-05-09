@@ -13,6 +13,7 @@ function listenLogin(event: Event): void{
 
   console.log(formData)
 
+
   fetch('https://localhost:3000/auth/login', {
       method: 'POST',
       headers: {
