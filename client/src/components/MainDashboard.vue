@@ -7,7 +7,7 @@ const router = useRouter();
 
 
 const gameStore = useGameStore()
-const pseudo = localStorage.getItem("user");
+const pseudo = localStorage.getItem("username");
 
 function solo(event : Event): void{
   gameStore.setTypeJeu('solo');
