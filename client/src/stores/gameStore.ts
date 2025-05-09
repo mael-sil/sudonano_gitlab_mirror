@@ -198,6 +198,12 @@ export const useGameStore = defineStore('game', {
         }
     },
 
+    eraseSelectedNumber() {
+        if (this.selectedCell && this.canEnterNumberInSelectedCell) {
+            this.enterNumberInSelectedCell(BLANK_CHAR);
+        }
+    },
+
     setChiffreSelectionne(chiffre: number | null) {
       this.chiffreSelectionne = chiffre;
       if (chiffre !== null && this.selectedCell && this.canEnterNumberInSelectedCell) {
