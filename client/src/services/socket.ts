@@ -67,10 +67,20 @@ export function joinRoom(roomID: number, pseudo: string,  salonStore: ReturnType
     console.log(salonStore.joueurs)
   });
 
+  socket.on("launch-game", () =>
+  {
+    console.log("launch game")
+    salonStore.setGameLaunchState(true);
+  })
+
   socket.on('room-deleted', () =>
   {
     salonStore.reset()
   })
+}
+
+export function launchGame(salonStore: ReturnType<typeof useSalonStore>){
+  socket?.emit('launch-game',salonStore.codeSalon);
 }
 
 export function leaveRoom(salonStore: ReturnType<typeof useSalonStore>){

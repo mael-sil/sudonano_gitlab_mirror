@@ -81,6 +81,10 @@ function setupSocketServer(httpsServer) {
         rooms.delete(roomId)
     })
 
+    socket.on("launch-game", (roomId) => {
+      socket.to(roomId).emit("launch-game")
+    })
+
     socket.on("disconnect", function () {
         playersBySocket.delete(socket.id)
 

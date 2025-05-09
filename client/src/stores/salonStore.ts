@@ -7,6 +7,7 @@ export const useSalonStore = defineStore('salon', {
     joueurs: [] as Player[],
     codeSalon: -1 as number,
     pseudoLocal: '' as string,
+    gameLaunchState: false as boolean,
   }),
   actions: {
     setJoueurs(pseudos: Player[]) {
@@ -17,6 +18,9 @@ export const useSalonStore = defineStore('salon', {
     },
     setPseudoLocal(pseudo: string) {
       this.pseudoLocal = pseudo;
+    },
+    setGameLaunchState(value: boolean) {
+      this.gameLaunchState = value;
     },
     reset() {
       this.codeSalon = -1
