@@ -1,27 +1,23 @@
 <script setup lang="ts">
+import { useSalonStore } from '@/stores/salonStore';
+import { storeToRefs } from 'pinia';
 import { ref } from 'vue';
-const joueurs = ref([
-  { id: 1, img:"/avatar1.png", nom: "Pierre Pliff", score: 52 },
-  { id: 2, img:"/avatar2.png", nom: "Slalom dd", score: 31 },
-  { id: 3, img:"/avatar3.png", nom: "Petit Pois", score: 10},
-  { id: 4, img:"/avatar4.png", nom: "Infierno", score: 0 },
-  { id: 5, img:"/avatar5.png", nom: "Hater du 69", score: 0 },
-  { id: 6, img:"/avatar6.png", nom: "Amandine du 38", score: 0},
-  { id: 7, img:"/avatar7.png", nom: "Feu rouge du 42", score: 0 },
-  { id: 8, img:"/avatar8.png", nom: "Solange", score: 0 },
-]);
+
+const salonStore = useSalonStore();
+
+const { joueurs } = storeToRefs(salonStore);
 </script>
 <template>
 <div id="all">
 <div id="classement">
     <div class="participant" v-for="p in joueurs" :key="p.id">
     <div class="avatar">
-      <img :src="p.img" alt="test" />
+      <img :src="p.iconPath" alt="test" />
     </div>
     <div class="infos">
       <p class="rang"> 1er </p>
-      <p class="nom"> {{ p.nom }} </p>
-      <p class="score"> {{ p.score }} % </p>
+      <p class="nom"> {{ p.name }} </p>
+      <p class="score"> {{ p.progression }} % </p>
     </div>
     </div>
 </div>

@@ -11,6 +11,7 @@ import {
   BLANK_CHAR,
   type Cell,
 } from '@/engine/gameEngine';
+import { updateScore } from '@/services/socket';
 
 const PENALTY_DELAY = 2000; // Temps de pénalité en ms
 
@@ -166,6 +167,8 @@ export const useGameStore = defineStore('game', {
         } else {
             this.isGameCompleted = false;
         }
+
+        updateScore(this.gameProgressPercentage)
 
       } else {
         const tempBoard = updateGridWithValue(this.currentBoard, row, col, num);

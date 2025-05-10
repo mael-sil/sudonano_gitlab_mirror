@@ -5,7 +5,10 @@ import type { Player } from '@/models/player';
 
 let socket: Socket | null = null;
 
-export function connectSocket(): Socket {
+let salonStoreGlobal: ReturnType<typeof useSalonStore> | null = null;
+
+export function connectSocket(salonStore: ReturnType<typeof useSalonStore>): Socket {
+  salonStoreGlobal=salonStore
   if (!socket) {
     socket = io('https://localhost:3000', {
       secure: true,
@@ -30,7 +33,7 @@ export function connectSocket(): Socket {
 }
 
 export function createRoomAndJoin(pseudo: string, salonStore: ReturnType<typeof useSalonStore>){
-  socket = connectSocket();
+  socket = connectSocket(salonStore);
 
   socket.emit('create-room');
 
@@ -42,7 +45,7 @@ export function createRoomAndJoin(pseudo: string, salonStore: ReturnType<typeof 
 
 export function joinRoom(roomID: number, pseudo: string,  salonStore: ReturnType<typeof useSalonStore>){
   if(!socket){
-    socket = connectSocket();
+    socket = connectSocket(salonStore);
   }
 
   socket.emit('join-room',roomID,pseudo);
@@ -52,13 +55,13 @@ export function joinRoom(roomID: number, pseudo: string,  salonStore: ReturnType
   salonStore.setPseudoLocal(pseudo)
 
   socket.on('room-players', (pseudos) => {
-    console.log(pseudos)
+    console.log("players"+pseudos)
 
     const player: Player[]=[]
 
-    pseudos.forEach((elt: string,index: number)=>
+    pseudos.forEach((elt: { nom: string; score: number},index: number)=>
     {
-      player.push({id: index, name: elt, iconPath:'/test.png'})
+      player.push({id: index, name: elt.nom, iconPath:'/test.png', progression: elt.score})
     }
     )
 
@@ -71,6 +74,7 @@ export function joinRoom(roomID: number, pseudo: string,  salonStore: ReturnType
   {
     console.log("launch game")
     salonStore.setGameLaunchState(true);
+    salonStore.initProgression();
   })
 
   socket.on('room-deleted', () =>
@@ -95,6 +99,11 @@ export function deleteRoom(salonStore: ReturnType<typeof useSalonStore>){
   console.log('delete-room')
   socket?.emit('delete-room',salonStore.codeSalon);
 
+}
+
+export function updateScore(score: number){
+  console.log('update-score')
+  socket?.emit('update-score',salonStoreGlobal?.codeSalon, score);
 }
 
 export function disconnectSocket(): void {

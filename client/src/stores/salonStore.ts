@@ -22,6 +22,12 @@ export const useSalonStore = defineStore('salon', {
     setGameLaunchState(value: boolean) {
       this.gameLaunchState = value;
     },
+    initProgression(){
+      this.joueurs.forEach((elt) =>
+      {
+        elt.progression=0;
+      })
+    },
     reset() {
       this.codeSalon = -1
       this.joueurs = []

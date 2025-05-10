@@ -49,7 +49,7 @@ function setupSocketServer(httpsServer) {
 
         const players = rooms.get(roomId);
 
-        players.push(pseudo);
+        players.push({nom: pseudo, score: null});
         console.log(players)
 
         rooms.set(roomId, players);
@@ -83,6 +83,35 @@ function setupSocketServer(httpsServer) {
 
     socket.on("launch-game", (roomId) => {
       socket.to(roomId).emit("launch-game")
+
+      let players = rooms.get(roomId)
+
+      players.forEach(element => {
+        element.score=0;
+      });
+
+      rooms.set(roomId,players)
+
+    })
+
+    socket.on("update-score", (roomID, score) =>{
+      console.log('update-score')
+      pseudo = playersBySocket.get(socket.id)
+
+      let players = rooms.get(roomID)
+
+      console.log(players);
+
+      players.forEach(element => {
+        if (element.nom===pseudo) {
+          element.score=score;
+        }
+      });
+
+      console.log(players)
+
+      io.to(roomID).emit('room-players', players);
+      
     })
 
     socket.on("disconnect", function () {
