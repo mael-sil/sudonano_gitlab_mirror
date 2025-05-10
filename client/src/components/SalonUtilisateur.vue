@@ -3,11 +3,14 @@
 import { ref, watch } from 'vue'
 import { useSalonStore } from '@/stores/salonStore';
 import { leaveRoom } from '@/services/socket';
-
+import { useRouter } from 'vue-router';
+import { useGameStore } from '@/stores/gameStore';
+const router = useRouter();
 
   const salonStore = useSalonStore();
+  const gameStore = useGameStore()
 
-  const { joueurs } = storeToRefs(salonStore);
+  const { joueurs, gameLaunchState} = storeToRefs(salonStore);
 
   const emit = defineEmits(['close'])
 
@@ -17,6 +20,15 @@ import { leaveRoom } from '@/services/socket';
 
       alert('Le créateur du salon a supprimé le salon')
       emit('close');
+    }
+  });
+
+  watch(gameLaunchState, (gameLaunchState) =>
+  {
+    console.log("gameLaunchState"+gameLaunchState);
+    if(gameLaunchState===true){
+      gameStore.setTypeJeu('multi')
+      router.push('/game')
     }
   });
 
