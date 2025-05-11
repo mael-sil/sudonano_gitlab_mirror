@@ -5,6 +5,7 @@ import { useRouter } from 'vue-router';
 const router = useRouter();
 
 const errorRegister = ref(false);
+const errorMessage = ref('');
 
 function listenRegister(event: Event): void {
 
@@ -12,6 +13,16 @@ function listenRegister(event: Event): void {
   const formData = new FormData(form);
 
   console.log(formData)
+
+  errorRegister.value=false;
+  errorMessage.value=""
+
+  if(formData.get('password')!==formData.get('validation-password'))
+{
+  errorRegister.value=true;
+  errorMessage.value="Les deux mot de passe sont différent"
+  return;
+}
 
   fetch('https://localhost:3000/auth/register', {
     method: 'POST',
@@ -33,8 +44,9 @@ function listenRegister(event: Event): void {
         console.log(response.status);
         if(response.status===409){
           errorRegister.value=true;
+          errorMessage.value="Mail ou pseudo déjà utilisé";
         }
-        throw ("Err " + response.status);
+        throw ("Err " + response.json);
       }
     })
     .then(function (data) {
@@ -71,11 +83,11 @@ function listenRegister(event: Event): void {
       </div>
       <div class="field">
         <label for="validation-password">Confirmer le mot de Passe :</label>
-        <input type="validation-password" id="validation-password" name="validation-password" placeholder="Mot de passe"
+        <input type="password" id="validation-password" name="validation-password" placeholder="Mot de passe"
           required>
       </div>
       <div id="inscription_erreur" :class="{ error: errorRegister, hidden: !errorRegister, errorField: true }">
-        <p>Pseudo déjà utilisé</p>
+        <p>{{ errorMessage }}</p>
       </div>
       <button type="submit">Valider</button>
     </form>

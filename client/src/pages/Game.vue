@@ -8,18 +8,90 @@ import ClavierSolo from '@/components/ClavierSolo.vue'
 import Abandon from '@/components/Abandon.vue';
 import { useGameStore } from '@/stores/gameStore'
 import {ref} from 'vue'
-
+import MalusComponent from '@/components/MalusComponent.vue';
+import BonusComponent from '@/components/BonusComponent.vue';
 const gameStore = useGameStore()
-const showOverlay = ref(false);
 
+const overlayType = ref<string>('');
+const showOverlay = ref(false);
+const toggleOverlay = (type?: string) => {
+  if (type){
+    overlayType.value = type;
+    showOverlay.value = true;
+  } else {
+    showOverlay.value = false;
+    overlayType.value = '';
+  }
+};
+
+const applyMalus = (malusType: string) => {
+  if (malusType === 'Brouillage') {
+    if (gameStore.points >= 4){
+    gameStore.triggerBlur();
+    gameStore.points = gameStore.points - 4;
+    } else {
+      gameStore.notEnoughPoints = true;
+      setTimeout(() => {
+      gameStore.notEnoughPoints = false;},
+      2000
+    );
+    }
+  } else if (malusType === 'Blocage') {
+    if (gameStore.points >= 4) {
+      gameStore.isGameLocked = true;
+    setTimeout(() => {
+      gameStore.isGameLocked = false;},
+      5000
+    );
+    gameStore.points = gameStore.points - 4;
+    } else {
+      gameStore.notEnoughPoints = true;
+      setTimeout(() => {
+      gameStore.notEnoughPoints = false;},
+      2000);
+    }
+  } else if (malusType === 'Suppression'){
+    if (gameStore.points >= 4){
+    gameStore.triggerDeleteRandomUserNumber();
+    gameStore.points = gameStore.points - 4;
+  } else {
+    gameStore.notEnoughPoints = true;
+      setTimeout(() => {
+      gameStore.notEnoughPoints = false;},
+      2000);
+    }
+  };
+}
+
+
+const applyBonus = (bonusType: string) => {
+  if (bonusType === 'Vision' && gameStore.points >= 10) {
+
+    gameStore.points = gameStore.points - 10;
+  } else if (bonusType === 'Remplissage') {
+    if (gameStore.points >= 6) {
+    gameStore.triggerFillRandomEmptyCellBonus();
+    gameStore.points = gameStore.points - 6;
+    } else {
+      gameStore.notEnoughPoints = true;
+      setTimeout(() => {
+      gameStore.notEnoughPoints = false;},
+      2000);
+    }
+    }
+  };
 
 </script>
 
 <template>
 
     <Header>
-      <button class="abandonner" @click="showOverlay = true"> J'abandonne </button>
-      <Abandon :visible="showOverlay" @close="showOverlay=false"></Abandon>
+
+      <button class="abandonner" @click="toggleOverlay('abandon')"> J'abandonne </button>
+
+      <Abandon :visible="showOverlay && overlayType === 'abandon'" @close="toggleOverlay()"></Abandon>
+
+
     </Header>
 
   <main>
@@ -27,8 +99,22 @@ const showOverlay = ref(false);
     <div id="global">
       <Grille/>
       <div id="clavier">
-        <Claviermulti v-if="gameStore.typeJeu === 'multi'" />
-        <ClavierSolo/>
+        <ClavierMulti v-if="gameStore.typeJeu === 'multi'" @toggle-overlay="toggleOverlay"/>
+        <Teleport to="body">
+        <MalusComponent
+        v-if="showOverlay && overlayType === 'Malus'"
+        class="overlay"
+        @close="toggleOverlay"
+        @selectMalus="applyMalus"/>
+
+        <BonusComponent
+        v-if="showOverlay && overlayType === 'Bonus'"
+        class="overlay"
+        @close="toggleOverlay"
+        @selectBonus="applyBonus"/>
+
+        </Teleport>
+        <ClavierSolo  v-if="gameStore.typeJeu === 'solo'"/>
       </div>
 
 
@@ -85,7 +171,19 @@ main{
 .abandonner:hover {
   transform: scale(1.2);
 }
-
+.overlay {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  background-color: black;
+  padding: 2rem;
+  border: 3px solid purple;
+  border-radius: 8px;
+}
 
 
 @media (max-width: 800px) {

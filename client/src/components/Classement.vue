@@ -1,44 +1,26 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import { useGameStore } from '@/stores/gameStore'
-import { storeToRefs } from 'pinia';
 import { useSalonStore } from '@/stores/salonStore';
-import { deleteRoom } from '@/services/socket';
+import { storeToRefs } from 'pinia';
+import { ref } from 'vue';
 
+const salonStore = useSalonStore();
 
-  const salonStore = useSalonStore();
-
-  const { joueurs } = storeToRefs(salonStore);
-
-const joueur = ref([
-  { id: 1, img:"/avatar1.png", nom: "Pierre Pliff", score: 52 },
-  { id: 2, img:"/avatar2.png", nom: "Slalom dd", score: 31 },
-  { id: 3, img:"/avatar3.png", nom: "Petit Pois", score: 10},
-  { id: 4, img:"/avatar4.png", nom: "Infierno", score: 0 },
-  { id: 5, img:"/avatar5.png", nom: "Hater du 69", score: 0 },
-  { id: 6, img:"/avatar6.png", nom: "Amandine ", score: 0},
-  { id: 7, img:"/avatar7.png", nom: "Feu rouge ", score: 0 },
-  { id: 8, img:"/avatar8.png", nom: "Solange", score: 0 },
-]);
+const { joueurs } = storeToRefs(salonStore);
 </script>
 <template>
 <div id="all">
   <div id="classement">
     <div class="participant" v-for="p in joueurs" :key="p.id">
-      <div id="position">
-        <p class="rang"> 1er </p>
-      </div>
-      <div id="profil">
-        <div class="avatar">
-          <img :src="p.iconPath" alt="avatar du joueur" />
-        </div>
-        <div class="infos">
-          <p class="nom"> {{ p.name }} </p>
-          <p class="score"> 50 % </p>
-        </div>
-      </div>
+    <div class="avatar">
+      <img :src="p.iconPath" alt="test" />
     </div>
-  </div>
+    <div class="infos">
+      <p class="rang"> 1er </p>
+      <p class="nom"> {{ p.name }} </p>
+      <p class="score"> {{ p.progression }} % </p>
+    </div>
+    </div>
+</div>
 </div>
 </template>
 <style scoped>
@@ -135,8 +117,8 @@ h2{
   gap: 0.5rem;
 }
 .participant {
-  flex: 1 1 0;               /* chaque carte prend une part égale */
-  min-width: 0;              /* pour que le texte soit tronqué si besoin */
+  flex: 1 1 0;
+  min-width: 0;
   padding: 0.3rem;
 
 }
@@ -172,7 +154,7 @@ h2{
 
 }
 .participant {
-  flex: 1 1 0;               /* chaque carte prend une part égale */
+  flex: 1 1 0;
   padding: 0.2vh;
   width: 100vw;
 }

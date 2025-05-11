@@ -5,7 +5,9 @@
   import type { Player } from '@/models/player';
   import { storeToRefs } from 'pinia';
   import { useSalonStore } from '@/stores/salonStore';
-  import { deleteRoom } from '@/services/socket';
+  import { deleteRoom, launchGame } from '@/services/socket';
+
+
 
   const router = useRouter();
 
@@ -20,6 +22,7 @@ const gameStore = useGameStore()
 
 function choisirMulti() {
   gameStore.setTypeJeu('multi')
+  launchGame(salonStore);
   router.push('/game')
 }
 

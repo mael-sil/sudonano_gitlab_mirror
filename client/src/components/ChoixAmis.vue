@@ -17,27 +17,27 @@ const handleSubmit = () => {
 
 <template>
   <div class="choixNb" v-bind="$attrs">
-    <button class="close-btn" @click="emit('close')">×</button>
-  <div class="titre">
-    <p>Rejoindre le salon avec le code</p>
-    <form @submit.prevent="handleSubmit">
-    <input
-      v-model="salonCode"
-      class="inp1"
-      name="codeSalon"
-      type="text"
-      placeholder="Entrez le code du salon"
-      maxlength="6"
-      pattern="[A-Za-z0-9]+"
-      required
-    >
-        <button type="submit" class="submit-btn">Rejoindre</button>
-      </form>
-  </div>
-  <div class="else">
-    <p class="else1">OU</p>
-    <button class="buttonCreate" @click="handleCreateSalon"> Créer un salon </button>
-  </div>
+      <button class="close-btn" @click="emit('close')">×</button>
+        <div class="titre">
+          <p>Rejoindre le salon avec le code</p>
+          <form @submit.prevent="handleSubmit">
+          <input
+            v-model="salonCode"
+            class="inp1"
+            name="codeSalon"
+            type="text"
+            placeholder="Entrez le code du salon"
+            maxlength="6"
+            pattern="[A-Za-z0-9]+"
+            required
+            >
+              <button type="submit" class="submit-btn">Rejoindre</button>
+            </form>
+        </div>
+    <div class="else">
+      <p class="else1">OU</p>
+      <button class="buttonCreate" @click="handleCreateSalon"> Créer un salon </button>
+    </div>
 </div>
 </template>
 

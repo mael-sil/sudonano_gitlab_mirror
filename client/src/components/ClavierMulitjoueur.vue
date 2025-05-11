@@ -2,6 +2,9 @@
 import { useGameStore } from '@/stores/gameStore'
 import { ref, computed } from 'vue'
 
+
+const emit = defineEmits(['toggle-overlay'])
+
 const gameStore = useGameStore()
 
 // Numéro sélectionné pour mise en évidence
@@ -20,11 +23,12 @@ function setNumber(chiffre: number) {
 <template>
 
 <div class="attaques">
-    <button class="malus">
-      Malus 15pts
+    <button class="malus" @click="$emit('toggle-overlay', 'Malus')">
+      Malus {{ gameStore.points }} pts
+
     </button>
-    <button class="bonus">
-      Bonus 15pts
+    <button class="bonus" @click="$emit('toggle-overlay', 'Bonus')">
+      Bonus {{ gameStore.points }} pts
     </button>
 </div>
 
