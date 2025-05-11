@@ -15,23 +15,15 @@ const gameStore = useGameStore()
 const overlayType = ref<string>('');
 const showOverlay = ref(false);
 const toggleOverlay = (type?: string) => {
-   console.log('--- TOGGLE OVERLAY (Game.vue) START ---');
-  console.log('Input -> type:', type);
-  console.log('Before -> showOverlay:', showOverlay.value, '| overlayType:', overlayType.value);
-
   if (type){
     overlayType.value = type;
-    showOverlay.value = true; // Afficher l'overlay si un type est fourni
+    showOverlay.value = true;
   } else {
-    //Fermer l'overlay si aucun type n'est fourni (appel depuis @close)
     showOverlay.value = false;
-    // Optionnel: réinitialiser overlayType pour un état plus propre
     overlayType.value = '';
   }
-
-  console.log('After -> showOverlay:', showOverlay.value, '| overlayType:', overlayType.value);
-  console.log('--- TOGGLE OVERLAY (Game.vue) END ---');
 };
+
 const applyMalus = (malusType: string) => {
   if (malusType === 'Brouillage') {
     if (gameStore.points >= 4){
@@ -58,7 +50,6 @@ const applyMalus = (malusType: string) => {
       gameStore.notEnoughPoints = false;},
       2000);
     }
-
   } else if (malusType === 'Suppression'){
     if (gameStore.points >= 4){
     gameStore.triggerDeleteRandomUserNumber();
@@ -71,6 +62,8 @@ const applyMalus = (malusType: string) => {
     }
   };
 }
+
+
 const applyBonus = (bonusType: string) => {
   if (bonusType === 'Vision' && gameStore.points >= 10) {
 

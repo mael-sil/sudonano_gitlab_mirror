@@ -7,7 +7,7 @@ import {
   isBlockCompleteAndCorrect,
   isPuzzleSolved,
   updateGridWithValue,
-  BLANK_CHAR, // Assurez-vous que BLANK_CHAR est bien défini (souvent 0 ou '.')
+  BLANK_CHAR,
   type Cell,
   type BlockCoordinates,
 } from '@/engine/gameEngine';
@@ -44,7 +44,7 @@ export const useGameStore = defineStore('game', {
     wrongInput: false,
     completedRows: Array(9).fill(false) as boolean[],
     completedCols: Array(9).fill(false) as boolean[],
-    completedBlocks: Array(9).fill(false) as boolean[], // 9 blocs, index 0-8
+    completedBlocks: Array(9).fill(false) as boolean[],
     typeJeu: 'solo' as 'solo' | 'multi',
   }),
 
