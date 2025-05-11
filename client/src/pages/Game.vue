@@ -18,7 +18,6 @@ const showOverlay = ref(false);
 <template>
 
     <Header>
-
       <button class="abandonner" @click="showOverlay = true"> J'abandonne </button>
       <Abandon :visible="showOverlay" @close="showOverlay=false"></Abandon>
     </Header>
@@ -33,7 +32,7 @@ const showOverlay = ref(false);
       </div>
 
 
-    <div id="classement" v-if="gameStore.typeJeu === 'multi'">
+    <div id="classement-container" v-if="gameStore.typeJeu === 'multi'">
       <Classement  />
     </div>
   </div>
@@ -67,6 +66,11 @@ main{
   margin-top: 8rem;
 }
 
+#classement-container{
+  color: white;
+  width: 100vw;
+  padding: 2vh;
+}
 
 .abandonner {
   cursor: pointer;
@@ -81,6 +85,7 @@ main{
 .abandonner:hover {
   transform: scale(1.2);
 }
+
 
 
 @media (max-width: 800px) {
@@ -101,7 +106,6 @@ main{
     }
 
     #global{
-
       flex-direction: column;
       align-items: center;
     }
@@ -121,10 +125,10 @@ main{
         flex-direction: column-reverse;
     }
 
-
-    #classement {
-        width: 80%;
-        margin: 2rem auto;
+    #classement-container {
+      order: -1;
+      margin-bottom: 1.5rem;
+      padding: 0;
     }
 
 

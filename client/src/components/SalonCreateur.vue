@@ -5,7 +5,7 @@
   import type { Player } from '@/models/player';
   import { storeToRefs } from 'pinia';
   import { useSalonStore } from '@/stores/salonStore';
-import { deleteRoom } from '@/services/socket';
+  import { deleteRoom } from '@/services/socket';
 
   const router = useRouter();
 
