@@ -63,8 +63,14 @@ onMounted(() => {
       Difficulté: {{ gameStore.difficulty }}
     </div>
 
-    <p v-if="gameStore.isGameLocked" class="penalty-message">
-        Mauvais choix!
+    <p v-if="gameStore.wrongInput && gameStore.isGameLocked" class="penalty-message">
+        Mauvais choix !
+    </p>
+     <p v-else-if="gameStore.isGameLocked" class="penalty-message">
+        Tu as été bloqué HAHAHA
+    </p>
+    <p v-else-if="gameStore.notEnoughPoints" class="penalty-message">
+        T'as pas assez de points le s
     </p>
 
     <div class="sudoku-container">
@@ -82,7 +88,7 @@ onMounted(() => {
               'prefilled': gameStore.isCellPrefilled(rowIndex, colIndex),
               'selected': gameStore.selectedCell?.row === rowIndex && gameStore.selectedCell?.col === colIndex,
               'locked': gameStore.isGameLocked,
-
+              'blurred': gameStore.isCellInBlurredBlock(rowIndex, colIndex),
             }"
             @click="handleCellClick(rowIndex, colIndex)"
           >
@@ -205,6 +211,12 @@ onMounted(() => {
     background-color: #78737a;
     cursor: not-allowed;
     color: #b0a8b3;
+}
+.sudoku-cell.blurred {
+  filter: blur(4px);
+  pointer-events: none; /* Empêche l'interaction pendant le flou */
+  color: transparent; /* Cache le numéro pendant le flou */
+  text-shadow: 0 0 8px rgba(0,0,0,0.5); /* Optionnel: pour un effet de texte flou */
 }
 .sudoku-cell.locked.prefilled { /* S'assurer que les prefilled restent distincts même lockés */
     background-color: rgb(66, 64, 66) !important;

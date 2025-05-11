@@ -1,4 +1,3 @@
-
 import { defineStore } from 'pinia';
 import {
   stringToGrid,
@@ -8,11 +7,13 @@ import {
   isBlockCompleteAndCorrect,
   isPuzzleSolved,
   updateGridWithValue,
-  BLANK_CHAR,
+  BLANK_CHAR, // Assurez-vous que BLANK_CHAR est bien défini (souvent 0 ou '.')
   type Cell,
+  type BlockCoordinates,
 } from '@/engine/gameEngine';
 
 const PENALTY_DELAY = 2000; // Temps de pénalité en ms
+const ATTACK_DELAY = 5000;
 
 // Interface pour la réponse de l'API
 export interface SudokuResponse {
@@ -22,78 +23,70 @@ export interface SudokuResponse {
 }
 
 export const useGameStore = defineStore('game', {
-  // STATE: Toutes les données réactives de ton jeu
+  // STATE
   state: () => ({
-
     difficulty: 'chargement...',
     rawPuzzle: '',
     rawSolution: '',
-
     currentBoard: [] as number[][],
     initialPuzzle: [] as number[][],
     solution: [] as number[][],
-
-
     selectedCell: null as Cell | null,
     chiffreSelectionne: null as number | null,
-
-
     isLoading: true,
     hasError: false,
     isGameCompleted: false,
     isGameLocked: false,
-
+    blurredBlockInfo: null as BlockCoordinates | null,
     points: 0,
+    notEnoughPoints: false,
+    wrongInput: false,
     completedRows: Array(9).fill(false) as boolean[],
     completedCols: Array(9).fill(false) as boolean[],
-    completedBlocks: Array(9).fill(false) as boolean[],
-
-
+    completedBlocks: Array(9).fill(false) as boolean[], // 9 blocs, index 0-8
     typeJeu: 'solo' as 'solo' | 'multi',
   }),
 
-  // GETTERS: Propriétés calculées basées sur l'état
+  // GETTERS
   getters: {
     isCellPrefilled: (state) => (row: number, col: number): boolean => {
       return state.initialPuzzle.length > 0 && state.initialPuzzle[row]?.[col] !== BLANK_CHAR;
-  },
-
-  getCellDisplayValue: (state) => (row: number, col: number): string => {
+    },
+    getCellDisplayValue: (state) => (row: number, col: number): string => {
       if (!state.currentBoard || state.currentBoard.length === 0 || !state.currentBoard[row]) return '';
       const value = state.currentBoard[row][col];
       return value === BLANK_CHAR ? '' : value.toString();
-  },
-
-  canEnterNumberInSelectedCell: (state): boolean => {
+    },
+    canEnterNumberInSelectedCell: (state): boolean => {
       if (!state.selectedCell || state.isGameLocked || state.isGameCompleted) return false;
       return !(state.initialPuzzle.length > 0 &&
         state.initialPuzzle[state.selectedCell.row]?.[state.selectedCell.col] !== BLANK_CHAR);
-  },
-    // Un exemple de getter pour la progression
+    },
     gameProgressPercentage: (state): number => {
-        if (state.initialPuzzle.length === 0 || state.currentBoard.length === 0) return 0;
-        let filledByUserCorrectly = 0;
-        let totalToFill = 0;
-        for (let r = 0; r < 9; r++) {
-            for (let c = 0; c < 9; c++) {
-                if (state.initialPuzzle[r][c] === BLANK_CHAR) {
-                    totalToFill++;
-                    if (state.currentBoard[r][c] !== BLANK_CHAR && state.currentBoard[r][c] === state.solution[r][c]) {
-                        filledByUserCorrectly++;
-                    }
-                }
+      if (state.initialPuzzle.length === 0 || state.currentBoard.length === 0) return 0;
+      let filledByUserCorrectly = 0;
+      let totalToFill = 0;
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          if (state.initialPuzzle[r][c] === BLANK_CHAR) {
+            totalToFill++;
+            if (state.currentBoard[r][c] !== BLANK_CHAR && state.currentBoard[r][c] === state.solution[r][c]) {
+              filledByUserCorrectly++;
             }
+          }
         }
-        return totalToFill > 0 ? Math.round((filledByUserCorrectly / totalToFill) * 100) : 0;
+      }
+      return totalToFill > 0 ? Math.round((filledByUserCorrectly / totalToFill) * 100) : 0;
     }
   },
 
-
+  // ACTIONS
   actions: {
     async fetchAndInitializePuzzle(difficulty?: string) {
       this.isLoading = true;
       this.hasError = false;
       try {
+
         const apiUrl = 'https://localhost:3000/api/sudoku';
         const response = await fetch(apiUrl, { method: 'GET' });
         if (!response.ok) {
@@ -110,7 +103,6 @@ export const useGameStore = defineStore('game', {
         this.solution = stringToGrid(data.solution);
 
         this.resetGameMetrics();
-
       } catch (error) {
         console.error('Erreur lors de la récupération du puzzle:', error);
         this.hasError = true;
@@ -127,19 +119,21 @@ export const useGameStore = defineStore('game', {
       this.completedRows.fill(false);
       this.completedCols.fill(false);
       this.completedBlocks.fill(false);
+      this.blurredBlockInfo = null;
+      this.notEnoughPoints = false,
+      this.wrongInput = false
     },
 
     startNewGame(difficulty?: string) {
       this.fetchAndInitializePuzzle(difficulty || this.difficulty);
     },
 
-
     selectGridCell(row: number, col: number) {
       if (!this.isGameLocked && !this.isGameCompleted) {
         if (this.isCellPrefilled(row, col)) {
-            this.selectedCell = null;
+          this.selectedCell = null;
         } else {
-            this.selectedCell = { row, col };
+          this.selectedCell = { row, col };
         }
       }
     },
@@ -156,52 +150,174 @@ export const useGameStore = defineStore('game', {
       if (correctMove || num === BLANK_CHAR) {
         this.currentBoard = updateGridWithValue(this.currentBoard, row, col, num);
 
-        if (num !== BLANK_CHAR) {
-             this.checkAndUpdateCompletions(row, col);
-             this.isGameCompleted = isPuzzleSolved(this.currentBoard, this.solution);
-             if (this.isGameCompleted) {
-                this.selectedCell = null;
-                console.log("Jeu terminé ! Points finaux :", this.points);
-             }
-        } else {
-            this.isGameCompleted = false;
-        }
-
+        this._updateAllCompletionsAndGameStatus(row, col, num !== BLANK_CHAR);
       } else {
         const tempBoard = updateGridWithValue(this.currentBoard, row, col, num);
         this.currentBoard = tempBoard;
         this.isGameLocked = true;
+        this.wrongInput = true;
         setTimeout(() => {
-          this.currentBoard = updateGridWithValue(this.currentBoard, row, col, BLANK_CHAR); // Efface le mauvais chiffre
+          this.currentBoard = updateGridWithValue(this.currentBoard, row, col, BLANK_CHAR);
           this.isGameLocked = false;
+          this.wrongInput = false;
         }, PENALTY_DELAY);
       }
       this.setChiffreSelectionne(null);
     },
 
-    checkAndUpdateCompletions(row: number, col: number) {
-        const blockIndex = Math.floor(row / 3) * 3 + Math.floor(col / 3);
+    // Méthode interne pour gérer la mise à jour des complétions et des points
+    _updateAllCompletionsAndGameStatus(row: number, col: number, numberWasAdded: boolean) {
+      const blockRow = Math.floor(row / 3);
+      const blockCol = Math.floor(col / 3);
+      const blockIndex = blockRow * 3 + blockCol;
 
-        if (!this.completedRows[row] && isRowCompleteAndCorrect(this.currentBoard, this.solution, row)) {
-            this.completedRows[row] = true;
-            this.updatePoints(1);
-        }
+      // Vérifier Ligne
+      const isRowNowCorrectAndComplete = isRowCompleteAndCorrect(this.currentBoard, this.solution, row);
+      if (this.completedRows[row] && !isRowNowCorrectAndComplete) { // Était complète, ne l'est plus
+        this.completedRows[row] = false;
+        this.updatePoints(-1);
+      } else if (!this.completedRows[row] && isRowNowCorrectAndComplete) { // N'était pas complète, l'est devenue
+        this.completedRows[row] = true;
+        this.updatePoints(1);
+      }
 
-        if (!this.completedCols[col] && isColumnCompleteAndCorrect(this.currentBoard, this.solution, col)) {
-            this.completedCols[col] = true;
-            this.updatePoints(1);
-        }
+      // Vérifier Colonne
+      const isColNowCorrectAndComplete = isColumnCompleteAndCorrect(this.currentBoard, this.solution, col);
+      if (this.completedCols[col] && !isColNowCorrectAndComplete) {
+        this.completedCols[col] = false;
+        this.updatePoints(-1);
+      } else if (!this.completedCols[col] && isColNowCorrectAndComplete) {
+        this.completedCols[col] = true;
+        this.updatePoints(1);
+      }
 
-        if (!this.completedBlocks[blockIndex] && isBlockCompleteAndCorrect(this.currentBoard, this.solution, Math.floor(row / 3), Math.floor(col / 3))) {
-            this.completedBlocks[blockIndex] = true;
-            this.updatePoints(2);
-        }
+      // Vérifier Bloc
+      const isBlockNowCorrectAndComplete = isBlockCompleteAndCorrect(this.currentBoard, this.solution, blockRow, blockCol);
+      if (this.completedBlocks[blockIndex] && !isBlockNowCorrectAndComplete) {
+        this.completedBlocks[blockIndex] = false;
+        this.updatePoints(-2);
+      } else if (!this.completedBlocks[blockIndex] && isBlockNowCorrectAndComplete) {
+        this.completedBlocks[blockIndex] = true;
+        this.updatePoints(2);
+      }
+
+      // Si un chiffre a été effacé, le jeu ne peut plus être complété (s'il l'était)
+      if (!numberWasAdded) {
+          this.isGameCompleted = false;
+      } else { // Un chiffre a été ajouté, vérifier si le puzzle est résolu
+          this.isGameCompleted = isPuzzleSolved(this.currentBoard, this.solution);
+          if (this.isGameCompleted) {
+            this.selectedCell = null;
+            console.log("Jeu terminé ! Points finaux :", this.points);
+          }
+      }
     },
 
-    eraseSelectedNumber() {
-        if (this.selectedCell && this.canEnterNumberInSelectedCell) {
-            this.enterNumberInSelectedCell(BLANK_CHAR);
+    isCellInBlurredBlock(rowIndex: number, colIndex: number): boolean {
+      if (!this.blurredBlockInfo) {
+        return false;
+      }
+      const cellBlockRow = Math.floor(rowIndex / 3);
+      const cellBlockCol = Math.floor(colIndex / 3);
+      return (
+        cellBlockRow === this.blurredBlockInfo.blockRow &&
+        cellBlockCol === this.blurredBlockInfo.blockCol
+      );
+    },
+
+    setBlurredBlock(blockRow: number, blockCol: number) {
+      this.blurredBlockInfo = { blockRow, blockCol };
+      setTimeout(() => {
+        this.clearBlurredBlock();
+      }, ATTACK_DELAY);
+    },
+
+    clearBlurredBlock() {
+      this.blurredBlockInfo = null;
+    },
+
+    getRandomIntInclusive(min: number, max: number) {
+      const minCeiled = Math.ceil(min);
+      const maxFloored = Math.floor(max);
+      return Math.floor(Math.random() * (maxFloored - minCeiled + 1) + minCeiled);
+    },
+
+    triggerBlur() {
+      if (this.isGameCompleted || !this.currentBoard.length) return;
+
+      const blockRow = this.getRandomIntInclusive(0, 2);
+      const blockCol = this.getRandomIntInclusive(0, 2);
+
+      if (!isBlockCompleteAndCorrect(this.currentBoard, this.solution, blockRow, blockCol)) {
+        this.setBlurredBlock(blockRow, blockCol);
+      } else {
+      }
+    },
+
+
+    triggerDeleteRandomUserNumber() {
+      if (this.isGameCompleted || !this.currentBoard.length) return;
+
+      const userFilledCells: Cell[] = [];
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          if (this.currentBoard[r]?.[c] !== undefined &&
+              this.currentBoard[r][c] !== BLANK_CHAR &&
+              this.initialPuzzle[r]?.[c] === BLANK_CHAR) {
+            userFilledCells.push({ row: r, col: c });
+          }
         }
+      }
+
+      if (userFilledCells.length === 0) {
+        return;
+      }
+
+      const randomIndex = this.getRandomIntInclusive(0, userFilledCells.length - 1);
+      const cellToDelete = userFilledCells[randomIndex];
+      const { row, col } = cellToDelete;
+
+
+      this.currentBoard = updateGridWithValue(this.currentBoard, row, col, BLANK_CHAR);
+
+
+      this._updateAllCompletionsAndGameStatus(row, col, false);
+    },
+       triggerFillRandomEmptyCellBonus() {
+      if (this.isGameCompleted || !this.currentBoard.length || !this.solution.length) {
+        return;
+      }
+
+      const emptyCells: Cell[] = [];
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          if (this.currentBoard[r] && this.currentBoard[r][c] === BLANK_CHAR) {
+            emptyCells.push({ row: r, col: c });
+          }
+        }
+      }
+
+      const randomIndex = this.getRandomIntInclusive(0, emptyCells.length - 1);
+      const cellToFill = emptyCells[randomIndex];
+      const { row, col } = cellToFill;
+
+      if (!this.solution[row] || this.solution[row][col] === undefined) {
+          console.error(`Bonus: Solution for [${row},${col}] is missing or undefined.`);
+          return;
+      }
+
+      const correctValue = this.solution[row][col];
+
+      if (correctValue === BLANK_CHAR) {
+          console.error(`Bonus: Solution for [${row},${col}] is BLANK_CHAR. This should not happen.`);
+          return;
+      }
+
+      console.log(`Bonus: Filling cell [${row}, ${col}] with correct value: ${correctValue}`);
+
+      this.currentBoard = updateGridWithValue(this.currentBoard, row, col, correctValue);
+
+      this._updateAllCompletionsAndGameStatus(row, col, true);
     },
 
     setChiffreSelectionne(chiffre: number | null) {
