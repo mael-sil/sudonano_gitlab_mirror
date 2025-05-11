@@ -1,39 +1,49 @@
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
-const axios = require('axios');
+const axios = require("axios");
 
 const userModel = require("../models/userModel");
 
 exports.register = (req, res) => {
   const { mail, username, password } = req.body;
 
-
   const hashedPassword = bcrypt.hashSync(password, 8);
 
   // Insérer l'utilisateur dans la base de données
   userModel.getUserByUsername(username, (err, user) => {
-
-
     if (err) {
       return res.status(500).json("Error checking user");
     }
 
     if (user) {
-      return res.status(409).json("user already exist");
+      return res.status(409).json({ error: "USERNAME_EXISTS", message: "A user with this username already exists." });
     }
 
-    userModel.createUser(username, hashedPassword, mail, (err, result) => {
+    userModel.getUserByEmail(mail, (err, user) => {
       if (err) {
-        return res.status(500).json("Error registering user");
+        return res.status(500).json("Error checking user");
+      }
+  
+      if (user) {
+        return res.status(409).json({ error: "MAIL_EXISTS", message: "A user with this email already exists." });
       }
 
-      console.log("User created successfully:", result);
 
-      const token = jwt.sign({ id: result.insertId }, "your_jwt_secret", {
-        expiresIn: "1h",
+
+
+      userModel.createUser(username, hashedPassword, mail, (err, result) => {
+        if (err) {
+          return res.status(500).json("Error registering user");
+        }
+
+        console.log("User created successfully:", result);
+
+        const token = jwt.sign({ id: result.insertId }, "your_jwt_secret", {
+          expiresIn: "1h",
+        });
+
+        res.status(201).json({ auth: true, token: token, username: username });
       });
-
-      res.status(201).json({ auth: true, token: token, username: username });
     });
   });
 };
@@ -42,7 +52,6 @@ exports.login = (req, res) => {
   const { username, password } = req.body;
 
   console.log(req.body);
-
 
   userModel.getUserByUsername(username, (err, user) => {
     if (err) {

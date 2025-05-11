@@ -1,9 +1,12 @@
 <script setup lang="ts">
+import { useRouter } from 'vue-router';
 import Connexion from './Connexion.vue';
+
+const router = useRouter();
 
 function connexion(event : Event): void{
   event.preventDefault();
-  window.location.href= "./authentification"
+  router.push('/dashboard')
 }
 
 

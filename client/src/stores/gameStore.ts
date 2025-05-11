@@ -11,6 +11,7 @@ import {
   type Cell,
   type BlockCoordinates,
 } from '@/engine/gameEngine';
+import { updateScore } from '@/services/socket';
 
 const PENALTY_DELAY = 2000; // Temps de pénalité en ms
 const ATTACK_DELAY = 5000;
