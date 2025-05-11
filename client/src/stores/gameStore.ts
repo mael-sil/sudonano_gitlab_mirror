@@ -163,6 +163,8 @@ export const useGameStore = defineStore('game', {
           this.wrongInput = false;
         }, PENALTY_DELAY);
       }
+        updateScore(this.gameProgressPercentage)
+
       this.setChiffreSelectionne(null);
     },
 
