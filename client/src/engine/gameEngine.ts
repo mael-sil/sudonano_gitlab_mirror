@@ -4,6 +4,10 @@ export interface Cell {
   row: number;
   col: number;
 }
+export interface BlockCoordinates {
+  blockRow: number;
+  blockCol: number;
+}
 
 export function stringToGrid(puzzleString: string): number[][] {
   const grid: number[][] = [];
