@@ -10,9 +10,15 @@ let salonStoreGlobal: ReturnType<typeof useSalonStore> | null = null;
 export function connectSocket(salonStore: ReturnType<typeof useSalonStore>): Socket {
   salonStoreGlobal=salonStore
   if (!socket) {
+    const username = localStorage.getItem('username');
+    console.log("Connecting with username:", username);
+
     socket = io('https://localhost:3000', {
       secure: true,
-      rejectUnauthorized: false // pour dev si cert auto-signé
+      rejectUnauthorized: false, // pour dev si cert auto-signé
+      auth: {
+        username: username,
+      }
     });
 
     socket.on('connect', () => {
@@ -28,7 +34,45 @@ export function connectSocket(salonStore: ReturnType<typeof useSalonStore>): Soc
     socket.on('player-joined', (playerId: string) => {
       console.log(`Un nouveau joueur a rejoint : ${playerId}`);
     });
+
+
+    socket.on('room-created', (roomID: number) => {
+      console.log(`Room crée : ${roomID}`);
+      joinRoom(roomID,username, salonStore);
+    });
+
+    socket.on('room-players', (pseudos) => {
+      //console.log("players"+pseudos)
+
+      const player: Player[]=[]
+
+      pseudos.forEach((elt: { nom: string; score: number},index: number)=>
+      {
+        player.push({id: index, name: elt.nom, iconPath:'/test.png', progression: elt.score})
+      }
+      )
+
+      salonStore.setJoueurs(player)
+
+      //console.log(salonStore.joueurs)
+    });
+
+    socket.on("launch-game", () =>
+    {
+      console.log("launch game")
+      salonStore.setGameLaunchState(true);
+      salonStore.initProgression();
+    })
+
+    socket.on('room-deleted', () =>
+    {
+      salonStore.reset()
+    })
+
   }
+
+  socket.connect()
+
   return socket;
 }
 
@@ -37,10 +81,9 @@ export function createRoomAndJoin(pseudo: string, salonStore: ReturnType<typeof 
 
   socket.emit('create-room');
 
-  socket.on('room-created', (roomID: number) => {
-    console.log(`Room crée : ${roomID}`);
-    joinRoom(roomID,pseudo, salonStore);
-  });
+  salonStore.setIsCreateur(true)
+
+
 }
 
 export function joinRoom(roomID: number, pseudo: string,  salonStore: ReturnType<typeof useSalonStore>){
@@ -48,42 +91,20 @@ export function joinRoom(roomID: number, pseudo: string,  salonStore: ReturnType
     socket = connectSocket(salonStore);
   }
 
+
+  console.log('join-room')
+
   socket.emit('join-room',roomID,pseudo);
 
   salonStore.setCodeSalon(roomID);
 
   salonStore.setPseudoLocal(pseudo)
 
-  socket.on('room-players', (pseudos) => {
-    console.log("players"+pseudos)
 
-    const player: Player[]=[]
-
-    pseudos.forEach((elt: { nom: string; score: number},index: number)=>
-    {
-      player.push({id: index, name: elt.nom, iconPath:'/test.png', progression: elt.score})
-    }
-    )
-
-    salonStore.setJoueurs(player)
-
-    console.log(salonStore.joueurs)
-  });
-
-  socket.on("launch-game", () =>
-  {
-    console.log("launch game")
-    salonStore.setGameLaunchState(true);
-    salonStore.initProgression();
-  })
-
-  socket.on('room-deleted', () =>
-  {
-    salonStore.reset()
-  })
 }
 
 export function launchGame(salonStore: ReturnType<typeof useSalonStore>){
+  salonStore.setGameLaunchState(true);
   socket?.emit('launch-game',salonStore.codeSalon);
 }
 
@@ -91,7 +112,7 @@ export function leaveRoom(salonStore: ReturnType<typeof useSalonStore>){
   console.log('leave room')
   socket?.emit('leave-room',salonStore.codeSalon,salonStore.pseudoLocal);
 
-  salonStore.reset()
+  
 
 }
 

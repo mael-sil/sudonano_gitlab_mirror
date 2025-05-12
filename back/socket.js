@@ -15,7 +15,20 @@ function setupSocketServer(httpsServer) {
   });
 
   io.on("connection", (socket) => {
-    console.log("a user connected:", socket.id);
+    const username = socket.handshake.auth.username
+    console.log("a user connected:", username);
+
+    
+    rooms.forEach((value, key)=>{
+      console.log('value',value)
+      if(value.some(player => player.nom === username))
+      {
+        console.log('key',key)
+        socket.join(key);
+        console.log(username," room:",socket.rooms)
+      }
+    })
+      
 
     socket.on("create-room", () => {
         console.log(room)
@@ -39,7 +52,7 @@ function setupSocketServer(httpsServer) {
     });
 
     socket.on("join-room", (roomId, pseudo) => {
-        console.log(pseudo);
+        console.log("join-room",pseudo);
         playersBySocket.set(socket.id,pseudo);
         console.log(playersBySocket);
       if (room.includes(roomId)) {
@@ -48,6 +61,9 @@ function setupSocketServer(httpsServer) {
         io.to(roomId).emit("player-joined", playersBySocket.get(socket.id));
 
         const players = rooms.get(roomId);
+
+        console.log(players)
+        console.log(username," room:",socket.rooms)
 
         players.push({nom: pseudo, score: null});
         console.log(players)
@@ -66,7 +82,8 @@ function setupSocketServer(httpsServer) {
         
         var players = rooms.get(roomId);
         console.log(players)
-        players = players.filter((elt) => elt !== pseudo)
+        players = players.filter((elt) => elt.nom !== pseudo)
+        console.log(players)
         rooms.set(roomId, players);
         socket.leave(roomId);
 
@@ -79,6 +96,7 @@ function setupSocketServer(httpsServer) {
 
         io.to(roomId).emit('room-deleted');
         rooms.delete(roomId)
+        socket.leave(roomId);
     })
 
     socket.on("launch-game", (roomId) => {
@@ -117,7 +135,7 @@ function setupSocketServer(httpsServer) {
     socket.on("disconnect", function () {
         playersBySocket.delete(socket.id)
 
-        console.log("user disconnected");
+        console.log("user disconnected : ",username);
     });
   });
 }

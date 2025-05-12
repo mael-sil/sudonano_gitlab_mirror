@@ -10,7 +10,7 @@ const { joueurs } = storeToRefs(salonStore);
 <template>
 <div id="all">
   <div id="classement">
-    <div class="participant" v-for="p in joueurs" :key="p.id">
+    <div class="participant" v-for="p in joueurs.slice().sort((a, b) => b.progression - a.progression)" :key="p.id">
       <div class="position">
         <p class="rang"> 1er </p>
       </div>
