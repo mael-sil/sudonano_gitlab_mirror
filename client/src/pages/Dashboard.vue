@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 
 import MainDashboard from '../components/MainDashboard.vue';
 import ChoixNb from '../components/ChoixNb.vue';
@@ -14,6 +14,25 @@ import { useSalonStore } from '@/stores/salonStore';
 const overlayType = ref<string>('');
 const showOverlay = ref(false);
 const salonCode = ref<number>(-1);
+
+const salonStore = useSalonStore();
+
+onMounted(() => {
+  console.log('Composant monté !')
+  connectSocket(salonStore)
+})
+
+
+
+if(salonStore.codeSalon!==-1){
+  if(salonStore.isCreateur===true){
+    overlayType.value='createSalon';
+  }else{
+    overlayType.value='joinSalon';
+  }
+  showOverlay.value=true;
+}
+
 const toggleOverlay = (type?: string, code?: string) => {
   console.log('debut toggle overlay')
   if (type){
@@ -51,8 +70,20 @@ if(savedUsername!==null)
   logout();
 }
 
-const salonStore = useSalonStore();
 
+function listenCreateSalon(){
+  toggleOverlay('createSalon')
+  console.log('listenCreateSalon');
+  createRoomAndJoin(username.value, salonStore);
+}
+
+function listenJoinSalon(code: string){
+  toggleOverlay('joinSalon',code)
+  console.log('listenJoinSalon');
+  joinRoom(salonCode.value,username.value, salonStore);
+}
+
+/*
 watch(
   () => ({ show: showOverlay.value, type: overlayType.value }),
   ({ show, type }) => {
@@ -61,12 +92,9 @@ watch(
     }else if(show && type === 'joinSalon'){
       joinRoom(salonCode.value,username.value, salonStore);
     }
-    else if (!show || (show && type !== 'createSalon')) {
-      disconnectSocket();
-    }
   }
 );
-
+*/
 
 </script>
 
@@ -95,8 +123,8 @@ watch(
         v-if="showOverlay && overlayType === 'friends'"
         class="overlay"
         @close="toggleOverlay"
-        @createSalon="() => toggleOverlay('createSalon') "
-        @joinSalon="(code) => toggleOverlay('joinSalon',code)"
+        @createSalon=listenCreateSalon
+        @joinSalon=listenJoinSalon
         />
         <SalonCreateur
           v-if="showOverlay && overlayType ==='createSalon'"

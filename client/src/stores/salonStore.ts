@@ -7,8 +7,10 @@ export const useSalonStore = defineStore('salon', {
     joueurs: [] as Player[],
     codeSalon: -1 as number,
     pseudoLocal: '' as string,
+    isCreateur: false as boolean,
     gameLaunchState: false as boolean,
   }),
+  persist: true,
   actions: {
     setJoueurs(pseudos: Player[]) {
       this.joueurs = pseudos;
@@ -28,9 +30,16 @@ export const useSalonStore = defineStore('salon', {
         elt.progression=0;
       })
     },
+    setIsCreateur(isCreateur: boolean)
+    {
+      this.isCreateur=isCreateur;
+    },
     reset() {
+      console.log("reset")
       this.codeSalon = -1
       this.joueurs = []
+      this.isCreateur= false
+      this.gameLaunchState=false
     }
   },
 });

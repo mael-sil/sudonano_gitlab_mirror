@@ -48,6 +48,8 @@ export const useGameStore = defineStore('game', {
     typeJeu: 'solo' as 'solo' | 'multi',
   }),
 
+  persist: true,
+
   // GETTERS
   getters: {
     isCellPrefilled: (state) => (row: number, col: number): boolean => {
@@ -123,6 +125,30 @@ export const useGameStore = defineStore('game', {
       this.blurredBlockInfo = null;
       this.notEnoughPoints = false,
       this.wrongInput = false
+    },
+
+
+    reset(){
+      this.difficulty= 'chargement...'
+      this.rawPuzzle= ''
+      this.rawSolution= ''
+      this.currentBoard= []
+      this.initialPuzzle= []
+      this.solution= []
+      this.selectedCell= null
+      this.chiffreSelectionne= null
+      this.isLoading= true
+      this.hasError= false
+      this.isGameCompleted= false
+      this.isGameLocked= false
+      this.blurredBlockInfo= null
+      this.points= 0
+      this.notEnoughPoints= false
+      this.wrongInput= false
+      this.completedRows= Array(9).fill(false)
+      this.completedCols= Array(9).fill(false)
+      this.completedBlocks= Array(9).fill(false)
+      this.typeJeu= 'solo'
     },
 
     startNewGame(difficulty?: string) {
