@@ -189,8 +189,10 @@ export const useGameStore = defineStore('game', {
           this.wrongInput = false;
         }, PENALTY_DELAY);
       }
+      if(this.typeJeu==="multi")
+      {
         updateScore(this.gameProgressPercentage)
-
+      }
       this.setChiffreSelectionne(null);
     },
 
