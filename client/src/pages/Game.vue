@@ -149,7 +149,7 @@ main{
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 8rem;
+  margin-top: 5.6rem;
 }
 
 #classement-container{
@@ -179,7 +179,6 @@ main{
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 9999;
-  background-color: black;
   padding: 2rem;
   border: 3px solid purple;
   border-radius: 8px;

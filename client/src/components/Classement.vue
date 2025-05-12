@@ -11,17 +11,22 @@ const { joueurs } = storeToRefs(salonStore);
 <div id="all">
   <div id="classement">
     <div class="participant" v-for="p in joueurs" :key="p.id">
-    <div class="avatar">
-      <img :src="p.iconPath" alt="test" />
+      <div class="position">
+        <p class="rang"> 1er </p>
+      </div>
+      <div id="profil">
+        <div class="avatar">
+          <img :src="p.iconPath" alt="test" />
+        </div>
+        <div class="infos">
+        <p class="nom"> {{ p.name }} </p>
+        <p class="score"> {{ p.progression }} % </p>
+        </div>
+      </div>
     </div>
-    <div class="infos">
-      <p class="rang"> 1er </p>
-      <p class="nom"> {{ p.name }} </p>
-      <p class="score"> {{ p.progression }} % </p>
-    </div>
-    </div>
+  </div>
 </div>
-</div>
+
 </template>
 <style scoped>
 #all{
@@ -38,7 +43,7 @@ h2{
 }
 #classement{
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); /* Répartit équitablement */
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
   gap: 1rem;
   width: 100%;
 }
@@ -86,11 +91,12 @@ img{
 .infos .nom {
   font-weight: bold;
   white-space: nowrap;
-
+  text-align: center;
 }
 
 .score {
   font-size: 0.9rem;
+  text-align: center;
 }
 
 .rang {
