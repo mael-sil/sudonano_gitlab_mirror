@@ -1,7 +1,16 @@
 <script setup lang="ts">
 
 
+import { leaveRoom } from '@/services/socket';
+import { useGameStore } from '@/stores/gameStore';
+import { useSalonStore } from '@/stores/salonStore';
 import { defineProps, defineEmits } from 'vue'
+import { useRouter } from 'vue-router';
+
+
+const gameStore = useGameStore();
+const salonStore = useSalonStore()
+const router = useRouter();
 
 const props = defineProps({
   visible: Boolean
@@ -19,7 +28,15 @@ function close() {
 
 function quitter(){
 
-   window.location.href= "./dashboard"
+  gameStore.reset();
+  salonStore.reset()
+
+  if(gameStore.typeJeu==="multi"){
+    leaveRoom(salonStore);
+  }
+
+  console.log("quitter")
+  router.push("/dashboard")
 }
 </script>
 

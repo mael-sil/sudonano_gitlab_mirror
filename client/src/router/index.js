@@ -3,6 +3,7 @@ import Home from '../pages/Home.vue'
 import Authentification from '../pages/Authentification.vue'
 import Dashboard from '../pages/Dashboard.vue'
 import Game from '../pages/Game.vue'
+import { loadSalonFromLocalStorage } from '../../utils/loadSalonFromLocalStorage'
 
 const routes = [
   { path: '/', component: Home },
@@ -13,8 +14,8 @@ const routes = [
   { path: '/game', component: Game, meta: { requiresAuth: true } },
 
   // Sans l'authentification activé
-//  { path: '/dashboard', component: Dashboard },
-//  { path: '/game', component: Game },
+  //  { path: '/dashboard', component: Dashboard },
+  //  { path: '/game', component: Game },
 ]
 
 const router = createRouter({
@@ -46,20 +47,44 @@ router.beforeEach((to, from, next) => {
         })
         .then(function (data) {
           console.log('Token is valid:', data)
-          next()
+
+          const salon = loadSalonFromLocalStorage()
+
+          if (salon && salon.gameLaunchState === true && to.path !== '/game') {
+            next('/game')
+          } else if (
+            salon &&
+            salon.codeSalon !== -1 &&
+            to.path !== '/dashboard' &&
+            to.path !== '/game'
+          ) {
+            next('/dashboard')
+          }else{
+            next()
+          }
+
+
         })
         .catch(function (error) {
           console.log('Error verifying token:', error)
+          localStorage.removeItem('token')
+          localStorage.removeItem('username')
           next('/authentification')
         })
     }
   } else {
+    /*
+    const salon = loadSalonFromLocalStorage()
+
+    if (salon && salon.gameLaunchState === true && to.path !== '/game') {
+      return next('/game')
+    } else if (salon && salon.codeSalon !== -1 && to.path !== '/dashboard' && to.path !== '/game') {
+      return next('/dashboard')
+    }
+      */
+
     next()
   }
-
-
-
-
 })
 
 export default router
