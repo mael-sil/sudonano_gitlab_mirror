@@ -3,7 +3,8 @@ import Home from '../pages/Home.vue'
 import Authentification from '../pages/Authentification.vue'
 import Dashboard from '../pages/Dashboard.vue'
 import Game from '../pages/Game.vue'
-import { loadSalonFromLocalStorage } from '../../utils/loadSalonFromLocalStorage'
+import { useSalonStore } from '@/stores/salonStore'
+import { useGameStore } from '@/stores/gameStore'
 
 const routes = [
   { path: '/', component: Home },
@@ -24,66 +25,69 @@ const router = createRouter({
 })
 
 router.beforeEach((to, from, next) => {
+  const salonStore = useSalonStore()
+  const gameStore = useGameStore()
+
+  console.log('index.js: ', salonStore)
+
   const token = localStorage.getItem('token')
 
-  if (to.matched.some((record) => record.meta.requiresAuth)) {
-    if (!token) {
+  if (!token) {
+    salonStore.reset()
+    gameStore.reset()
+    localStorage.removeItem('token')
+    localStorage.removeItem('username')
+
+    if (to.matched.some((record) => record.meta.requiresAuth)) {
       next('/authentification')
     } else {
-      fetch('https://localhost:3000/auth/verify-token', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
-      })
-        .then(function (response) {
-          if (response.ok) {
-            return response.json()
-          } else {
-            console.log(response.status)
-            throw new Error('Err ' + response.status)
-          }
-        })
-        .then(function (data) {
-          console.log('Token is valid:', data)
-
-          const salon = loadSalonFromLocalStorage()
-
-          if (salon && salon.gameLaunchState === true && to.path !== '/game') {
-            next('/game')
-          } else if (
-            salon &&
-            salon.codeSalon !== -1 &&
-            to.path !== '/dashboard' &&
-            to.path !== '/game'
-          ) {
-            next('/dashboard')
-          }else{
-            next()
-          }
-
-
-        })
-        .catch(function (error) {
-          console.log('Error verifying token:', error)
-          localStorage.removeItem('token')
-          localStorage.removeItem('username')
-          next('/authentification')
-        })
+      next()
     }
   } else {
-    /*
-    const salon = loadSalonFromLocalStorage()
+    fetch('https://localhost:3000/auth/verify-token', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+    })
+      .then(function (response) {
+        if (response.ok) {
+          return response.json()
+        } else {
+          console.log(response.status)
+          throw new Error('Err ' + response.status)
+        }
+      })
+      .then(function (data) {
+        console.log('Token is valid:', data)
 
-    if (salon && salon.gameLaunchState === true && to.path !== '/game') {
-      return next('/game')
-    } else if (salon && salon.codeSalon !== -1 && to.path !== '/dashboard' && to.path !== '/game') {
-      return next('/dashboard')
-    }
-      */
-
-    next()
+        if (salonStore.gameLaunchState === true && to.path !== '/game') {
+          console.log('next game')
+          next('/game')
+        } else if (salonStore.gameLaunchState === false && salonStore.codeSalon !== -1 && to.path !== '/dashboard') {
+          console.log('next dashboard',salonStore.codeSalon)
+          next('/dashboard')
+        } else if(to.path ==="/authentification")
+        {
+          next('/dashboard')
+        }else
+        {
+          next()
+        }
+      })
+      .catch(function (error) {
+        console.log('Error verifying token:', error)
+        salonStore.reset()
+        gameStore.reset()
+        localStorage.removeItem('token')
+        localStorage.removeItem('username')
+        if (to.matched.some((record) => record.meta.requiresAuth)) {
+          next('/authentification')
+        } else {
+          next()
+        }
+      })
   }
 })
 
