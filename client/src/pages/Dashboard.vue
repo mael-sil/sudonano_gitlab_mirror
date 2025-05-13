@@ -106,6 +106,7 @@ watch(
     <header>
       <button class="deco" @click="logout"> Se déconnecter</button>
     </header>
+
      <MainDashboard @toggle-overlay="toggleOverlay"/>
 
 
@@ -140,6 +141,7 @@ watch(
 
 </main>
 </template>
+
 <style scoped>
 #body{
   display: flex;
@@ -198,5 +200,26 @@ header{
   margin-right: 5vh;
 
 }
+
+@media (max-width: 800px) {
+    #body {
+      flex-direction: column;
+      justify-content: center;
+      margin-bottom: 4vh;
+    }
+    .perso{
+      align-items: center;
+    }
+    .deco {
+      align-items: center;
+      padding-left: 20px;
+      padding-right: 20px;
+      height: auto;
+    }
+    .dashboard-container {
+      height: 100%;
+    }
+
+  }
 </style>
 

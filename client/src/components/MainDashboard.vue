@@ -51,7 +51,6 @@ function solo(event : Event): void{
   background-color: black;
   border-radius: 0.4rem;
   box-shadow: 0 0 30px black;
-
 }
 
 .join {
@@ -87,20 +86,20 @@ function solo(event : Event): void{
   margin-bottom: 1rem;
   justify-content: space-around;
 }
+
 @media (max-width: 800px) {
-    #body {
-      flex-direction: column;
-      justify-content: center;
-      width: auto;
-    }
-    .perso{
-      align-items: center;
-    }
-    .boutons,.deco {
-      align-items: center;
-      padding-left: 20px;
-      padding-right: 20px;
-      height: inherit;
-    }
+  img{
+    width: 20vh;
+    height: 20vh;
+  }
+  .perso{
+    align-items: center;
+  }
+
+  .join{
+      width: 15rem;
+      padding: 0.5rem;
+  }
 }
+
 </style>
