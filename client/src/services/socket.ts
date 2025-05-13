@@ -1,23 +1,23 @@
 import { io, Socket } from 'socket.io-client'
-import { useSalonStore } from '@/stores/salonStore'
-import { createPinia, setActivePinia } from 'pinia'
 import type { Player } from '@/models/player'
+import { useSalonStore } from '@/stores/salonStore'
+import { useGameStore } from '@/stores/gameStore'
 
 let socket: Socket | null = null
 
-let salonStoreGlobal: ReturnType<typeof useSalonStore> | null = null
 
-export function connectSocket(salonStore: ReturnType<typeof useSalonStore>): Socket {
-  salonStoreGlobal = salonStore
+
+export function connectSocket(): Socket {
+  const salonStore = useSalonStore()
+
   if (!socket) {
-    const username = localStorage.getItem('username')
-    console.log('Connecting with username:', username)
+    console.log('Connecting with username:', salonStore.pseudoLocal)
 
     socket = io('https://localhost:3000', {
       secure: true,
       rejectUnauthorized: false, // pour dev si cert auto-signé
       auth: {
-        username: username,
+        username: salonStore.pseudoLocal,
       },
     })
 
@@ -35,7 +35,7 @@ export function connectSocket(salonStore: ReturnType<typeof useSalonStore>): Soc
 
     socket.on('room-created', (roomID: number) => {
       console.log(`Room crée : ${roomID}`)
-      joinRoom(roomID, username, salonStore)
+      joinRoom(roomID)
     })
 
     socket.on('room-players', (pseudos) => {
@@ -68,8 +68,10 @@ export function connectSocket(salonStore: ReturnType<typeof useSalonStore>): Soc
   return socket
 }
 
-export function createRoomAndJoin(pseudo: string, salonStore: ReturnType<typeof useSalonStore>) {
-  socket = connectSocket(salonStore)
+export function createRoomAndJoin() {
+  const salonStore = useSalonStore()
+
+  socket = connectSocket()
 
   socket.emit('create-room')
 
@@ -77,41 +79,47 @@ export function createRoomAndJoin(pseudo: string, salonStore: ReturnType<typeof 
 }
 
 export function joinRoom(
-  roomID: number,
-  pseudo: string,
-  salonStore: ReturnType<typeof useSalonStore>,
+  roomID: number
 ) {
+  const salonStore = useSalonStore()
+
   if (!socket) {
-    socket = connectSocket(salonStore)
+    socket = connectSocket()
   }
 
   console.log('join-room')
 
-  socket.emit('join-room', roomID, pseudo)
+  socket.emit('join-room', roomID, salonStore.pseudoLocal)
 
   salonStore.setCodeSalon(roomID)
-
-  salonStore.setPseudoLocal(pseudo)
 }
 
-export function launchGame(salonStore: ReturnType<typeof useSalonStore>) {
+export function launchGame() {
+  const salonStore = useSalonStore()
+
   salonStore.setGameLaunchState(true)
   socket?.emit('launch-game', salonStore.codeSalon)
 }
 
-export function leaveRoom(salonStore: ReturnType<typeof useSalonStore>) {
+export function leaveRoom() {
+  const salonStore = useSalonStore()
+
   console.log('leave room')
   socket?.emit('leave-room', salonStore.codeSalon, salonStore.pseudoLocal)
 }
 
-export function deleteRoom(salonStore: ReturnType<typeof useSalonStore>) {
+export function deleteRoom() {
+  const salonStore = useSalonStore()
+
   console.log('delete-room')
   socket?.emit('delete-room', salonStore.codeSalon)
 }
 
 export function updateScore(score: number) {
+  const salonStore = useSalonStore()
+
   console.log('update-score')
-  socket?.emit('update-score', salonStoreGlobal?.codeSalon, score)
+  socket?.emit('update-score', salonStore.codeSalon, score)
 }
 
 export function disconnectSocket(): void {

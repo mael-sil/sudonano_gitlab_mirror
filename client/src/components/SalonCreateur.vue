@@ -22,12 +22,12 @@ const gameStore = useGameStore()
 
 function choisirMulti() {
   gameStore.setTypeJeu('multi')
-  launchGame(salonStore);
+  launchGame();
   router.push('/game')
 }
 
 function listenQuit(){
-  deleteRoom(salonStore);
+  deleteRoom();
 
   emit('close')
 }
