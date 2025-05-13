@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { ref } from 'vue'
+  import { ref, watch } from 'vue'
   import { useRouter } from 'vue-router';
   import { useGameStore } from '@/stores/gameStore'
   import type { Player } from '@/models/player';
@@ -12,7 +12,7 @@
   const router = useRouter();
 
   const salonStore = useSalonStore();
-
+  const { gameLaunchState } = storeToRefs(salonStore);
   const { joueurs } = storeToRefs(salonStore);
 
   const emit = defineEmits<{
@@ -23,8 +23,14 @@ const gameStore = useGameStore()
 function choisirMulti() {
   gameStore.setTypeJeu('multi')
   launchGame(salonStore);
-  router.push('/game')
+
 }
+
+watch(gameLaunchState, (isLaunched) => {
+  if (isLaunched === true) {
+    router.push('/game');
+  }
+}, { immediate: false });
 
 function listenQuit(){
   deleteRoom(salonStore);

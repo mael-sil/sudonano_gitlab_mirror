@@ -85,9 +85,34 @@ export const useGameStore = defineStore('game', {
 
   // ACTIONS
   actions: {
+
+      initializeMultiplayerPuzzle(data: SudokuResponse) {
+      console.log("GameStore: Initializing multiplayer puzzle with data:", data);
+      this.isLoading = true;
+      this.hasError = false;
+      this.typeJeu = 'multi';
+
+      this.difficulty = data.difficulty;
+      this.rawPuzzle = data.puzzle;
+      this.rawSolution = data.solution;
+
+      try {
+        this.initialPuzzle = stringToGrid(data.puzzle);
+        this.currentBoard = stringToGrid(data.puzzle);
+        this.solution = stringToGrid(data.solution);
+        this.resetGameMetrics();
+      } catch (e) {
+        console.error("Erreur:", e);
+        this.hasError = true;
+      } finally {
+        this.isLoading = false;
+      }
+    },
+
     async fetchAndInitializePuzzle(difficulty?: string) {
       this.isLoading = true;
       this.hasError = false;
+      if (this.typeJeu === 'solo'){
       try {
 
         const apiUrl = 'https://localhost:3000/api/sudoku';
@@ -112,7 +137,10 @@ export const useGameStore = defineStore('game', {
       } finally {
         this.isLoading = false;
       }
-    },
+    }
+
+  }
+    ,
 
     resetGameMetrics() {
       this.selectedCell = null;
