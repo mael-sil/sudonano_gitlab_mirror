@@ -97,7 +97,7 @@ onMounted(() => {
         </div>
       </div>
 
-      <div class="game-controls">
+      <div v-if="gameStore.typeJeu === 'solo' "class="game-controls">
         <button @click="handleNewGame" class="new-game-btn" :disabled="gameStore.isGameLocked">Nouveau jeu</button>
       </div>
 
