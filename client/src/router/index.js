@@ -28,6 +28,13 @@ router.beforeEach((to, from, next) => {
   const salonStore = useSalonStore()
   const gameStore = useGameStore()
 
+  const username = localStorage.getItem("username")
+  if(username){
+    salonStore.setPseudoLocal(username)
+  }else{
+    salonStore.setPseudoLocal('')
+  }
+
   console.log('index.js: ', salonStore)
 
   const token = localStorage.getItem('token')
