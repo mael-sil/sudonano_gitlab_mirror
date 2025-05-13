@@ -1,8 +1,8 @@
 import { io, Socket } from 'socket.io-client'
 import type { Player } from '@/models/player'
 import { useSalonStore } from '@/stores/salonStore'
-import { useGameStore } from '@/stores/gameStore'
 import { useRouter } from 'vue-router'
+import { useGameStore, type SudokuResponse } from '@/stores/gameStore'
 
 let socket: Socket | null = null
 
@@ -54,10 +54,16 @@ export function connectSocket(): Socket {
       //console.log(salonStore.joueurs)
     })
 
-    socket.on('launch-game', () => {
-      console.log('launch game')
-      salonStore.setGameLaunchState(true)
-      salonStore.initProgression()
+     socket.on('launch-game', (gameData: SudokuResponse) => {
+      console.log('Client: Event "launch-game" received. Payload (gameData):', gameData);
+      const gameStoreInstance = useGameStore();
+      const salonStoreInstance = useSalonStore();
+
+      gameStoreInstance.initializeMultiplayerPuzzle(gameData);
+
+      salonStoreInstance.setGameLaunchState(true);
+      salonStoreInstance.initProgression();
+
     })
 
     socket.on('room-deleted', () => {
@@ -106,7 +112,8 @@ export function joinRoom(
 export function launchGame() {
   const salonStore = useSalonStore()
 
-  salonStore.setGameLaunchState(true)
+  console.log('Demande de lancement de jeu pour le salon:', salonStore.codeSalon)
+
   socket?.emit('launch-game', salonStore.codeSalon)
 }
 
