@@ -2,6 +2,7 @@ import { io, Socket } from 'socket.io-client'
 import type { Player } from '@/models/player'
 import { useSalonStore } from '@/stores/salonStore'
 import { useGameStore } from '@/stores/gameStore'
+import { useRouter } from 'vue-router'
 
 let socket: Socket | null = null
 
@@ -9,6 +10,7 @@ let socket: Socket | null = null
 
 export function connectSocket(): Socket {
   const salonStore = useSalonStore()
+  const gameStore = useGameStore()
 
   if (!socket) {
     console.log('Connecting with username:', salonStore.pseudoLocal)
@@ -60,6 +62,13 @@ export function connectSocket(): Socket {
 
     socket.on('room-deleted', () => {
       salonStore.reset()
+    })
+
+    socket.on('end-game', (username) => {
+      console.log('end-game')
+      localStorage.setItem('winner_username',username)
+      gameStore.setIsGameCompleted(true)
+      console.log(username,' won')
     })
   }
 
@@ -127,6 +136,11 @@ export function disconnectSocket(): void {
     socket.disconnect()
     socket = null
   }
+}
+
+export function winGame() {
+  console.log('win-game')
+  socket?.emit('win-game')
 }
 
 export function getSocket(): Socket | null {

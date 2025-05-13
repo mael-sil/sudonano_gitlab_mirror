@@ -17,6 +17,8 @@ function setupSocketServer(httpsServer) {
   io.on("connection", (socket) => {
     const username = socket.handshake.auth.username
     console.log("a user connected:", username);
+    console.log(socket.rooms.values);
+    playersBySocket.set(socket.id,username);
 
     
     rooms.forEach((value, key)=>{
@@ -131,6 +133,11 @@ function setupSocketServer(httpsServer) {
       io.to(roomID).emit('room-players', players);
       
     })
+
+    socket.on("win-game", function() {
+      console.log(playersBySocket.get(socket.id),'won')
+      socket.to(Array.from(socket.rooms)[1]).emit('end-game',playersBySocket.get(socket.id));
+    });
 
     socket.on("disconnect", function () {
         playersBySocket.delete(socket.id)

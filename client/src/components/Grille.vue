@@ -1,9 +1,54 @@
 <script setup lang="ts">
-import { onMounted, watch, onBeforeUnmount } from 'vue';
+import { onMounted, watch, onBeforeUnmount, ref } from 'vue';
 import { useGameStore } from '@/stores/gameStore';
 import { BLANK_CHAR } from '@/engine/gameEngine'; // Pour le bouton effacer
+import { useRouter } from 'vue-router';
+import { useSalonStore } from '@/stores/salonStore';
+import { winGame } from '@/services/socket';
+
+const router = useRouter();
 
 const gameStore = useGameStore();
+const salonStore = useSalonStore();
+
+const messageFinVisible = ref(false);
+
+const messageFin = ref('Félicitations ! Vous avez résolu le puzzle.')
+
+
+watch(() => gameStore.isGameCompleted, (isGameCompleted) => {
+  if (isGameCompleted === true && gameStore.typeJeu=== "solo")
+  {
+    messageFinVisible.value = true
+
+    setTimeout(()=>{
+      messageFinVisible.value = false
+    },3000)
+  }else if(isGameCompleted === true && gameStore.typeJeu=== "multi" )
+  {
+    messageFinVisible.value = true
+    if(gameStore.gameProgressPercentage===100){
+      messageFin.value='Félicitations ! Vous avez résolu le puzzle.'
+      winGame()
+    }else{
+      const winner_username = localStorage.getItem('winner_username')
+      messageFin.value='Dommage ! Vous n\'avez pas été assez rapide. '+winner_username+' à gagné'
+    }
+
+
+    setTimeout(()=>{
+      gameStore.reset();
+      salonStore.gameLaunchState=false
+      messageFinVisible.value = false
+      console.log("test fin de partie multi")
+      router.push("/dashboard")
+    },3000)
+  }
+});
+
+function messageFinPerdu(){
+  console.log('perdu')
+}
 
 
 watch(() => gameStore.chiffreSelectionne, (newChiffre) => {
@@ -101,8 +146,8 @@ onMounted(() => {
         <button @click="handleNewGame" class="new-game-btn" :disabled="gameStore.isGameLocked">Nouveau jeu</button>
       </div>
 
-      <div v-if="gameStore.isGameCompleted" class="game-completed">
-        Félicitations ! Vous avez résolu le puzzle avec {{ gameStore.points }} points.
+      <div v-show="messageFinVisible" class="game-completed">
+        {{messageFin}}
       </div>
     </div>
   </div>

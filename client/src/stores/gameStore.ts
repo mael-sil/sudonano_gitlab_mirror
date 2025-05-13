@@ -102,7 +102,7 @@ export const useGameStore = defineStore('game', {
         this.rawSolution = data.solution;
 
         this.initialPuzzle = stringToGrid(data.puzzle);
-        this.currentBoard = stringToGrid(data.puzzle);
+        this.currentBoard = stringToGrid(data.solution);
         this.solution = stringToGrid(data.solution);
 
         this.resetGameMetrics();
@@ -360,6 +360,10 @@ export const useGameStore = defineStore('game', {
 
     setTypeJeu(type: 'solo' | 'multi') {
       this.typeJeu = type;
+    },
+
+    setIsGameCompleted(isGameCompleted: boolean) {
+      this.isGameCompleted = isGameCompleted;
     },
 
     updatePoints(amount: number) {
