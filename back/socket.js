@@ -4,7 +4,9 @@ const playersBySocket  = new Map();
 
 const rooms = new Map();
 
-const room = new Array();
+const savedState = new Map();
+
+var room = new Array();
 
 const https = require('https');
 
@@ -58,6 +60,27 @@ function setupSocketServer(httpsServer) {
     });
 
     socket.on("join-room", (roomId, pseudo) => {
+
+      if(socket.rooms.size>1){
+        const oldRoomId=Array.from(socket.rooms)[1]
+        var players = rooms.get(oldRoomId);
+        console.log(players)
+        players = players.filter((elt) => elt.nom !== pseudo)
+        console.log(players)
+        rooms.set(oldRoomId, players);
+        socket.leave(oldRoomId);
+
+        io.to(oldRoomId).emit('room-players', players);
+        console.log('leave')
+
+        if(rooms.get(oldRoomId).length===0){
+          io.to(oldRoomId).emit('room-deleted');
+          rooms.delete(oldRoomId)
+          room = room.filter((elt) => elt!==oldRoomId)
+        }
+      }
+
+
         console.log("join-room",pseudo);
         playersBySocket.set(socket.id,pseudo);
         console.log(playersBySocket);
@@ -102,8 +125,9 @@ function setupSocketServer(httpsServer) {
 
         io.to(roomId).emit('room-deleted');
         rooms.delete(roomId)
-        room.filter((elt) => elt!==roomId)
+        room = room.filter((elt) => elt!==roomId)
         socket.leave(roomId);
+        console.log('room', room)
     })
 
     socket.on("launch-game", async (roomId) => {
@@ -182,6 +206,22 @@ function setupSocketServer(httpsServer) {
 
     socket.on('available-room',()=>{
       socket.emit('available-room',room);
+    })
+
+    socket.on('save',(savedSalonState,savedGameState)=>{
+      savedState.set(playersBySocket.get(socket.id),{savedSalonState: savedSalonState, savedGameState: savedGameState})
+
+      //console.log(savedState)
+    })
+
+    socket.on('ask-save',()=>{
+      const username= playersBySocket.get(socket.id)
+      if(savedState.has(username)){
+        socket.emit("saved-state",savedState.get(username).savedSalonState,savedState.get(username).savedGameState)
+      }else{
+        socket.emit("reset-save")
+      }
+      
     })
 
     socket.on("disconnect", function () {
