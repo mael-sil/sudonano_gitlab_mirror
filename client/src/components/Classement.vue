@@ -1,26 +1,36 @@
 <script setup lang="ts">
 import { useSalonStore } from '@/stores/salonStore';
 import { storeToRefs } from 'pinia';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 
 const salonStore = useSalonStore();
 
 const { joueurs } = storeToRefs(salonStore);
+
+const joueurRang = computed(() => {
+  return [...joueurs.value].sort((a, b) => (b.progression ?? 0) - (a.progression ?? 0));
+});
+
+function getSuffix(index: number) {
+  if (index === 0) return '1er';
+  return `${index + 1}ème`;
+}
+
 </script>
 <template>
 <div id="all">
   <div id="classement">
-    <div class="participant" v-for="p in joueurs.slice().sort((a, b) =>(b.progression ?? 0) - (a.progression ?? 0))" :key="p.id">
+    <div class="participant" v-for="(joueur, index) in joueurRang" :key="joueur.id">
       <div class="position">
-        <p class="rang"> 1er </p>
+        <p class="rang"> {{ getSuffix(index) }} </p>
       </div>
       <div id="profil">
         <div class="avatar">
-          <img :src="p.iconPath" alt="test" />
+          <img :src="joueur.iconPath" alt="test" />
         </div>
         <div class="infos">
-        <p class="nom"> {{ p.name }} </p>
-        <p class="score"> {{ p.progression }} % </p>
+        <p class="nom"> {{ joueur.name }} </p>
+        <p class="score"> {{ joueur.progression }} % </p>
         </div>
       </div>
     </div>

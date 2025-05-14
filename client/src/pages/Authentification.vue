@@ -78,7 +78,9 @@ form {
     align-items: center;
     align-content: center;
 }
-
+button:hover {
+  cursor: pointer;
+}
 #authmain {
   display: flex;
   flex-direction: column;

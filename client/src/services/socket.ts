@@ -99,6 +99,11 @@ export function connectSocket(): Socket {
       salonStore.reset()
     })
 
+    socket.on('available-room',(room)=>{
+      console.log("room",room)
+      localStorage.setItem('available_room',room)
+    })
+
     socket.on('end-game', (username) => {
       console.log('end-game')
       localStorage.setItem('winner_username',username)
@@ -185,6 +190,14 @@ export function disconnectSocket(): void {
 export function winGame() {
   console.log('win-game')
   socket?.emit('win-game')
+}
+
+export function availableRoom() {
+  if(!socket){
+    connectSocket()
+  }
+  console.log('available-room')
+  socket?.emit('available-room')
 }
 
 export function getSocket(): Socket | null {
