@@ -87,7 +87,6 @@ form {
   background-image: url('/fond.jpg');
   background-repeat: no-repeat;
   background-size: cover;
-  height: 100vh;
 }
 
 nav {
@@ -117,7 +116,8 @@ nav p {
     color: white;
 
     padding: 2rem 2rem;
-    margin: 0.5rem;
+    margin-bottom: 2rem;
+    margin-top: 2rem;
 
     border-radius: 0.4rem;
 }
