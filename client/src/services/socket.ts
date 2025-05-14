@@ -148,11 +148,6 @@ export function connectSocket(): Socket {
       saveState()
     })
 
-    socket.on('available-room',(room)=>{
-      console.log("room",room)
-      localStorage.setItem('available_room',room)
-      saveState()
-    })
 
     socket.on('saved-state',(savedSalonState,savedGameState)=>{
       console.log(savedSalonState)
@@ -266,12 +261,21 @@ export function winGame() {
   saveState()
 }
 
-export function availableRoom() {
-  if(!socket){
-    connectSocket()
-  }
-  console.log('available-room')
-  socket?.emit('available-room')
+
+export function askAvailableRoom() {
+  return new Promise((resolve) => {
+    if(!socket){
+      connectSocket()
+    }
+    console.log('available-room')
+    socket?.emit('available-room')
+
+    socket?.once('available-room',(room)=>{
+      console.log("room",room)
+      resolve(room)
+      saveState()
+    })
+  });
 }
 
 export function askSavedState() {

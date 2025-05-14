@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { availableRoom } from '@/services/socket';
+import { askAvailableRoom } from '@/services/socket';
 import { ref } from 'vue';
 
 const emit = defineEmits(['close','createSalon','joinSalon'])
@@ -8,16 +8,17 @@ const handleCreateSalon = () =>{
   emit('createSalon')
   emit('close')
 }
-const handleSubmit = () => {
+const handleSubmit = async () => {
 
     console.log("handle submit")
 
     const codeSalon = document.getElementById("codeSalon")  as HTMLInputElement;
     codeSalon.setCustomValidity("");
 
-    availableRoom()
-    const available_room = localStorage.getItem('available_room')
-    if(available_room && available_room.includes(salonCode.value))
+    const available_room: Array<number> = await askAvailableRoom();
+
+    console.log(available_room)
+    if(available_room.includes(parseInt(salonCode.value)))
     {
       emit('close')
       emit('joinSalon', salonCode.value)
