@@ -32,6 +32,9 @@ const selectBonus = (bonus: string) => {
 </template>
 
 <style scoped>
+.choixNb{
+  background-color: black;
+}
 .titre{
   display: flex;
   justify-content: center;
