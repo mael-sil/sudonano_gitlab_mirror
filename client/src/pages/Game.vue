@@ -11,6 +11,7 @@ import {onMounted, ref, watch} from 'vue'
 import { attaque } from '@/services/socket';
 import MalusComponent from '@/components/MalusComponent.vue';
 import BonusComponent from '@/components/BonusComponent.vue';
+import OpponentGridView from '@/components/OpponentGridView.vue';
 import { useSalonStore } from '@/stores/salonStore';
 import { useRouter } from 'vue-router';
 import { connectSocket } from '@/services/socket';
@@ -52,10 +53,6 @@ const applyMalus = (malusType: string ) => {
   } else if (malusType === 'Blocage') {
     if (gameStore.points >= 4) {
       attaque("blocage")
-    setTimeout(() => {
-      gameStore.isGameLocked = false;},
-      5000
-    );
     gameStore.points = gameStore.points - 4;
     } else {
       gameStore.notEnoughPoints = true;
@@ -78,21 +75,29 @@ const applyMalus = (malusType: string ) => {
 
 
 const applyBonus = (bonusType: string) => {
-  if (bonusType === 'Vision' && gameStore.points >= 10) {
+  if (bonusType === 'Vision') {
+    if (gameStore.points >= 10) {
+      if (gameStore.visionBonusActive) {
+        console.log("Vision bonus already active or recently used.");
+        return;
+      }
+      attaque('vision');
+      gameStore.points -= 10;
 
-    gameStore.points = gameStore.points - 10;
-  } else if (bonusType === 'Remplissage') {
-    if (gameStore.points >= 6) {
-    gameStore.triggerFillRandomEmptyCellBonus();
-    gameStore.points = gameStore.points - 6;
     } else {
       gameStore.notEnoughPoints = true;
-      setTimeout(() => {
-      gameStore.notEnoughPoints = false;},
-      2000);
+      setTimeout(() => { gameStore.notEnoughPoints = false; }, 2000);
     }
+  } else if (bonusType === 'Remplissage') {
+    if (gameStore.points >= 6) {
+      gameStore.triggerFillRandomEmptyCellBonus();
+      gameStore.points -= 6;
+    } else {
+      gameStore.notEnoughPoints = true;
+      setTimeout(() => { gameStore.notEnoughPoints = false; }, 2000);
     }
-  };
+  }
+};
 
   watch(() => salonStore.gameLaunchState, (gameLaunchState) => {
   if (gameLaunchState === false) {
@@ -117,6 +122,14 @@ const applyBonus = (bonusType: string) => {
 
     <div id="global">
       <Grille/>
+      <Teleport to="body">
+      <OpponentGridView
+        v-if="gameStore.showVisionOverlay && gameStore.opponentGridForVision"
+        :grid="gameStore.opponentGridForVision"
+        :username="gameStore.opponentUsernameForVision || 'Adversaire'"
+        class="overlay vision-overlay"
+      />
+    </Teleport>
       <div id="clavier">
         <ClavierMulti v-if="gameStore.typeJeu === 'multi'" @toggle-overlay="toggleOverlay"/>
         <Teleport to="body">
@@ -203,6 +216,17 @@ main{
   border-radius: 8px;
 }
 
+.vision-overlay { /* Stylez cet overlay comme vous le souhaitez */
+  background-color: rgba(0, 0, 0, 0.85);
+  border: 2px solid cyan;
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
 
 @media (max-width: 800px) {
 

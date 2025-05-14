@@ -186,6 +186,8 @@ function setupSocketServer(httpsServer) {
       
     const roomId = Array.from(socket.rooms)[1];
     const players = rooms.get(roomId);
+    const attackerSocketId = socket.id;
+    const attackerUsername = playersBySocket.get(attackerSocketId);
 
     console.log(players)
 
@@ -202,11 +204,59 @@ function setupSocketServer(httpsServer) {
       
       console.log(targetId)
       console.log(typeAttaque)
-      io.to(roomId).emit('attaque', {targetId, typeAttaque});
-    }else{
-      console.log("Nombre insuffisant de joueurs dans la partie")
+      
+      let targetSocketInstance = null;
+
+    
+    for (const connectedSocket of io.sockets.sockets.values()) {
+      const usernameOfConnectedSocket = playersBySocket.get(connectedSocket.id);
+      if (usernameOfConnectedSocket === targetId && connectedSocket.rooms.has(roomId)) {
+        targetSocketInstance = connectedSocket;
+        break; 
+      }
     }
-    });
+
+    // Maintenant, targetSocketInstance est soit l'objet socket de la cible, soit null
+    if (targetSocketInstance) {
+    
+      io.to(targetSocketInstance.id).emit('requestGridVision', {
+        requesterSocketId: attackerSocketId,
+        requesterUsername: attackerUsername
+      });
+    } else {
+      console.error(`Vision: Impossible de trouver le socket actif pour la cible ${targetId} dans la room ${roomId}.`);
+      
+    }
+          io.to(roomId).emit('attaque', {targetId, typeAttaque});
+          
+        }else{
+          
+          console.log("Nombre insuffisant de joueurs dans la partie")
+        }
+        });
+
+        socket.on('sendGridVision', ({ requesterSocketId, grid, username, error }) => {
+          if (error) {
+            console.warn(`Player ${username} could not send grid for vision: ${error}. Informing requester ${requesterSocketId}.`);
+            io.to(requesterSocketId).emit('displayGrid', {
+                username: username, // Le nom de celui qui n'a pas pu envoyer
+                grid: null, // Indique un échec
+                message: `Le joueur ${username} n'a pas pu partager sa grille.`
+            });
+            return;
+          }
+          
+          console.log(`Received grid from ${username} to be sent to requester ${requesterSocketId}`);
+          // S'assurer que le demandeur est toujours connecté
+          if (io.sockets.sockets.get(requesterSocketId)) {
+            io.to(requesterSocketId).emit('displayGrid', {
+              username: username, // Le nom du joueur dont on voit la grille
+              grid: grid
+            });
+          } else {
+            console.warn(`Requester ${requesterSocketId} for vision bonus is no longer connected.`);
+          }
+        });
 
     socket.on("update-score", (roomID, score) =>{
       console.log('update-score')
