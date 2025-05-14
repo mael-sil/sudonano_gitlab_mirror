@@ -112,6 +112,35 @@ function setupSocketServer(httpsServer) {
 
     })
 
+    socket.on("attaque", (roomId, actionData) => {
+
+        console.log(`Attaque reçue: roomId=${roomId}, sourceId=${actionData.sourceId}, pseudo=${actionData.pseudo}`);
+    const players = rooms.get(roomId);
+    const sourceId = actionData.sourceId;
+
+  
+
+    if(players && players.length > 0){
+      const playersArray = Array.from(players.values()).filter(p => p.id !== sourceId);
+      const randomIndex = Math.floor(Math.random() * playersArray.length);
+      const randomPlayer = playersArray[randomIndex];
+
+      actionData.targetId = randomPlayer.id;
+
+      if (!randomPlayer) {
+  console.error("Aucun joueur disponible pour l'attaque.");
+  return;
+}
+    }
+
+    if (actionData.targetId) {
+      io.to(ractionData.targetId).emit('attaque', actionData);
+      console.log(`attaque envoyée à ${randomPlayer.id}`);
+
+    }
+
+    });
+
     socket.on("update-score", (roomID, score) =>{
       console.log('update-score')
       pseudo = playersBySocket.get(socket.id)

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, watch, onBeforeUnmount } from 'vue';
 import { useGameStore } from '@/stores/gameStore';
-import { BLANK_CHAR } from '@/engine/gameEngine'; // Pour le bouton effacer
+
 
 const gameStore = useGameStore();
 

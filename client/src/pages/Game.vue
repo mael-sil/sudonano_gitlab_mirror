@@ -7,10 +7,13 @@ import Classement from '@/components/Classement.vue';
 import ClavierSolo from '@/components/ClavierSolo.vue'
 import Abandon from '@/components/Abandon.vue';
 import { useGameStore } from '@/stores/gameStore'
+ import { useSalonStore } from '@/stores/salonStore';
 import {ref} from 'vue'
+import { attaque } from '@/services/socket';
 import MalusComponent from '@/components/MalusComponent.vue';
 import BonusComponent from '@/components/BonusComponent.vue';
 const gameStore = useGameStore()
+const salonStore = useSalonStore()
 
 const overlayType = ref<string>('');
 const showOverlay = ref(false);
@@ -24,7 +27,7 @@ const toggleOverlay = (type?: string) => {
   }
 };
 
-const applyMalus = (malusType: string) => {
+const applyMalus = (malusType: string, salonStore ) => {
   if (malusType === 'Brouillage') {
     if (gameStore.points >= 4){
     gameStore.triggerBlur();
@@ -52,7 +55,7 @@ const applyMalus = (malusType: string) => {
     }
   } else if (malusType === 'Suppression'){
     if (gameStore.points >= 4){
-    gameStore.triggerDeleteRandomUserNumber();
+      attaque(salonStore);
     gameStore.points = gameStore.points - 4;
   } else {
     gameStore.notEnoughPoints = true;
