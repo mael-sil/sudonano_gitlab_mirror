@@ -25,3 +25,12 @@ exports.getUserByEmail = (email, callback) => {
         callback(null, results[0]);
     });
 };
+
+
+exports.getUserId = (username, callback) => {
+    const query = 'SELECT * FROM accounts WHERE username = ?';
+    connection.query(query, [username], (err, results) => {
+        if (err) return callback(err);
+        callback(null, results[0].id);
+    });
+};
