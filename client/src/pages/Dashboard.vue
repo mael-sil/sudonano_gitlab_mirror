@@ -19,7 +19,7 @@ const salonStore = useSalonStore();
 
 onMounted(() => {
   console.log('Composant monté !')
-  connectSocket(salonStore)
+  connectSocket()
 })
 
 
@@ -74,13 +74,13 @@ if(savedUsername!==null)
 function listenCreateSalon(){
   toggleOverlay('createSalon')
   console.log('listenCreateSalon');
-  createRoomAndJoin(username.value, salonStore);
+  createRoomAndJoin();
 }
 
 function listenJoinSalon(code: string){
   toggleOverlay('joinSalon',code)
   console.log('listenJoinSalon');
-  joinRoom(salonCode.value,username.value, salonStore);
+  joinRoom(salonCode.value);
 }
 
 /*
@@ -148,6 +148,7 @@ watch(
   flex-direction: row;
   justify-content: space-around;
   padding: 2rem;
+  margin-bottom: 2rem;
 }
 .join {
   background-color: purple;
@@ -179,7 +180,6 @@ watch(
   background-image: url('/fond.jpg');
   background-repeat: no-repeat;
   background-size: cover;
-  height: 100vh;
 }
 .overlay {
   position: fixed;

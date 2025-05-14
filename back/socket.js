@@ -6,6 +6,19 @@ const rooms = new Map();
 
 const room = new Array();
 
+const https = require('https');
+
+const axios = require('axios');
+
+// Créer un agent HTTPS qui ignore les certificats non autorisés (pour localhost en dev)
+const localHttpsAgent = new https.Agent({
+  rejectUnauthorized: false 
+});
+
+// Configurer Node.js pour accepter les certificats auto-signés (DÉVELOPPEMENT UNIQUEMENT)
+process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
+
+
 function setupSocketServer(httpsServer) {
   const io = new Server(httpsServer, {
     cors: {
@@ -17,6 +30,8 @@ function setupSocketServer(httpsServer) {
   io.on("connection", (socket) => {
     const username = socket.handshake.auth.username
     console.log("a user connected:", username);
+    console.log(socket.rooms.values);
+    playersBySocket.set(socket.id,username);
 
     
     rooms.forEach((value, key)=>{
@@ -32,7 +47,7 @@ function setupSocketServer(httpsServer) {
 
     socket.on("create-room", () => {
         console.log(room)
-
+        
         if(room.length===0){
             room.push(1);
             console.log('test');
@@ -42,7 +57,7 @@ function setupSocketServer(httpsServer) {
         }
 
         console.log(room.length-1)
-
+         
         socket.emit("room-created", room[room.length-1]);
         console.log("room-created", room[room.length-1])
 
@@ -99,16 +114,54 @@ function setupSocketServer(httpsServer) {
         socket.leave(roomId);
     })
 
-    socket.on("launch-game", (roomId) => {
-      socket.to(roomId).emit("launch-game")
+    socket.on("launch-game", async (roomId) => {
+      
+
+      let difficulty;
+      let rawPuzzle;
+      let rawSolution;
+      let gameData;
+
+      try {
+            const apiUrl = 'https://localhost:3000/api/sudoku';
+            console.log(`[Room ${roomId}] Fetching puzzle from API: ${apiUrl}`);
+
+          
+            const response = await axios.get(apiUrl, {
+                httpsAgent: localHttpsAgent 
+            });
+            console.log(`[Room ${roomId}] API response status: ${response.status}`);
+            
+            
+            const dataFromApi = response.data;
+            
+            
+            console.log(`[Room ${roomId}] API response data:`, dataFromApi);
+
+            difficulty = dataFromApi.difficulty;
+            rawPuzzle = dataFromApi.puzzle;
+            rawSolution = dataFromApi.solution;
+
+            gameData = {
+                difficulty: difficulty,
+                puzzle: rawPuzzle,
+                solution: rawSolution
+            };
+            io.to(roomId).emit("launch-game", gameData);
 
       let players = rooms.get(roomId)
-
+    if (players) {
       players.forEach(element => {
         element.score=0;
       });
+    } else {
+       console.warn(`[Room ${roomId}] Liste de joueurs vide `, player);
+    }
 
       rooms.set(roomId,players)
+    } catch (error) {
+      console.error(`[Room ${roomId}] Erreur: ${error.message}`, error.stack);
+    }
 
     })
 
@@ -160,6 +213,11 @@ function setupSocketServer(httpsServer) {
       io.to(roomID).emit('room-players', players);
       
     })
+
+    socket.on("win-game", function() {
+      console.log(playersBySocket.get(socket.id),'won')
+      socket.to(Array.from(socket.rooms)[1]).emit('end-game',playersBySocket.get(socket.id));
+    });
 
     socket.on("disconnect", function () {
         playersBySocket.delete(socket.id)

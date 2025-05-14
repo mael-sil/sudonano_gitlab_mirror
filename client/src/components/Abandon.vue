@@ -32,7 +32,7 @@ function quitter(){
   salonStore.reset()
 
   if(gameStore.typeJeu==="multi"){
-    leaveRoom(salonStore);
+    leaveRoom();
   }
 
   console.log("quitter")
