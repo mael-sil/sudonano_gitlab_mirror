@@ -115,7 +115,7 @@ export function connectSocket(): Socket {
         console.log("Je joueur visé n'existe pas");
        }
     })
-
+    /*
     socket.on('attaque', ({targetId, typeAttaque}) => {
 
 
@@ -142,6 +142,28 @@ export function connectSocket(): Socket {
         console.log("Je joueur visé n'existe pas");
        }
     })
+*/
+
+    socket.on('requestGridVision', ({ requesterSocketId, requesterUsername }
+      : { requesterSocketId: string, requesterUsername: string }) => {
+      console.log(`User ${requesterUsername} wants to see my grid. Sending it.`);
+
+        socket?.emit('sendGridVision', {
+          requesterSocketId: requesterSocketId,
+          grid: gameStore.currentBoard,
+          username: salonStore.pseudoLocal
+        });
+    });
+
+    socket.on('displayGrid', ({ username, grid }
+      : { username: string, grid: number[][] }) => {
+      console.log(`Received ${username}'s grid for vision bonus.`);
+      if (grid) {
+        gameStore.displayOpponentGridForVision(username, grid);
+      } else {
+        console.warn("Received null grid for vision bonus, not displaying.");
+      }
+    });
 
     socket.on('room-deleted', () => {
       salonStore.reset()
@@ -224,6 +246,7 @@ export function attaque(type : string) {
 
   socket?.emit('attaque', {type});
 }
+
 
 export function leaveRoom() {
   const salonStore = useSalonStore()
