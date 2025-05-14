@@ -35,7 +35,7 @@ const router = useRouter();
 
 
   function listenQuit(){
-    leaveRoom(salonStore);
+    leaveRoom();
 
 
     emit('close');
