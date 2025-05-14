@@ -121,7 +121,7 @@ function setupSocketServer(httpsServer) {
       let gameData;
 
       try {
-            const apiUrl = 'https://localhost:3000/api/sudoku';
+            const apiUrl = 'https://youdosudoku.com/api/';
             console.log(`[Room ${roomId}] Fetching puzzle from API: ${apiUrl}`);
 
           
