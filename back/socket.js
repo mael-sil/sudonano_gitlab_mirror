@@ -10,15 +10,6 @@ const https = require('https');
 
 const axios = require('axios');
 
-// Créer un agent HTTPS qui ignore les certificats non autorisés (pour localhost en dev)
-const localHttpsAgent = new https.Agent({
-  rejectUnauthorized: false 
-});
-
-// Configurer Node.js pour accepter les certificats auto-signés (DÉVELOPPEMENT UNIQUEMENT)
-process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
-
-
 function setupSocketServer(httpsServer) {
   const io = new Server(httpsServer, {
     cors: {
@@ -123,13 +114,11 @@ function setupSocketServer(httpsServer) {
       let gameData;
 
       try {
-            const apiUrl = 'https://localhost:3000/api/sudoku';
+            const apiUrl = 'https://youdosudoku.com/api/';
             console.log(`[Room ${roomId}] Fetching puzzle from API: ${apiUrl}`);
 
           
-            const response = await axios.get(apiUrl, {
-                httpsAgent: localHttpsAgent 
-            });
+            const response = await axios.get(apiUrl);
             console.log(`[Room ${roomId}] API response status: ${response.status}`);
             
             
