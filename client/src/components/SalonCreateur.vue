@@ -16,11 +16,13 @@
   const { joueurs } = storeToRefs(salonStore);
 
   const emit = defineEmits<{
-  close:[]
+  close:[],
+  launch:[]
 }>()
 const gameStore = useGameStore()
 
 function choisirMulti() {
+  emit('launch')
   gameStore.setTypeJeu('multi')
   launchGame();
   router.push('/game')
