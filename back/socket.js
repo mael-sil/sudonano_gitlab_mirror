@@ -9,6 +9,7 @@ const room = new Array();
 const https = require('https');
 
 const axios = require('axios');
+const { console } = require("inspector");
 
 function setupSocketServer(httpsServer) {
   const io = new Server(httpsServer, {
@@ -154,6 +155,34 @@ function setupSocketServer(httpsServer) {
     }
 
     })
+
+    socket.on("attaque", (type) => {
+      console.log('attaque')
+      console.log(type)
+      
+    const roomId = Array.from(socket.rooms)[1];
+    const players = rooms.get(roomId);
+
+    console.log(players)
+
+    if(players && players.length > 1){
+      console.log("test attaque")
+
+      const playersArray = Array.from(players.values()).filter(p => p.nom !== playersBySocket.get(socket.id));
+      const randomIndex = Math.floor(Math.random() * playersArray.length);
+      const randomPlayer = playersArray[randomIndex];
+      console.log(randomPlayer)
+
+      targetId = randomPlayer.nom;
+      typeAttaque = type.type;
+      
+      console.log(targetId)
+      console.log(typeAttaque)
+      io.to(roomId).emit('attaque', {targetId, typeAttaque});
+    }else{
+      console.log("Nombre insuffisant de joueurs dans la partie")
+    }
+    });
 
     socket.on("update-score", (roomID, score) =>{
       console.log('update-score')

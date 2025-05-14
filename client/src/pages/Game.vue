@@ -8,10 +8,12 @@ import ClavierSolo from '@/components/ClavierSolo.vue'
 import Abandon from '@/components/Abandon.vue';
 import { useGameStore } from '@/stores/gameStore'
 import {ref} from 'vue'
+import { attaque } from '@/services/socket';
 import MalusComponent from '@/components/MalusComponent.vue';
 import BonusComponent from '@/components/BonusComponent.vue';
-const gameStore = useGameStore()
 
+
+const gameStore = useGameStore()
 const overlayType = ref<string>('');
 const showOverlay = ref(false);
 const toggleOverlay = (type?: string) => {
@@ -24,10 +26,10 @@ const toggleOverlay = (type?: string) => {
   }
 };
 
-const applyMalus = (malusType: string) => {
+const applyMalus = (malusType: string ) => {
   if (malusType === 'Brouillage') {
     if (gameStore.points >= 4){
-    gameStore.triggerBlur();
+      attaque("brouillage")
     gameStore.points = gameStore.points - 4;
     } else {
       gameStore.notEnoughPoints = true;
@@ -38,7 +40,7 @@ const applyMalus = (malusType: string) => {
     }
   } else if (malusType === 'Blocage') {
     if (gameStore.points >= 4) {
-      gameStore.isGameLocked = true;
+      attaque("blocage")
     setTimeout(() => {
       gameStore.isGameLocked = false;},
       5000
@@ -52,7 +54,7 @@ const applyMalus = (malusType: string) => {
     }
   } else if (malusType === 'Suppression'){
     if (gameStore.points >= 4){
-    gameStore.triggerDeleteRandomUserNumber();
+      attaque("suppression");
     gameStore.points = gameStore.points - 4;
   } else {
     gameStore.notEnoughPoints = true;
