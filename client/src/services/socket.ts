@@ -6,6 +6,7 @@ let socket: Socket | null = null
 import { useSalonStore } from '@/stores/salonStore'
 import { useGameStore, type SudokuResponse } from '@/stores/gameStore'
 
+
 export function saveState(){
   const salonStore = useSalonStore()
   const gameStore = useGameStore()
@@ -262,7 +263,7 @@ export function winGame() {
 }
 
 
-export function askAvailableRoom() {
+export function askAvailableRoom(): Promise<Array<number>> {
   return new Promise((resolve) => {
     if(!socket){
       connectSocket()
