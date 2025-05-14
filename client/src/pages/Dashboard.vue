@@ -216,9 +216,7 @@ header{
       padding-right: 20px;
       height: auto;
     }
-    .dashboard-container {
-      height: 100%;
-    }
+
 
   }
 </style>
