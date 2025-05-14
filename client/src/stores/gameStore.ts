@@ -301,6 +301,7 @@ export const useGameStore = defineStore('game', {
       return Math.floor(Math.random() * (maxFloored - minCeiled + 1) + minCeiled);
     },
 
+    //brouillage
     triggerBlur() {
       if (this.isGameCompleted || !this.currentBoard.length) return;
 
@@ -314,9 +315,11 @@ export const useGameStore = defineStore('game', {
     },
 
 
+    //supprime un chiffre au hasard
     triggerDeleteRandomUserNumber() {
       if (this.isGameCompleted || !this.currentBoard.length) return;
 
+      console.log(`Suppression d'un chiffre à cause de l'attaque.`);
       const userFilledCells: Cell[] = [];
       for (let r = 0; r < 9; r++) {
         for (let c = 0; c < 9; c++) {
