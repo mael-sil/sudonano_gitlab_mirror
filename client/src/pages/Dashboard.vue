@@ -8,7 +8,7 @@ import SalonCreateur from '../components/SalonCreateur.vue';
 import SalonUtilisateur from '@/components/SalonUtilisateur.vue';
 import ChargementMulti from '@/components/ChargementMulti.vue';
 import { useRouter } from 'vue-router';
-import { connectSocket, createRoomAndJoin, disconnectSocket, joinRoom } from '@/services/socket';
+import { availableRoom, connectSocket, createRoomAndJoin, disconnectSocket, joinRoom } from '@/services/socket';
 import { useSalonStore } from '@/stores/salonStore';
 
 const overlayType = ref<string>('');

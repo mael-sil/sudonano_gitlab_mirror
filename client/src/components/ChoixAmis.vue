@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { availableRoom } from '@/services/socket';
 import { ref } from 'vue';
 
 const emit = defineEmits(['close','createSalon','joinSalon'])
@@ -8,10 +9,30 @@ const handleCreateSalon = () =>{
   emit('close')
 }
 const handleSubmit = () => {
-  //if (salonCode.value.length === 6) {
-    emit('close')
-    emit('joinSalon', salonCode.value)
-  //}
+
+    console.log("handle submit")
+
+    const codeSalon = document.getElementById("codeSalon")  as HTMLInputElement;
+    codeSalon.setCustomValidity("");
+
+    availableRoom()
+    const available_room = localStorage.getItem('available_room')
+    if(available_room && available_room.includes(salonCode.value))
+    {
+      emit('close')
+      emit('joinSalon', salonCode.value)
+    }else{
+
+      codeSalon.setCustomValidity("This room does not exist.");
+      codeSalon.reportValidity();
+    }
+
+
+};
+
+const clearValidity = () => {
+  const codeSalon = document.getElementById("codeSalon") as HTMLInputElement;
+  codeSalon.setCustomValidity("");
 }
 </script>
 
@@ -25,10 +46,12 @@ const handleSubmit = () => {
             v-model="salonCode"
             class="inp1"
             name="codeSalon"
+            id="codeSalon"
             type="text"
             placeholder="Entrez le code du salon"
             maxlength="6"
             pattern="[A-Za-z0-9]+"
+            @input="clearValidity"
             required
             >
               <button type="submit" class="submit-btn">Rejoindre</button>

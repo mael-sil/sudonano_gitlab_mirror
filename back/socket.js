@@ -111,6 +111,7 @@ function setupSocketServer(httpsServer) {
 
         io.to(roomId).emit('room-deleted');
         rooms.delete(roomId)
+        room.filter((elt) => elt!==roomId)
         socket.leave(roomId);
     })
 
@@ -189,6 +190,10 @@ function setupSocketServer(httpsServer) {
       console.log(playersBySocket.get(socket.id),'won')
       socket.to(Array.from(socket.rooms)[1]).emit('end-game',playersBySocket.get(socket.id));
     });
+
+    socket.on('available-room',()=>{
+      socket.emit('available-room',room);
+    })
 
     socket.on("disconnect", function () {
         playersBySocket.delete(socket.id)
