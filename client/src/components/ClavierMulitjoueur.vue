@@ -98,7 +98,7 @@ function setNumber(chiffre: number) {
   align-items: center;
   justify-content: center;
   border: none;
-
+  
 }
 
 @media (max-width: 800px) {

@@ -3,10 +3,8 @@ import type { Player } from '@/models/player'
 
 let socket: Socket | null = null
 
-let gameStoreGlobal : ReturnType<typeof useGameStore> | null = null
 
 import { useSalonStore } from '@/stores/salonStore'
-import { useRouter } from 'vue-router'
 import { useGameStore, type SudokuResponse } from '@/stores/gameStore'
 
 
@@ -70,10 +68,31 @@ export function connectSocket(): Socket {
 
     })
 
-    socket.on('attaque', (data) => {
-       console.log(`attaque reçue de : ${data.pseudo} `);
-       gameStoreGlobal?.triggerDeleteRandomUserNumber();
+    socket.on('attaque', ({targetId, typeAttaque}) => {
 
+
+       if(targetId === salonStore.pseudoLocal){
+
+        switch (typeAttaque) {
+      case "suppression":
+        gameStore.triggerDeleteRandomUserNumber();
+        break;
+      case "brouillage":
+         gameStore.triggerBlur();
+        break;
+      case "blocage":
+      gameStore.isGameLocked = true;
+        setTimeout(() => {
+      gameStore.isGameLocked = false;},
+      5000
+       );
+        break;
+      default:
+        console.log("Type d’attaque inconnu :", typeAttaque);
+    }
+       } else {
+        console.log("Je joueur visé n'existe pas");
+       }
     })
 
     socket.on('room-deleted', () => {
@@ -128,17 +147,11 @@ export function launchGame() {
 
 }
 
-export function attaque(salonStore: ReturnType<typeof useSalonStore>) {
+export function attaque(type : string) {
+  console.log(type);
+  console.log('attaque')
 
-  if (!salonStore.codeSalon) {
-  console.error("🚨 ERREUR: salonStore.codeSalon est undefined ou null !");
-  return;
-}
-
-  socket?.emit('attaque', salonStore.codeSalon, {
-    pseudo: salonStore.pseudoLocal,
-    sourceId: socket?.id
-  });
+  socket?.emit('attaque', {type});
 }
 
 export function leaveRoom() {

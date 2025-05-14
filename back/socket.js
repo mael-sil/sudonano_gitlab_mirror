@@ -9,6 +9,7 @@ const room = new Array();
 const https = require('https');
 
 const axios = require('axios');
+const { console } = require("inspector");
 
 // Créer un agent HTTPS qui ignore les certificats non autorisés (pour localhost en dev)
 const localHttpsAgent = new https.Agent({
@@ -165,33 +166,32 @@ function setupSocketServer(httpsServer) {
 
     })
 
-    socket.on("attaque", (roomId, actionData) => {
-
-        console.log(`Attaque reçue: roomId=${roomId}, sourceId=${actionData.sourceId}, pseudo=${actionData.pseudo}`);
+    socket.on("attaque", (type) => {
+      console.log('attaque')
+      console.log(type)
+      
+    const roomId = Array.from(socket.rooms)[1];
     const players = rooms.get(roomId);
-    const sourceId = actionData.sourceId;
 
-  
+    console.log(players)
 
-    if(players && players.length > 0){
-      const playersArray = Array.from(players.values()).filter(p => p.id !== sourceId);
+    if(players && players.length > 1){
+      console.log("test attaque")
+
+      const playersArray = Array.from(players.values()).filter(p => p.nom !== playersBySocket.get(socket.id));
       const randomIndex = Math.floor(Math.random() * playersArray.length);
       const randomPlayer = playersArray[randomIndex];
+      console.log(randomPlayer)
 
-      actionData.targetId = randomPlayer.id;
-
-      if (!randomPlayer) {
-  console.error("Aucun joueur disponible pour l'attaque.");
-  return;
-}
+      targetId = randomPlayer.nom;
+      typeAttaque = type.type;
+      
+      console.log(targetId)
+      console.log(typeAttaque)
+      io.to(roomId).emit('attaque', {targetId, typeAttaque});
+    }else{
+      console.log("Nombre insuffisant de joueurs dans la partie")
     }
-
-    if (actionData.targetId) {
-      io.to(ractionData.targetId).emit('attaque', actionData);
-      console.log(`attaque envoyée à ${randomPlayer.id}`);
-
-    }
-
     });
 
     socket.on("update-score", (roomID, score) =>{

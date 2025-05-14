@@ -7,14 +7,13 @@ import Classement from '@/components/Classement.vue';
 import ClavierSolo from '@/components/ClavierSolo.vue'
 import Abandon from '@/components/Abandon.vue';
 import { useGameStore } from '@/stores/gameStore'
- import { useSalonStore } from '@/stores/salonStore';
 import {ref} from 'vue'
 import { attaque } from '@/services/socket';
 import MalusComponent from '@/components/MalusComponent.vue';
 import BonusComponent from '@/components/BonusComponent.vue';
-const gameStore = useGameStore()
-const salonStore = useSalonStore()
 
+
+const gameStore = useGameStore()
 const overlayType = ref<string>('');
 const showOverlay = ref(false);
 const toggleOverlay = (type?: string) => {
@@ -27,10 +26,10 @@ const toggleOverlay = (type?: string) => {
   }
 };
 
-const applyMalus = (malusType: string, salonStore ) => {
+const applyMalus = (malusType: string ) => {
   if (malusType === 'Brouillage') {
     if (gameStore.points >= 4){
-    gameStore.triggerBlur();
+      attaque("brouillage")
     gameStore.points = gameStore.points - 4;
     } else {
       gameStore.notEnoughPoints = true;
@@ -41,7 +40,7 @@ const applyMalus = (malusType: string, salonStore ) => {
     }
   } else if (malusType === 'Blocage') {
     if (gameStore.points >= 4) {
-      gameStore.isGameLocked = true;
+      attaque("blocage")
     setTimeout(() => {
       gameStore.isGameLocked = false;},
       5000
@@ -55,7 +54,7 @@ const applyMalus = (malusType: string, salonStore ) => {
     }
   } else if (malusType === 'Suppression'){
     if (gameStore.points >= 4){
-      attaque(salonStore);
+      attaque("suppression");
     gameStore.points = gameStore.points - 4;
   } else {
     gameStore.notEnoughPoints = true;
