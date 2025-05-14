@@ -7,13 +7,24 @@ import Classement from '@/components/Classement.vue';
 import ClavierSolo from '@/components/ClavierSolo.vue'
 import Abandon from '@/components/Abandon.vue';
 import { useGameStore } from '@/stores/gameStore'
-import {ref} from 'vue'
+import {onMounted, ref, watch} from 'vue'
 import { attaque } from '@/services/socket';
 import MalusComponent from '@/components/MalusComponent.vue';
 import BonusComponent from '@/components/BonusComponent.vue';
+import { useSalonStore } from '@/stores/salonStore';
+import { useRouter } from 'vue-router';
+import { connectSocket } from '@/services/socket';
 
 
 const gameStore = useGameStore()
+const salonStore = useSalonStore();
+const router = useRouter();
+
+onMounted(() => {
+  console.log('Composant monté !')
+  connectSocket()
+})
+
 const overlayType = ref<string>('');
 const showOverlay = ref(false);
 const toggleOverlay = (type?: string) => {
@@ -82,6 +93,12 @@ const applyBonus = (bonusType: string) => {
     }
     }
   };
+
+  watch(() => salonStore.gameLaunchState, (gameLaunchState) => {
+  if (gameLaunchState === false) {
+    router.push('/dashboard')
+  }
+}, { immediate: true });
 
 </script>
 
