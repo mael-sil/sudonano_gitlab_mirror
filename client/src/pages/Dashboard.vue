@@ -148,6 +148,7 @@ watch(
   flex-direction: row;
   justify-content: space-around;
   padding: 2rem;
+  margin-bottom: 2rem;
 }
 .join {
   background-color: purple;
@@ -179,7 +180,6 @@ watch(
   background-image: url('/fond.jpg');
   background-repeat: no-repeat;
   background-size: cover;
-  height: 100vh;
 }
 .overlay {
   position: fixed;
