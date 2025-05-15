@@ -5,6 +5,10 @@ import { BLANK_CHAR } from '@/engine/gameEngine'; // Pour le bouton effacer
 import { useRouter } from 'vue-router';
 import { useSalonStore } from '@/stores/salonStore';
 import { winGame } from '@/services/socket';
+import { useScoreService } from '@/services/score';
+import { storeToRefs } from 'pinia';
+
+
 
 const router = useRouter();
 
@@ -19,6 +23,21 @@ const messageFin = ref('Félicitations ! Vous avez résolu le puzzle.')
 watch(() => gameStore.isGameCompleted, (isGameCompleted) => {
   if (isGameCompleted === true && gameStore.typeJeu=== "solo")
   {
+
+    const pseudo = localStorage.getItem('username')
+    const scoreService = useScoreService()
+
+    const addSoloWin = async () => {
+      const success = await scoreService.postSoloWin(pseudo ?? '')
+      if (success) {
+        console.log('Score envoyé !')
+      } else {
+        console.log("Échec de l'envoi.")
+      }
+    }
+
+    addSoloWin()
+
     messageFinVisible.value = true
 
     setTimeout(()=>{
@@ -80,8 +99,21 @@ onBeforeUnmount(() => {
   window.removeEventListener('keydown', handleKeyDown)
 })
 
+const scoreService=useScoreService();
+const pseudo = localStorage.getItem("username");
+
+const addSoloGame = async () => {
+  const success = await scoreService.postSoloGame(pseudo ?? '')
+  if (success) {
+    console.log('Score envoyé !')
+  } else {
+    console.log('Échec de l\'envoi.')
+  }
+}
+
 
 function handleNewGame(): void {
+  addSoloGame();
   gameStore.startNewGame();
 }
 

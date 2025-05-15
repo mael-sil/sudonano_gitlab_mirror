@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Result } from '@/models/result';
 import { useScoreService } from '@/services/score';
 import { useGameStore } from '@/stores/gameStore';
 import { useSalonStore } from '@/stores/salonStore';
@@ -6,8 +7,8 @@ import { onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 
 
-const scoreService=useScoreService();
-const scoreRef=ref({
+
+const scoreRef=ref<Result>({
                 solo_games: 0,
                 solo_wins: 0,
                 multiplayer_games: 0,
@@ -25,6 +26,7 @@ onMounted(()=>{
 const gameStore = useGameStore()
 const salonStore = useSalonStore()
 const pseudo = localStorage.getItem("username");
+const scoreService=useScoreService();
 
 const fetchScore = async () => {
   const score = await scoreService.getScore(pseudo ?? '');
@@ -38,13 +40,13 @@ const fetchScore = async () => {
 
 
 const addSoloGame = async () => {
-    const success = await scoreService.postSoloGame(pseudo ?? '')
-    if (success) {
-      console.log('Score envoyé !')
-    } else {
-      console.log('Échec de l\'envoi.')
-    }
+  const success = await scoreService.postSoloGame(pseudo ?? '')
+  if (success) {
+    console.log('Score envoyé !')
+  } else {
+    console.log('Échec de l\'envoi.')
   }
+}
 
 function solo(event : Event): void{
   gameStore.setTypeJeu('solo');

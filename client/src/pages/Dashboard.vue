@@ -56,7 +56,7 @@ const toggleOverlay = (type?: string, code?: string) => {
     showOverlay.value= false;
   }
 
-  console.log(showOverlay.value);
+  console.log("showOverlay.value",showOverlay.value);
   console.log('fin toggle overlay')
 }
 
