@@ -274,6 +274,7 @@ export function leaveRoom() {
   console.log('leave room')
   socket?.emit('leave-room', salonStore.codeSalon, salonStore.pseudoLocal)
 
+  salonStore.reset()
   saveState()
 }
 
@@ -283,6 +284,7 @@ export function deleteRoom() {
   console.log('delete-room')
   socket?.emit('delete-room', salonStore.codeSalon)
 
+  salonStore.reset()
   saveState()
 }
 
