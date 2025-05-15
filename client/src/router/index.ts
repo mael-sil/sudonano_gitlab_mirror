@@ -5,6 +5,7 @@ import Dashboard from '../pages/Dashboard.vue'
 import Game from '../pages/Game.vue'
 import { useSalonStore } from '@/stores/salonStore'
 import { useGameStore } from '@/stores/gameStore'
+import { disconnectSocket } from '@/services/socket'
 
 const routes = [
   { path: '/', component: Home },
@@ -40,10 +41,12 @@ router.beforeEach((to, from, next) => {
   const token = localStorage.getItem('token')
 
   if (!token) {
+    console.log('reset router')
     salonStore.reset()
     gameStore.reset()
     localStorage.removeItem('token')
     localStorage.removeItem('username')
+    disconnectSocket()
 
     if (to.matched.some((record) => record.meta.requiresAuth)) {
       next('/authentification')

@@ -23,15 +23,24 @@ onMounted(() => {
 })
 
 
-
-if(salonStore.codeSalon!==-1){
-  if(salonStore.isCreateur===true){
-    overlayType.value='createSalon';
-  }else{
-    overlayType.value='joinSalon';
+watch(() => salonStore.codeSalon, () => {
+  if (salonStore.codeSalon !== -1) {
+    if (salonStore.isCreateur === true) {
+      overlayType.value = 'createSalon';
+    } else {
+      overlayType.value = 'joinSalon';
+    }
+    showOverlay.value = true;
   }
-  showOverlay.value=true;
-}
+}, { immediate: true });
+
+watch(() => salonStore.gameLaunchState, (gameLaunchState) => {
+  if (gameLaunchState === true) {
+    router.push('/game')
+  }
+}, { immediate: true });
+
+
 
 const toggleOverlay = (type?: string, code?: string) => {
   console.log('debut toggle overlay')

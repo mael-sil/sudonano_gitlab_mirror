@@ -4,7 +4,9 @@ const playersBySocket  = new Map();
 
 const rooms = new Map();
 
-const room = new Array();
+const savedState = new Map();
+
+var room = new Array();
 
 const https = require('https');
 
@@ -59,6 +61,27 @@ function setupSocketServer(httpsServer) {
     });
 
     socket.on("join-room", (roomId, pseudo) => {
+
+      if(socket.rooms.size>1){
+        const oldRoomId=Array.from(socket.rooms)[1]
+        var players = rooms.get(oldRoomId);
+        console.log(players)
+        players = players.filter((elt) => elt.nom !== pseudo)
+        console.log(players)
+        rooms.set(oldRoomId, players);
+        socket.leave(oldRoomId);
+
+        io.to(oldRoomId).emit('room-players', players);
+        console.log('leave')
+
+        if(rooms.get(oldRoomId).length===0){
+          io.to(oldRoomId).emit('room-deleted');
+          rooms.delete(oldRoomId)
+          room = room.filter((elt) => elt!==oldRoomId)
+        }
+      }
+
+
         console.log("join-room",pseudo);
         playersBySocket.set(socket.id,pseudo);
         console.log(playersBySocket);
@@ -103,8 +126,9 @@ function setupSocketServer(httpsServer) {
 
         io.to(roomId).emit('room-deleted');
         rooms.delete(roomId)
-        room.filter((elt) => elt!==roomId)
+        room = room.filter((elt) => elt!==roomId)
         socket.leave(roomId);
+        console.log('room', room)
     })
 
     socket.on("launch-game", async (roomId) => {
@@ -162,6 +186,8 @@ function setupSocketServer(httpsServer) {
       
     const roomId = Array.from(socket.rooms)[1];
     const players = rooms.get(roomId);
+    const attackerSocketId = socket.id;
+    const attackerUsername = playersBySocket.get(attackerSocketId);
 
     console.log(players)
 
@@ -178,11 +204,59 @@ function setupSocketServer(httpsServer) {
       
       console.log(targetId)
       console.log(typeAttaque)
-      io.to(roomId).emit('attaque', {targetId, typeAttaque});
-    }else{
-      console.log("Nombre insuffisant de joueurs dans la partie")
+      
+      let targetSocketInstance = null;
+
+    
+    for (const connectedSocket of io.sockets.sockets.values()) {
+      const usernameOfConnectedSocket = playersBySocket.get(connectedSocket.id);
+      if (usernameOfConnectedSocket === targetId && connectedSocket.rooms.has(roomId)) {
+        targetSocketInstance = connectedSocket;
+        break; 
+      }
     }
-    });
+
+    // Maintenant, targetSocketInstance est soit l'objet socket de la cible, soit null
+    if (targetSocketInstance) {
+    
+      io.to(targetSocketInstance.id).emit('requestGridVision', {
+        requesterSocketId: attackerSocketId,
+        requesterUsername: attackerUsername
+      });
+    } else {
+      console.error(`Vision: Impossible de trouver le socket actif pour la cible ${targetId} dans la room ${roomId}.`);
+      
+    }
+          io.to(roomId).emit('attaque', {targetId, typeAttaque});
+          
+        }else{
+          
+          console.log("Nombre insuffisant de joueurs dans la partie")
+        }
+        });
+
+        socket.on('sendGridVision', ({ requesterSocketId, grid, username, error }) => {
+          if (error) {
+            console.warn(`Player ${username} could not send grid for vision: ${error}. Informing requester ${requesterSocketId}.`);
+            io.to(requesterSocketId).emit('displayGrid', {
+                username: username, // Le nom de celui qui n'a pas pu envoyer
+                grid: null, // Indique un échec
+                message: `Le joueur ${username} n'a pas pu partager sa grille.`
+            });
+            return;
+          }
+          
+          console.log(`Received grid from ${username} to be sent to requester ${requesterSocketId}`);
+          // S'assurer que le demandeur est toujours connecté
+          if (io.sockets.sockets.get(requesterSocketId)) {
+            io.to(requesterSocketId).emit('displayGrid', {
+              username: username, // Le nom du joueur dont on voit la grille
+              grid: grid
+            });
+          } else {
+            console.warn(`Requester ${requesterSocketId} for vision bonus is no longer connected.`);
+          }
+        });
 
     socket.on("update-score", (roomID, score) =>{
       console.log('update-score')
@@ -211,6 +285,22 @@ function setupSocketServer(httpsServer) {
 
     socket.on('available-room',()=>{
       socket.emit('available-room',room);
+    })
+
+    socket.on('save',(savedSalonState,savedGameState)=>{
+      savedState.set(playersBySocket.get(socket.id),{savedSalonState: savedSalonState, savedGameState: savedGameState})
+
+      //console.log(savedState)
+    })
+
+    socket.on('ask-save',()=>{
+      const username= playersBySocket.get(socket.id)
+      if(savedState.has(username)){
+        socket.emit("saved-state",savedState.get(username).savedSalonState,savedState.get(username).savedGameState)
+      }else{
+        socket.emit("reset-save")
+      }
+      
     })
 
     socket.on("disconnect", function () {
