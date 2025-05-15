@@ -266,7 +266,7 @@ onMounted(() => {
   border: 1px solid #ccc;
   font-size: 18px;
   background-color: black;
-  color: purple;
+  color: fuchsia;
   transition: background-color 0.3s ease, color 0.3s ease;
   cursor: pointer;
 }
@@ -277,7 +277,7 @@ onMounted(() => {
 .prefilled {
   font-weight: bold;
   background-color: rgb(46, 44, 46) !important;
-  color: rgb(188, 108, 223);
+  color: white;
   cursor: default !important;
 }
 
