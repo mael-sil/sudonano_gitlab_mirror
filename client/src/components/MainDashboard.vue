@@ -64,24 +64,24 @@ function solo(event : Event): void{
 
 <template>
 
-    <div id="body">
-      <div class="perso">
-        <img src='/test.png' alt="test">
-        <p class="mess"> Bienvenue {{ pseudo }} !</p>
-        <p>Statistiques <br /><br />
-         Nombre partie Solo: {{ scoreRef.solo_games }} <br />
-         Nombre de grille solo résolue: {{ scoreRef.solo_wins }} <br />
-         Nombre partie multijoueur: {{ scoreRef.multiplayer_games }} <br />
-         Nombre partie multijoueur gagné: {{ scoreRef.multiplayer_wins }}
-        </p>
-      </div>
-      <div class="boutons">
-        <p class="mess"> Rejoindre une partie  </p>
-        <button class="join" @click="$emit('toggle-overlay', 'multiplayer')"> Partage une partie avec d'autres joueurs connectés</button>
-        <button class="join" @click="$emit('toggle-overlay', 'friends')"> Partage une partie avec tes amis</button>
-        <button class="join" @click="solo"> Jouer au Sudoku en solo</button>
-      </div>
+  <div id="body">
+    <div class="perso">
+      <img src='/test.png' alt="test">
+      <h1 class="mess"> Bienvenue {{ pseudo }} !</h1>
+      <h2>Statistiques</h2>
+      <p>Nombre partie Solo: {{ scoreRef.solo_games }} </p>
+      <p>Nombre de grille solo résolue: {{ scoreRef.solo_wins }} </p>
+      <p>Nombre partie multijoueur: {{ scoreRef.multiplayer_games }} </p>
+      <p>Nombre partie multijoueur gagné: {{ scoreRef.multiplayer_wins }}</p>
     </div>
+    <div class="boutons">
+      <h2 class="mess"> Rejoindre une partie </h2>
+      <button class="join" @click="$emit('toggle-overlay', 'multiplayer')"> Partage une partie avec d'autres joueurs
+        connectés</button>
+      <button class="join" @click="$emit('toggle-overlay', 'friends')"> Partage une partie avec tes amis</button>
+      <button class="join" @click="solo"> Jouer au Sudoku en solo</button>
+    </div>
+  </div>
 
 
 </template>
@@ -96,6 +96,31 @@ function solo(event : Event): void{
   background-color: black;
   border-radius: 0.4rem;
   box-shadow: 0 0 30px black;
+}
+
+h1.mess{
+  font-size: 1.6rem;
+}
+
+.perso{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: baseline;
+  padding: 2rem;
+  color: white;
+}
+
+img{
+  align-self: center;
+}
+
+.perso h2{
+  font-size: 1.4rem;
+}
+
+.perso p{
+  margin: 0.2rem;
 }
 
 .join {
@@ -113,7 +138,7 @@ function solo(event : Event): void{
   background-color: #6c157e;
   transform: scale(1.1);
 }
-.perso,.boutons {
+.boutons {
   display: flex;
   flex-direction: column;
   color: white;
@@ -132,14 +157,12 @@ function solo(event : Event): void{
   justify-content: space-around;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 950px) {
   img{
     width: 20vh;
     height: 20vh;
   }
-  .perso{
-    align-items: center;
-  }
+
 
   .join{
       width: 15rem;
