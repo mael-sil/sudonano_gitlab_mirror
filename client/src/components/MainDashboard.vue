@@ -100,6 +100,7 @@ function solo(event : Event): void{
 
 h1.mess{
   font-size: 1.6rem;
+  word-break: break-all;
 }
 
 .perso{

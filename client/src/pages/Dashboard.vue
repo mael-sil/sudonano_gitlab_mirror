@@ -163,6 +163,7 @@ watch(
   align-items: center;
   padding: 2rem;
   margin-bottom: 2rem;
+  margin: 1rem;
 }
 .join {
   background-color: purple;
