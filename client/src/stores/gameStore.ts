@@ -46,6 +46,11 @@ export const useGameStore = defineStore('game', {
     completedCols: Array(9).fill(false) as boolean[],
     completedBlocks: Array(9).fill(false) as boolean[],
     typeJeu: 'solo' as 'solo' | 'multi',
+
+    opponentGridForVision: null as number[][] | null,
+    opponentUsernameForVision: null as string | null,
+    showVisionOverlay: false,
+    visionBonusActive: false,
   }),
 
   persist: true,
@@ -98,7 +103,7 @@ export const useGameStore = defineStore('game', {
 
       try {
         this.initialPuzzle = stringToGrid(data.puzzle);
-        this.currentBoard = stringToGrid(data.solution);
+        this.currentBoard = stringToGrid(data.puzzle);
         this.solution = stringToGrid(data.solution);
         this.resetGameMetrics();
       } catch (e) {
@@ -177,6 +182,11 @@ export const useGameStore = defineStore('game', {
       this.completedCols= Array(9).fill(false)
       this.completedBlocks= Array(9).fill(false)
       this.typeJeu= 'solo'
+
+      this.opponentGridForVision = null;
+      this.opponentUsernameForVision = null;
+      this.showVisionOverlay = false;
+      this.visionBonusActive = false;
     },
 
     startNewGame(difficulty?: string) {
@@ -380,6 +390,24 @@ export const useGameStore = defineStore('game', {
       this.currentBoard = updateGridWithValue(this.currentBoard, row, col, correctValue);
 
       this._updateAllCompletionsAndGameStatus(row, col, true);
+    },
+
+     displayOpponentGridForVision(username: string, grid: number[][]) {
+      this.opponentUsernameForVision = username;
+      this.opponentGridForVision = grid;
+      this.showVisionOverlay = true;
+      this.visionBonusActive = true;
+
+      setTimeout(() => {
+        this.clearOpponentGridVision();
+      }, 5000);
+    },
+
+    clearOpponentGridVision() {
+      this.opponentGridForVision = null;
+      this.opponentUsernameForVision = null;
+      this.showVisionOverlay = false;
+      this.visionBonusActive = false;
     },
 
     setChiffreSelectionne(chiffre: number | null) {
