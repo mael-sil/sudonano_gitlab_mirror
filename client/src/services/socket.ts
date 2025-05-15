@@ -5,6 +5,7 @@ let socket: Socket | null = null
 
 import { useSalonStore } from '@/stores/salonStore'
 import { useGameStore, type SudokuResponse } from '@/stores/gameStore'
+import { useScoreService } from './score'
 
 
 export function saveState(){
@@ -83,6 +84,20 @@ export function connectSocket(): Socket {
       const salonStoreInstance = useSalonStore();
 
       gameStoreInstance.initializeMultiplayerPuzzle(gameData);
+
+      const pseudo = localStorage.getItem('username')
+      const scoreService = useScoreService()
+
+      const addMultiplayerGame = async () => {
+        const success = await scoreService.postMultiplayerGame(pseudo ?? '')
+        if (success) {
+          console.log('Score envoyé !')
+        } else {
+          console.log("Échec de l'envoi.")
+        }
+      }
+
+      addMultiplayerGame()
 
       salonStoreInstance.setGameLaunchState(true);
       salonStoreInstance.initProgression();
@@ -290,6 +305,20 @@ export function disconnectSocket(): void {
 export function winGame() {
   console.log('win-game')
   socket?.emit('win-game')
+
+  const pseudo = localStorage.getItem('username')
+  const scoreService = useScoreService()
+
+  const addMultiplayerWin = async () => {
+    const success = await scoreService.postMultiplayerWin(pseudo ?? '')
+    if (success) {
+      console.log('Score envoyé !')
+    } else {
+      console.log("Échec de l'envoi.")
+    }
+  }
+
+  addMultiplayerWin()
 
   saveState()
 }

@@ -23,6 +23,21 @@ const messageFin = ref('Félicitations ! Vous avez résolu le puzzle.')
 watch(() => gameStore.isGameCompleted, (isGameCompleted) => {
   if (isGameCompleted === true && gameStore.typeJeu=== "solo")
   {
+
+    const pseudo = localStorage.getItem('username')
+    const scoreService = useScoreService()
+
+    const addSoloWin = async () => {
+      const success = await scoreService.postSoloWin(pseudo ?? '')
+      if (success) {
+        console.log('Score envoyé !')
+      } else {
+        console.log("Échec de l'envoi.")
+      }
+    }
+
+    addSoloWin()
+
     messageFinVisible.value = true
 
     setTimeout(()=>{
