@@ -28,8 +28,8 @@ function changeForm(event: Event): void {
     <main id="authmain">
       <div id="auth">
         <nav>
-            <p id="onglet-connexion" @click="changeForm" :class="{ active: page }">Connexion</p>
-            <p id="onglet-inscription" @click="changeForm" :class="{ active: !page }">Inscription</p>
+            <h2 id="onglet-connexion" @click="changeForm" :class="{ active: page }">Connexion</h2>
+            <h2 id="onglet-inscription" @click="changeForm" :class="{ active: !page }">Inscription</h2>
         </nav>
         <div id="formulaire">
             <Connexion v-if="page" />
@@ -100,7 +100,7 @@ nav {
     margin-bottom: 2rem;
 }
 
-nav p {
+nav h2 {
     margin: 0;
     color: lightgrey;
 
