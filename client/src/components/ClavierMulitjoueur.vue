@@ -83,6 +83,10 @@ function setNumber(chiffre: number) {
     margin-top: 0;
     background-color: #974575;
     margin: 0.5rem;
+    transition: all 0.8s ease;
+  }
+  button:hover {
+  background-color: rgb(120, 52, 175);
   }
 
   .attaques{
