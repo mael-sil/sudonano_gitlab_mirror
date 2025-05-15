@@ -94,9 +94,11 @@ export function connectSocket(): Socket {
         switch (typeAttaque) {
       case "suppression":
         gameStore.triggerDeleteRandomUserNumber();
+
         break;
       case "brouillage":
          gameStore.triggerBlur();
+
         break;
       case "blocage":
       gameStore.isGameLocked = true;

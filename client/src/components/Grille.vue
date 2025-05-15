@@ -114,6 +114,12 @@ onMounted(() => {
      <p v-else-if="gameStore.isGameLocked" class="penalty-message">
         Tu as été bloqué HAHAHA
     </p>
+     <p v-else-if="gameStore.isBlur" class="penalty-message">
+        Tu as été brouillé
+    </p>
+    <p v-else-if="gameStore.isDeleted" class="penalty-message">
+        Une de tes cases a été effacée
+    </p>
     <p v-else-if="gameStore.notEnoughPoints" class="penalty-message">
         T'as pas assez de points le s
     </p>
@@ -200,7 +206,6 @@ onMounted(() => {
 .sudoku-grid {
   display: flex;
   flex-direction: column;
-  border: 2px solid #333;
   width: fit-content;
 }
 
@@ -209,11 +214,15 @@ onMounted(() => {
 }
 
 .sudoku-row:nth-child(3n) {
-  border-bottom: 2px solid #000000;
+  border-bottom: 5px solid #000000;
 }
 
 .sudoku-row:last-child {
   border-bottom: none;
+}
+
+.sudoku-cell:nth-child(3n){
+  margin-right: 0.5rem;
 }
 
 .sudoku-cell {
@@ -230,13 +239,8 @@ onMounted(() => {
   cursor: pointer;
 }
 
-.sudoku-cell:nth-child(3n) {
-  border-right: 2px solid #000000;
-}
 
-.sudoku-cell:last-child {
-  border-right: none;
-}
+
 
 .prefilled {
   font-weight: bold;
