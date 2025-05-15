@@ -54,13 +54,11 @@ export function connectSocket(): Socket {
 
     socket.on('player-joined', (playerId: string) => {
       console.log(`Un nouveau joueur a rejoint : ${playerId}`)
-      saveState()
     })
 
     socket.on('room-created', (roomID: number) => {
       console.log(`Room crée : ${roomID}`)
       joinRoom(roomID)
-      saveState()
     })
 
     socket.on('room-players', (pseudos) => {
@@ -75,7 +73,6 @@ export function connectSocket(): Socket {
       salonStore.setJoueurs(player)
 
       //console.log(salonStore.joueurs)
-      saveState()
     })
 
      socket.on('launch-game', (gameData: SudokuResponse) => {
@@ -101,8 +98,6 @@ export function connectSocket(): Socket {
 
       salonStoreInstance.setGameLaunchState(true);
       salonStoreInstance.initProgression();
-      saveState()
-
     })
 
     socket.on('attaque', ({typeAttaque}) => {
@@ -179,14 +174,12 @@ export function connectSocket(): Socket {
 
     socket.on('room-deleted', () => {
       salonStore.reset()
-      saveState()
     })
 
     socket.on('creator-deleted-room', () => {
       salonStore.reset()
       alert("le createur du salon a supprimé la room")
       socket?.emit("leave-room-deleted")
-      saveState()
     })
 
 
@@ -203,7 +196,6 @@ export function connectSocket(): Socket {
       localStorage.setItem('winner_username',username)
       gameStore.setIsGameCompleted(true)
       console.log(username,' won')
-      saveState()
     })
 
 
@@ -240,7 +232,6 @@ export function joinRoom(
 
   salonStore.setCodeSalon(roomID)
 
-  saveState()
 }
 
 export function launchGame() {
@@ -250,7 +241,6 @@ export function launchGame() {
 
   socket?.emit('launch-game', salonStore.codeSalon)
 
-  saveState()
 
 }
 
@@ -275,7 +265,6 @@ export function leaveRoom() {
   socket?.emit('leave-room', salonStore.codeSalon, salonStore.pseudoLocal)
 
   salonStore.reset()
-  saveState()
 }
 
 export function deleteRoom() {
@@ -285,7 +274,6 @@ export function deleteRoom() {
   socket?.emit('delete-room', salonStore.codeSalon)
 
   salonStore.reset()
-  saveState()
 }
 
 export function updateScore(score: number) {
@@ -294,7 +282,6 @@ export function updateScore(score: number) {
   console.log('update-score')
   socket?.emit('update-score', salonStore.codeSalon, score)
 
-  saveState()
 }
 
 export function disconnectSocket(): void {
@@ -322,7 +309,6 @@ export function winGame() {
 
   addMultiplayerWin()
 
-  saveState()
 }
 
 
@@ -337,7 +323,6 @@ export function askAvailableRoom(): Promise<Array<number>> {
     socket?.once('available-room',(room)=>{
       console.log("room",room)
       resolve(room)
-      saveState()
     })
   });
 }
