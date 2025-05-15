@@ -19,6 +19,7 @@ app.use(express.json());
 
 const authRouter = require('./routes/auth');
 const apiRouter = require('./routes/api');
+const scoreRouter = require('./routes/score');
 
 const sslOptions = {
     key: fs.readFileSync(path.join(__dirname, 'cert', 'key.pem')),
@@ -33,6 +34,7 @@ app.get('/', (req, res) => {
 
 app.use('/auth', authRouter);
 app.use('/api', apiRouter);
+app.use('/score', scoreRouter);
 
 // Créer serveur HTTPS
 const httpsServer = https.createServer(sslOptions, app)

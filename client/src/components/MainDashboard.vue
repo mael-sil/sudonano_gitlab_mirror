@@ -1,16 +1,58 @@
 <script setup lang="ts">
+import { useScoreService } from '@/services/score';
 import { useGameStore } from '@/stores/gameStore';
+import { useSalonStore } from '@/stores/salonStore';
+import { onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
+
+
+const scoreService=useScoreService();
+const scoreRef=ref({
+                solo_games: 0,
+                solo_wins: 0,
+                multiplayer_games: 0,
+                multiplayer_wins: 0
+            })
 
 const emit = defineEmits(['toggle-overlay'])
 const router = useRouter();
 
+onMounted(()=>{
+  fetchScore()
+})
+
 
 const gameStore = useGameStore()
+const salonStore = useSalonStore()
 const pseudo = localStorage.getItem("username");
+
+const fetchScore = async () => {
+  const score = await scoreService.getScore(pseudo ?? '');
+  if (score) {
+    console.log('Score récupéré :', score);
+    scoreRef.value = score;
+  } else {
+    console.log('Échec de la récupération du score.');
+  }
+}
+
+
+const addSoloGame = async () => {
+    const success = await scoreService.postSoloGame(pseudo ?? '')
+    if (success) {
+      console.log('Score envoyé !')
+    } else {
+      console.log('Échec de l\'envoi.')
+    }
+  }
 
 function solo(event : Event): void{
   gameStore.setTypeJeu('solo');
+
+  console.log("start solo")
+  salonStore.gameLaunchState= true;
+  addSoloGame();
+
   router.push('/game');
 }
 
@@ -25,9 +67,10 @@ function solo(event : Event): void{
         <img src='/test.png' alt="test">
         <p class="mess"> Bienvenue {{ pseudo }} !</p>
         <p>Statistiques <br /><br />
-         Victoires Solo: <br />
-         Victoires Multijoueur : 1 <br />
-         Victoires privées : 4
+         Nombre partie Solo: {{ scoreRef.solo_games }} <br />
+         Nombre de grille solo résolue: {{ scoreRef.solo_wins }} <br />
+         Nombre partie multijoueur: {{ scoreRef.multiplayer_games }} <br />
+         Nombre partie multijoueur gagné: {{ scoreRef.multiplayer_wins }}
         </p>
       </div>
       <div class="boutons">

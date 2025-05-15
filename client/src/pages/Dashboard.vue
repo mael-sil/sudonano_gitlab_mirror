@@ -8,7 +8,7 @@ import SalonCreateur from '../components/SalonCreateur.vue';
 import SalonUtilisateur from '@/components/SalonUtilisateur.vue';
 import ChargementMulti from '@/components/ChargementMulti.vue';
 import { useRouter } from 'vue-router';
-import { availableRoom, connectSocket, createRoomAndJoin, disconnectSocket, joinRoom } from '@/services/socket';
+import {connectSocket, createRoomAndJoin, disconnectSocket, joinRoom } from '@/services/socket';
 import { useSalonStore } from '@/stores/salonStore';
 
 const overlayType = ref<string>('');
@@ -46,13 +46,16 @@ const toggleOverlay = (type?: string, code?: string) => {
   console.log('debut toggle overlay')
   if (type){
   overlayType.value =type;
+  showOverlay.value=true
   console.log(type);
     if (code) {
       salonCode.value = parseInt(code);
       console.log(code)
     }
+  }else{
+    showOverlay.value= false;
   }
-  showOverlay.value= !showOverlay.value;
+
   console.log(showOverlay.value);
   console.log('fin toggle overlay')
 }
@@ -140,6 +143,7 @@ watch(
           v-if="showOverlay && overlayType ==='createSalon'"
           class="overlay"
           @close="toggleOverlay"
+          @launch="() => toggleOverlay('loading')"
           />
         <SalonUtilisateur
           v-if="showOverlay && overlayType ==='joinSalon'"
