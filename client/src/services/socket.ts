@@ -89,10 +89,7 @@ export function connectSocket(): Socket {
 
     })
 
-    socket.on('attaque', ({targetId, typeAttaque}) => {
-
-
-       if(targetId === salonStore.pseudoLocal){
+    socket.on('attaque', ({typeAttaque}) => {
 
         switch (typeAttaque) {
       case "suppression":
@@ -111,9 +108,6 @@ export function connectSocket(): Socket {
       default:
         console.log("Type d’attaque inconnu :", typeAttaque);
     }
-       } else {
-        console.log("Je joueur visé n'existe pas");
-       }
     })
     /*
     socket.on('attaque', ({targetId, typeAttaque}) => {
@@ -245,6 +239,12 @@ export function attaque(type : string) {
   console.log('attaque')
 
   socket?.emit('attaque', {type});
+}
+export function bonus(type : string) {
+  console.log(type);
+  console.log('bonus')
+
+  socket?.emit('bonus', {type});
 }
 
 
