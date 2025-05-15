@@ -66,14 +66,13 @@ button {
   color: white;
   border: 2px solid transparent;
   border-radius: 4px;
-  transition: all 0.2s ease;
+  transition: all 0.8s ease;
 }
 
-button.selected {
-  background-color: #9c27b0;
-  border-color: white;
-  box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
-}
+button:hover {
+  background-color: rgb(120, 52, 175);
+ }
+
 
 @media (max-width: 800px) {
   #boutons {

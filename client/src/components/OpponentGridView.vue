@@ -17,7 +17,10 @@
         </div>
       </div>
     </div>
-    <p class="timer-info">Petit malin (ツ)</p>
+    <div class="timer-info">
+        <p >Ce texte est-il rose ou rouge ?</p>
+        <p > ¯\_(ツ)_/¯</p>
+    </div>
   </div>
 </template>
 
@@ -44,7 +47,7 @@ defineProps<{
   display: grid;
   grid-template-columns: repeat(9, minmax(20px, 35px));
   grid-template-rows: repeat(9, minmax(20px, 35px));
-  border: 2px solid #4d2574;
+  border: 2px solid #262329;
   margin-bottom: 10px;
 }
 
@@ -58,8 +61,8 @@ defineProps<{
   align-items: center;
   border: 1px solid #19141a;
   font-size: 1em;
-  background-color: #271727;
-  color: fuschia;
+  background-color: #252425;
+  color: whitesmoke;
 }
 
 .grid-cell.thick-border-right {
@@ -73,11 +76,26 @@ defineProps<{
 h3 {
   margin-top: 0;
   margin-bottom: 10px;
-  color: rgb(101, 67, 156);
+  color: rgb(120, 52, 175);
 }
+
 .timer-info {
-    font-size: 0.8em;
-    color: #a54555;
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  font-size: 0.8em;
+  color: red;
+  transition: all 0.8s ease;
+}
+.timer-info p {
+  margin: 0;
+  padding: 2px 0;
+}
+.timer-info:hover{
+  cursor: pointer;
+  color: rgb(240, 4, 200);
+  transform: scale(1.05);
 }
 </style>
 

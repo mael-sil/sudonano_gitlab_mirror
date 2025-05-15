@@ -13,6 +13,8 @@ import {
 } from '@/engine/gameEngine';
 import { updateScore } from '@/services/socket';
 
+
+
 const PENALTY_DELAY = 2000; // Temps de pénalité en ms
 const ATTACK_DELAY = 5000;
 
@@ -22,6 +24,7 @@ export interface SudokuResponse {
   puzzle: string;
   solution: string;
 }
+
 
 export const useGameStore = defineStore('game', {
   // STATE
@@ -134,7 +137,7 @@ export const useGameStore = defineStore('game', {
         this.rawSolution = data.solution;
 
         this.initialPuzzle = stringToGrid(data.puzzle);
-        this.currentBoard = stringToGrid(data.solution);
+        this.currentBoard = stringToGrid(data.puzzle);
         this.solution = stringToGrid(data.solution);
 
         this.resetGameMetrics();
@@ -416,7 +419,7 @@ export const useGameStore = defineStore('game', {
 
       setTimeout(() => {
         this.clearOpponentGridVision();
-      }, 5000);
+      }, 30000);
     },
 
     clearOpponentGridVision() {
