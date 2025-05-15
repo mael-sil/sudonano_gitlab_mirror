@@ -245,12 +245,12 @@ onMounted(() => {
 .prefilled {
   font-weight: bold;
   background-color: rgb(46, 44, 46) !important;
-  color: rgb(188, 108, 223);
+  color: #974575;
   cursor: default !important;
 }
 
 .selected {
-  background-color: #ac74b8;
+  background-color: #974575;
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
   z-index: 2;
   color: #f0edf1;
@@ -269,7 +269,7 @@ onMounted(() => {
 }
 .sudoku-cell.locked.prefilled { /* S'assurer que les prefilled restent distincts même lockés */
     background-color: rgb(66, 64, 66) !important;
-    color: rgb(158, 88, 193);
+    color: #974575;
 }
 
 
@@ -283,7 +283,7 @@ onMounted(() => {
 .game-controls button {
   padding: 8px 15px;
   border: 1px solid #2b113b;
-  background-color: purple;
+  background-color: #974575;
   cursor: pointer;
   border-radius: 4px;
   transition: background-color 0.2s ease;
