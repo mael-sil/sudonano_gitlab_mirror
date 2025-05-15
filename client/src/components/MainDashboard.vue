@@ -69,11 +69,11 @@ function solo(event : Event): void{
     <div class="perso">
       <img :src= "`/avatar${salonStore.nb}.png`"  alt="test">
       <h1 class="mess"> Bienvenue {{ pseudo }} !</h1>
-      <h2>Statistiques</h2>
-      <p>Nombre partie Solo: {{ scoreRef.solo_games }} </p>
-      <p>Nombre de grille solo résolue: {{ scoreRef.solo_wins }} </p>
-      <p>Nombre partie multijoueur: {{ scoreRef.multiplayer_games }} </p>
-      <p>Nombre partie multijoueur gagné: {{ scoreRef.multiplayer_wins }}</p>
+      <h2 class="stats">Statistiques</h2>
+      <p class="stats">Nombre partie Solo: {{ scoreRef.solo_games }} </p>
+      <p class="stats">Nombre de grille solo résolue: {{ scoreRef.solo_wins }} </p>
+      <p class="stats">Nombre partie multijoueur: {{ scoreRef.multiplayer_games }} </p>
+      <p class="stats">Nombre partie multijoueur gagné: {{ scoreRef.multiplayer_wins }}</p>
     </div>
     <div class="boutons">
       <h2 class="mess"> Rejoindre une partie </h2>
@@ -98,11 +98,23 @@ function solo(event : Event): void{
   border-radius: 0.4rem;
   box-shadow: 0 0 30px black;
 }
+h1 {
+  animation: pulse 2s ease infinite alternate;
+}
 
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.05);
+  }
+}
 h1.mess{
   font-size: 1.6rem;
   word-break: break-all;
 }
+
 
 .perso{
   display: flex;
@@ -113,9 +125,14 @@ h1.mess{
   color: white;
 }
 
-img{
+img {
   align-self: center;
+  transition: all 0.8s ease;
 }
+img:hover {
+  transform: scale(1.2);
+}
+
 
 .perso h2{
   font-size: 1.4rem;
@@ -139,6 +156,13 @@ img{
 .join:hover {
   background-color: #6c157e;
   transform: scale(1.1);
+}
+.stats{
+  color: whitesmoke;
+  transition: all 0.8s ease;
+}
+.stats:hover {
+  color: rgb(120, 52, 175);
 }
 .boutons {
   display: flex;
