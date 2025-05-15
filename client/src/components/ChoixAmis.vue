@@ -6,7 +6,6 @@ const emit = defineEmits(['close','createSalon','joinSalon'])
 const salonCode = ref('')
 const handleCreateSalon = () =>{
   emit('createSalon')
-  emit('close')
 }
 const handleSubmit = async () => {
 
@@ -20,7 +19,6 @@ const handleSubmit = async () => {
     console.log(available_room)
     if(available_room.includes(parseInt(salonCode.value)))
     {
-      emit('close')
       emit('joinSalon', salonCode.value)
     }else{
 
@@ -89,7 +87,7 @@ const clearValidity = () => {
   flex-direction: column;
 }
 .buttonCreate , .submit-btn{
-  background-color: purple;
+  background-color: #974575;
   color: white;
   border: none;
   height: 4rem;

@@ -3,7 +3,6 @@ const connection = require('../config/db');
 
 
 exports.addSoloGame = (userId, callback) => {
-    console.log(userId)
     const query = `
         INSERT INTO victories (user_id, solo_games, solo_wins, multiplayer_games, multiplayer_wins)
         VALUES (?, 1, 0, 0, 0)
@@ -38,7 +37,7 @@ exports.addMultiplayerGame = (userId, callback) => {
         INSERT INTO victories (user_id, solo_games, solo_wins, multiplayer_games, multiplayer_wins)
         VALUES (?, 0, 0, 1, 0)
         ON DUPLICATE KEY UPDATE 
-            multiplayer_games = multiplayer_games + 1,
+            multiplayer_games = multiplayer_games + 1
     `;
     connection.query(query, [userId], (err, result) => {
         if (err) {

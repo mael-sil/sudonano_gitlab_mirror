@@ -108,7 +108,7 @@ export const useGameStore = defineStore('game', {
 
       try {
         this.initialPuzzle = stringToGrid(data.puzzle);
-        this.currentBoard = stringToGrid(data.puzzle);
+        this.currentBoard = stringToGrid(data.solution);
         this.solution = stringToGrid(data.solution);
         this.resetGameMetrics();
       } catch (e) {

@@ -16,9 +16,6 @@ const router = useRouter();
 
   watch(joueurs, (newJoueurs) => {
     if (newJoueurs.length === 0) {
-      console.log('vide');
-
-      alert('Le créateur du salon a supprimé le salon')
       emit('close');
     }
   });
@@ -96,7 +93,7 @@ const router = useRouter();
 }
  .quit {
   cursor: pointer;
-  background-color: purple;
+  background-color: #974575;
   color: white;
   border: none;
   height: 5rem;

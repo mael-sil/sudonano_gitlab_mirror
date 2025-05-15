@@ -8,18 +8,32 @@ import SalonCreateur from '../components/SalonCreateur.vue';
 import SalonUtilisateur from '@/components/SalonUtilisateur.vue';
 import ChargementMulti from '@/components/ChargementMulti.vue';
 import { useRouter } from 'vue-router';
-import {connectSocket, createRoomAndJoin, disconnectSocket, joinRoom } from '@/services/socket';
+import {connectSocket, createRoomAndJoin, disconnectSocket, joinRoom, saveState } from '@/services/socket';
 import { useSalonStore } from '@/stores/salonStore';
+import { useGameStore } from '@/stores/gameStore';
 
 const overlayType = ref<string>('');
 const showOverlay = ref(false);
 const salonCode = ref<number>(-1);
 
 const salonStore = useSalonStore();
+const gameStore = useGameStore();
 
 onMounted(() => {
   console.log('Composant monté !')
   connectSocket()
+})
+
+gameStore.$subscribe((mutation, state) => {
+  console.log('a change happened')
+  console.log(mutation, state)
+  saveState()
+})
+
+salonStore.$subscribe((mutation, state) => {
+  console.log('a change happened')
+  console.log(mutation, state)
+  saveState()
 })
 
 
@@ -56,7 +70,7 @@ const toggleOverlay = (type?: string, code?: string) => {
     showOverlay.value= false;
   }
 
-  console.log(showOverlay.value);
+  console.log("showOverlay.value",showOverlay.value);
   console.log('fin toggle overlay')
 }
 
@@ -160,8 +174,10 @@ watch(
   display: flex;
   flex-direction: row;
   justify-content: space-around;
+  align-items: center;
   padding: 2rem;
   margin-bottom: 2rem;
+  margin: 1rem;
 }
 .join {
   background-color: purple;
@@ -219,6 +235,7 @@ header{
       flex-direction: column;
       justify-content: center;
       margin-bottom: 4vh;
+      padding: 1.2rem;
     }
     .perso{
       align-items: center;

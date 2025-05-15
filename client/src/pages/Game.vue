@@ -8,7 +8,7 @@ import ClavierSolo from '@/components/ClavierSolo.vue'
 import Abandon from '@/components/Abandon.vue';
 import { useGameStore } from '@/stores/gameStore'
 import {onMounted, ref, watch} from 'vue'
-import { attaque, bonus } from '@/services/socket';
+import { attaque, bonus, saveState } from '@/services/socket';
 import MalusComponent from '@/components/MalusComponent.vue';
 import BonusComponent from '@/components/BonusComponent.vue';
 import OpponentGridView from '@/components/OpponentGridView.vue';
@@ -24,6 +24,18 @@ const router = useRouter();
 onMounted(() => {
   console.log('Composant monté !')
   connectSocket()
+})
+
+gameStore.$subscribe((mutation, state) => {
+  console.log('a change happened')
+  console.log(mutation, state)
+  saveState()
+})
+
+salonStore.$subscribe((mutation, state) => {
+  console.log('a change happened')
+  console.log(mutation, state)
+  saveState()
 })
 
 const overlayType = ref<string>('');
@@ -192,7 +204,7 @@ main{
 
 .abandonner {
   cursor: pointer;
-  background-color: purple;
+  background-color: #974575;
   color: white;
   margin-bottom: 2rem ;
   border: none;
@@ -212,7 +224,7 @@ main{
   transform: translate(-50%, -50%);
   z-index: 9999;
   padding: 2rem;
-  border: 3px solid purple;
+  border: 3px solid #974575;
   border-radius: 8px;
 }
 

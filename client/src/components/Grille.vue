@@ -5,6 +5,10 @@ import { BLANK_CHAR } from '@/engine/gameEngine'; // Pour le bouton effacer
 import { useRouter } from 'vue-router';
 import { useSalonStore } from '@/stores/salonStore';
 import { winGame } from '@/services/socket';
+import { useScoreService } from '@/services/score';
+import { storeToRefs } from 'pinia';
+
+
 
 const router = useRouter();
 
@@ -19,6 +23,21 @@ const messageFin = ref('Félicitations ! Vous avez résolu le puzzle.')
 watch(() => gameStore.isGameCompleted, (isGameCompleted) => {
   if (isGameCompleted === true && gameStore.typeJeu=== "solo")
   {
+
+    const pseudo = localStorage.getItem('username')
+    const scoreService = useScoreService()
+
+    const addSoloWin = async () => {
+      const success = await scoreService.postSoloWin(pseudo ?? '')
+      if (success) {
+        console.log('Score envoyé !')
+      } else {
+        console.log("Échec de l'envoi.")
+      }
+    }
+
+    addSoloWin()
+
     messageFinVisible.value = true
 
     setTimeout(()=>{
@@ -80,8 +99,21 @@ onBeforeUnmount(() => {
   window.removeEventListener('keydown', handleKeyDown)
 })
 
+const scoreService=useScoreService();
+const pseudo = localStorage.getItem("username");
+
+const addSoloGame = async () => {
+  const success = await scoreService.postSoloGame(pseudo ?? '')
+  if (success) {
+    console.log('Score envoyé !')
+  } else {
+    console.log('Échec de l\'envoi.')
+  }
+}
+
 
 function handleNewGame(): void {
+  addSoloGame();
   gameStore.startNewGame();
 }
 
@@ -234,7 +266,7 @@ onMounted(() => {
   border: 1px solid #ccc;
   font-size: 18px;
   background-color: black;
-  color: purple;
+  color: fuchsia;
   transition: background-color 0.3s ease, color 0.3s ease;
   cursor: pointer;
 }
@@ -245,12 +277,12 @@ onMounted(() => {
 .prefilled {
   font-weight: bold;
   background-color: rgb(46, 44, 46) !important;
-  color: rgb(188, 108, 223);
+  color: white;
   cursor: default !important;
 }
 
 .selected {
-  background-color: #ac74b8;
+  background-color: #974575;
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
   z-index: 2;
   color: #f0edf1;
@@ -269,7 +301,7 @@ onMounted(() => {
 }
 .sudoku-cell.locked.prefilled { /* S'assurer que les prefilled restent distincts même lockés */
     background-color: rgb(66, 64, 66) !important;
-    color: rgb(158, 88, 193);
+    color: #974575;
 }
 
 
@@ -283,7 +315,7 @@ onMounted(() => {
 .game-controls button {
   padding: 8px 15px;
   border: 1px solid #2b113b;
-  background-color: purple;
+  background-color: #974575;
   cursor: pointer;
   border-radius: 4px;
   transition: background-color 0.2s ease;
