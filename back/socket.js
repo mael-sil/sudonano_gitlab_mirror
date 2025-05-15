@@ -181,59 +181,98 @@ function setupSocketServer(httpsServer) {
     })
 
     socket.on("attaque", (type) => {
-      console.log('attaque')
-      console.log(type)
-      
-    const roomId = Array.from(socket.rooms)[1];
-    const players = rooms.get(roomId);
-    const attackerSocketId = socket.id;
-    const attackerUsername = playersBySocket.get(attackerSocketId);
+        console.log('attaque')
+        console.log(type)
+        
+        const roomId = Array.from(socket.rooms)[1];
+        const players = rooms.get(roomId);
 
-    console.log(players)
+        if(players && players.length > 1){
+          console.log("test attaque")
 
-    if(players && players.length > 1){
-      console.log("test attaque")
+          const playersArray = Array.from(players.values()).filter(p => p.nom !== playersBySocket.get(socket.id));
+          const randomIndex = Math.floor(Math.random() * playersArray.length);
+          const randomPlayer = playersArray[randomIndex];
+          console.log(randomPlayer)
 
-      const playersArray = Array.from(players.values()).filter(p => p.nom !== playersBySocket.get(socket.id));
-      const randomIndex = Math.floor(Math.random() * playersArray.length);
-      const randomPlayer = playersArray[randomIndex];
-      console.log(randomPlayer)
-
-      targetId = randomPlayer.nom;
-      typeAttaque = type.type;
-      
-      console.log(targetId)
-      console.log(typeAttaque)
-      
-      let targetSocketInstance = null;
-
-    
-    for (const connectedSocket of io.sockets.sockets.values()) {
-      const usernameOfConnectedSocket = playersBySocket.get(connectedSocket.id);
-      if (usernameOfConnectedSocket === targetId && connectedSocket.rooms.has(roomId)) {
-        targetSocketInstance = connectedSocket;
-        break; 
-      }
-    }
-
-    // Maintenant, targetSocketInstance est soit l'objet socket de la cible, soit null
-    if (targetSocketInstance) {
-    
-      io.to(targetSocketInstance.id).emit('requestGridVision', {
-        requesterSocketId: attackerSocketId,
-        requesterUsername: attackerUsername
-      });
-    } else {
-      console.error(`Vision: Impossible de trouver le socket actif pour la cible ${targetId} dans la room ${roomId}.`);
-      
-    }
-          io.to(roomId).emit('attaque', {targetId, typeAttaque});
+          targetId = randomPlayer.nom;
+          typeAttaque = type.type;
           
-        }else{
+          console.log(targetId)
+          console.log(typeAttaque)
           
+          let targetSocketInstance = null;
+
+          // Trouver le socket de la cible
+          for (const connectedSocket of io.sockets.sockets.values()) {
+            const usernameOfConnectedSocket = playersBySocket.get(connectedSocket.id);
+            if (usernameOfConnectedSocket === targetId && connectedSocket.rooms.has(roomId)) {
+              targetSocketInstance = connectedSocket;
+              break; 
+            }
+          }
+
+          // Envoyer seulement l'attaque, sans déclencher la vision
+          if (targetSocketInstance) {
+            io.to(targetSocketInstance.id).emit('attaque', {typeAttaque});
+          } else {
+            console.error(`Attaque: Impossible de trouver le socket actif pour la cible ${targetId} dans la room ${roomId}.`);
+          }
+        } else {
           console.log("Nombre insuffisant de joueurs dans la partie")
         }
+      });
+
+      socket.on("bonus", (type) => {
+          console.log('bonus')
+          console.log(type)
+          
+          const roomId = Array.from(socket.rooms)[1];
+          const players = rooms.get(roomId);
+          const attackerSocketId = socket.id;
+          const attackerUsername = playersBySocket.get(attackerSocketId);
+
+          console.log(players)
+
+          if(players && players.length > 1){
+            console.log("test bonus vision")
+
+            const playersArray = Array.from(players.values()).filter(p => p.nom !== playersBySocket.get(socket.id));
+            const randomIndex = Math.floor(Math.random() * playersArray.length);
+            const randomPlayer = playersArray[randomIndex];
+            console.log(randomPlayer)
+
+            targetId = randomPlayer.nom;
+            typeBonus = type.type;
+            
+            console.log(targetId)
+            console.log(typeBonus)
+            
+            let targetSocketInstance = null;
+
+            // Trouver le socket de la cible
+            for (const connectedSocket of io.sockets.sockets.values()) {
+              const usernameOfConnectedSocket = playersBySocket.get(connectedSocket.id);
+              if (usernameOfConnectedSocket === targetId && connectedSocket.rooms.has(roomId)) {
+                targetSocketInstance = connectedSocket;
+                break; 
+              }
+            }
+
+            // Si le bonus est de type "vision", demander la grille à la cible
+            if (typeBonus === "vision" && targetSocketInstance) {
+              io.to(targetSocketInstance.id).emit('requestGridVision', {
+                requesterSocketId: attackerSocketId,
+                requesterUsername: attackerUsername
+              });
+            } else {
+              console.error(`Bonus: Impossible de trouver le socket actif pour la cible ${targetId} dans la room ${roomId}.`);
+            }
+          } else {
+            console.log("Nombre insuffisant de joueurs dans la partie")
+          }
         });
+        
 
         socket.on('sendGridVision', ({ requesterSocketId, grid, username, error }) => {
           if (error) {

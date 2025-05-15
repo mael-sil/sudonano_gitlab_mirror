@@ -8,7 +8,7 @@ import ClavierSolo from '@/components/ClavierSolo.vue'
 import Abandon from '@/components/Abandon.vue';
 import { useGameStore } from '@/stores/gameStore'
 import {onMounted, ref, watch} from 'vue'
-import { attaque } from '@/services/socket';
+import { attaque, bonus } from '@/services/socket';
 import MalusComponent from '@/components/MalusComponent.vue';
 import BonusComponent from '@/components/BonusComponent.vue';
 import OpponentGridView from '@/components/OpponentGridView.vue';
@@ -81,7 +81,7 @@ const applyBonus = (bonusType: string) => {
         console.log("Vision bonus already active or recently used.");
         return;
       }
-      attaque('vision');
+      bonus('vision');
       gameStore.points -= 10;
 
     } else {
