@@ -93,7 +93,7 @@ const router = useRouter();
 }
  .quit {
   cursor: pointer;
-  background-color: purple;
+  background-color: #974575;
   color: white;
   border: none;
   height: 5rem;

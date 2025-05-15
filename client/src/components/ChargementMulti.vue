@@ -37,7 +37,7 @@
   position: absolute;
   width: 4px;
   height: 20px;
-  background: purple;
+  background: #974575;
   border-radius: 2px;
   left: 50%;
   transform-origin: 0px 35px;

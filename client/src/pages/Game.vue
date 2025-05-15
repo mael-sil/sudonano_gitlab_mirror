@@ -204,7 +204,7 @@ main{
 
 .abandonner {
   cursor: pointer;
-  background-color: purple;
+  background-color: #974575;
   color: white;
   margin-bottom: 2rem ;
   border: none;
@@ -224,7 +224,7 @@ main{
   transform: translate(-50%, -50%);
   z-index: 9999;
   padding: 2rem;
-  border: 3px solid purple;
+  border: 3px solid #974575;
   border-radius: 8px;
 }
 

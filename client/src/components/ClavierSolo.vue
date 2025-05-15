@@ -61,7 +61,7 @@ button {
   cursor: pointer;
   padding: 2rem;
   margin-top: 0;
-  background-color: purple;
+  background-color: #974575;
   margin: 0.5rem;
   color: white;
   border: 2px solid transparent;

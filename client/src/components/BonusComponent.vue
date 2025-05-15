@@ -49,7 +49,7 @@ const selectBonus = (bonus: string) => {
   gap: 1.5rem;
 }
 .nb {
-  background-color: purple;
+  background-color: #974575;
   color: white;
   border: none;
   height: 5rem;

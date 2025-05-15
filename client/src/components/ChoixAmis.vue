@@ -87,7 +87,7 @@ const clearValidity = () => {
   flex-direction: column;
 }
 .buttonCreate , .submit-btn{
-  background-color: purple;
+  background-color: #974575;
   color: white;
   border: none;
   height: 4rem;
