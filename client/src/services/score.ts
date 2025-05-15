@@ -1,4 +1,5 @@
 import axios, { type AxiosInstance } from 'axios'
+import type { Result } from '@/models/result';
 
 const apiClient: AxiosInstance = axios.create({
   baseURL: 'https://localhost:3000/score',
@@ -15,7 +16,37 @@ async function postSoloGame(username: string): Promise<boolean> {
   }
 }
 
-async function getScore(username: string): Promise<object | null> {
+async function postSoloWin(username: string): Promise<boolean> {
+  try {
+    await apiClient.post('/add-solo-victory', { username })
+    return true
+  } catch (error) {
+    console.error('Erreur lors de l\'envoi du score solo:', error)
+    return false
+  }
+}
+
+async function postMultiplayerGame(username: string): Promise<boolean> {
+  try {
+    await apiClient.post('/add-multiplayer-game', { username })
+    return true
+  } catch (error) {
+    console.error('Erreur lors de l\'envoi du score solo:', error)
+    return false
+  }
+}
+
+async function postMultiplayerWin(username: string): Promise<boolean> {
+  try {
+    await apiClient.post('/add-vultiplayer-victory', { username })
+    return true
+  } catch (error) {
+    console.error('Erreur lors de l\'envoi du score solo:', error)
+    return false
+  }
+}
+
+async function getScore(username: string): Promise<Result | null> {
   try {
     const response = await apiClient.get('/get-score', {
       params: { username }
@@ -32,6 +63,9 @@ async function getScore(username: string): Promise<object | null> {
 export function useScoreService() {
   return {
     postSoloGame,
+    postSoloWin,
+    postMultiplayerGame,
+    postMultiplayerWin,
     getScore,
   }
 }

@@ -11,7 +11,7 @@ var room = new Array();
 const https = require('https');
 
 const axios = require('axios');
-const { console } = require("inspector");
+
 
 function setupSocketServer(httpsServer) {
   const io = new Server(httpsServer, {
@@ -61,8 +61,9 @@ function setupSocketServer(httpsServer) {
     });
 
     socket.on("join-room", (roomId, pseudo) => {
-
+      console.log("socket.rooms",socket.rooms)
       if(socket.rooms.size>1){
+        try{
         const oldRoomId=Array.from(socket.rooms)[1]
         var players = rooms.get(oldRoomId);
         console.log(players)
@@ -78,6 +79,9 @@ function setupSocketServer(httpsServer) {
           io.to(oldRoomId).emit('room-deleted');
           rooms.delete(oldRoomId)
           room = room.filter((elt) => elt!==oldRoomId)
+        }
+        }catch(error){
+          console.error(error);
         }
       }
 
@@ -110,8 +114,9 @@ function setupSocketServer(httpsServer) {
 
     socket.on("leave-room", (roomId, pseudo) => {
         
+        console.log(roomId)
         var players = rooms.get(roomId);
-        console.log(players)
+        console.log("players",players)
         players = players.filter((elt) => elt.nom !== pseudo)
         console.log(players)
         rooms.set(roomId, players);
@@ -119,16 +124,21 @@ function setupSocketServer(httpsServer) {
 
         io.to(roomId).emit('room-players', players);
         console.log('leave')
-        console.log(rooms)
+        console.log("rooms",rooms)
     })
 
     socket.on("delete-room", (roomId) =>{
 
-        io.to(roomId).emit('room-deleted');
+        socket.to(roomId).emit('creator-deleted-room');
         rooms.delete(roomId)
         room = room.filter((elt) => elt!==roomId)
         socket.leave(roomId);
         console.log('room', room)
+        console.log('rooms', rooms)
+    })
+
+    socket.on("leave-room-deleted", () =>{
+      socket.leave(Array.from(socket.rooms)[1]);
     })
 
     socket.on("launch-game", async (roomId) => {

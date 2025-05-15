@@ -59,7 +59,7 @@ defineProps<{
   border: 1px solid #19141a;
   font-size: 1em;
   background-color: #271727;
-  color: #7a448f;
+  color: fuschia;
 }
 
 .grid-cell.thick-border-right {

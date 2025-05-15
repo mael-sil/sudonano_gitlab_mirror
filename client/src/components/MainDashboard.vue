@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Result } from '@/models/result';
 import { useScoreService } from '@/services/score';
 import { useGameStore } from '@/stores/gameStore';
 import { useSalonStore } from '@/stores/salonStore';
@@ -6,8 +7,8 @@ import { onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 
 
-const scoreService=useScoreService();
-const scoreRef=ref({
+
+const scoreRef=ref<Result>({
                 solo_games: 0,
                 solo_wins: 0,
                 multiplayer_games: 0,
@@ -25,6 +26,7 @@ onMounted(()=>{
 const gameStore = useGameStore()
 const salonStore = useSalonStore()
 const pseudo = localStorage.getItem("username");
+const scoreService=useScoreService();
 
 const fetchScore = async () => {
   const score = await scoreService.getScore(pseudo ?? '');
@@ -38,13 +40,13 @@ const fetchScore = async () => {
 
 
 const addSoloGame = async () => {
-    const success = await scoreService.postSoloGame(pseudo ?? '')
-    if (success) {
-      console.log('Score envoyé !')
-    } else {
-      console.log('Échec de l\'envoi.')
-    }
+  const success = await scoreService.postSoloGame(pseudo ?? '')
+  if (success) {
+    console.log('Score envoyé !')
+  } else {
+    console.log('Échec de l\'envoi.')
   }
+}
 
 function solo(event : Event): void{
   gameStore.setTypeJeu('solo');
@@ -62,24 +64,24 @@ function solo(event : Event): void{
 
 <template>
 
-    <div id="body">
-      <div class="perso">
-        <img src='/test.png' alt="test">
-        <p class="mess"> Bienvenue {{ pseudo }} !</p>
-        <p>Statistiques <br /><br />
-         Nombre partie Solo: {{ scoreRef.solo_games }} <br />
-         Nombre de grille solo résolue: {{ scoreRef.solo_wins }} <br />
-         Nombre partie multijoueur: {{ scoreRef.multiplayer_games }} <br />
-         Nombre partie multijoueur gagné: {{ scoreRef.multiplayer_wins }}
-        </p>
-      </div>
-      <div class="boutons">
-        <p class="mess"> Rejoindre une partie  </p>
-        <button class="join" @click="$emit('toggle-overlay', 'multiplayer')"> Partage une partie avec d'autres joueurs connectés</button>
-        <button class="join" @click="$emit('toggle-overlay', 'friends')"> Partage une partie avec tes amis</button>
-        <button class="join" @click="solo"> Jouer au Sudoku en solo</button>
-      </div>
+  <div id="body">
+    <div class="perso">
+      <img src='/test.png' alt="test">
+      <h1 class="mess"> Bienvenue {{ pseudo }} !</h1>
+      <h2>Statistiques</h2>
+      <p>Nombre partie Solo: {{ scoreRef.solo_games }} </p>
+      <p>Nombre de grille solo résolue: {{ scoreRef.solo_wins }} </p>
+      <p>Nombre partie multijoueur: {{ scoreRef.multiplayer_games }} </p>
+      <p>Nombre partie multijoueur gagné: {{ scoreRef.multiplayer_wins }}</p>
     </div>
+    <div class="boutons">
+      <h2 class="mess"> Rejoindre une partie </h2>
+      <button class="join" @click="$emit('toggle-overlay', 'multiplayer')"> Partage une partie avec d'autres joueurs
+        connectés</button>
+      <button class="join" @click="$emit('toggle-overlay', 'friends')"> Partage une partie avec tes amis</button>
+      <button class="join" @click="solo"> Jouer au Sudoku en solo</button>
+    </div>
+  </div>
 
 
 </template>
@@ -94,6 +96,32 @@ function solo(event : Event): void{
   background-color: black;
   border-radius: 0.4rem;
   box-shadow: 0 0 30px black;
+}
+
+h1.mess{
+  font-size: 1.6rem;
+  word-break: break-all;
+}
+
+.perso{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: baseline;
+  padding: 2rem;
+  color: white;
+}
+
+img{
+  align-self: center;
+}
+
+.perso h2{
+  font-size: 1.4rem;
+}
+
+.perso p{
+  margin: 0.2rem;
 }
 
 .join {
@@ -111,7 +139,7 @@ function solo(event : Event): void{
   background-color: #6c157e;
   transform: scale(1.1);
 }
-.perso,.boutons {
+.boutons {
   display: flex;
   flex-direction: column;
   color: white;
@@ -130,14 +158,12 @@ function solo(event : Event): void{
   justify-content: space-around;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 950px) {
   img{
     width: 20vh;
     height: 20vh;
   }
-  .perso{
-    align-items: center;
-  }
+
 
   .join{
       width: 15rem;
