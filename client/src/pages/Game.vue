@@ -216,9 +216,9 @@ main{
   border-radius: 8px;
 }
 
-.vision-overlay { /* Stylez cet overlay comme vous le souhaitez */
+.vision-overlay {
   background-color: rgba(0, 0, 0, 0.85);
-  border: 2px solid cyan;
+  border: 2px solid rgb(120, 52, 175);
   color: white;
   padding: 20px;
   border-radius: 10px;

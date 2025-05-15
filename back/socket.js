@@ -39,7 +39,8 @@ function setupSocketServer(httpsServer) {
     })
       
 
-    socket.on("create-room", () => {
+    socket.on("create-room", (avatarId) => {
+      console.log("[Backend create-room] avatarId reçu:", avatarId);
         console.log(room)
         
         if(room.length===0){
@@ -60,7 +61,7 @@ function setupSocketServer(httpsServer) {
         console.log(rooms)
     });
 
-    socket.on("join-room", (roomId, pseudo) => {
+    socket.on("join-room", (roomId, pseudo, avatarId) => {
 
       if(socket.rooms.size>1){
         const oldRoomId=Array.from(socket.rooms)[1]
@@ -95,7 +96,7 @@ function setupSocketServer(httpsServer) {
         console.log(players)
         console.log(username," room:",socket.rooms)
 
-        players.push({nom: pseudo, score: null});
+        players.push({nom: pseudo, score: null, avatarId: avatarId || 1});
         console.log(players)
 
         rooms.set(roomId, players);

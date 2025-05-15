@@ -64,7 +64,7 @@ function solo(event : Event): void{
 
     <div id="body">
       <div class="perso">
-        <img src='/test.png' alt="test">
+        <img :src= "`/avatar${salonStore.nb}.png`"  alt="test">
         <p class="mess"> Bienvenue {{ pseudo }} !</p>
         <p>Statistiques <br /><br />
          Nombre partie Solo: {{ scoreRef.solo_games }} <br />

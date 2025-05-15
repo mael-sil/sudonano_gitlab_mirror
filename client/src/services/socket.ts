@@ -67,8 +67,9 @@ export function connectSocket(): Socket {
 
       const player: Player[] = []
 
-      pseudos.forEach((elt: { nom: string; score: number }, index: number) => {
-        player.push({ id: index, name: elt.nom, iconPath: '/test.png', progression: elt.score })
+      pseudos.forEach((elt: { nom: string; score: number; avatarId: number }, index: number) => {
+
+        player.push({ id: index, name: elt.nom, iconPath: `/avatar${elt.avatarId}.png` , progression: elt.score })
       })
 
       salonStore.setJoueurs(player)
@@ -198,7 +199,7 @@ export function createRoomAndJoin() {
 
   socket = connectSocket()
 
-  socket.emit('create-room')
+  socket.emit('create-room', salonStore.nb)
 
   salonStore.setIsCreateur(true)
 }
@@ -214,7 +215,7 @@ export function joinRoom(
 
   console.log('join-room')
 
-  socket.emit('join-room', roomID, salonStore.pseudoLocal)
+  socket.emit('join-room', roomID, salonStore.pseudoLocal, salonStore.nb)
 
   salonStore.setCodeSalon(roomID)
 
@@ -315,3 +316,4 @@ export function askSavedState() {
 export function getSocket(): Socket | null {
   return socket
 }
+

@@ -104,7 +104,7 @@ const clearValidity = () => {
 .close-btn {
   cursor: pointer;
   position: absolute;
-  top: -3.5rem;
+  top: -2rem;
   right: -4.5rem;
   background: transparent;
   border: none;
