@@ -1,7 +1,7 @@
 <script setup lang="ts">
 
 
-import { leaveRoom, saveState } from '@/services/socket';
+import { deleteRoom, leaveRoom, saveState } from '@/services/socket';
 import { useGameStore } from '@/stores/gameStore';
 import { useSalonStore } from '@/stores/salonStore';
 import { defineProps, defineEmits } from 'vue'
@@ -27,16 +27,26 @@ function close() {
 }
 
 function quitter(){
+  const typeJeu=gameStore.typeJeu
   console.log('reset abandon')
   gameStore.reset();
-  salonStore.reset()
 
 
 
-  if(gameStore.typeJeu==="multi"){
-    leaveRoom();
+
+  if (typeJeu === "multi") {
+    console.log("save abandon")
+    saveState();
+    if (salonStore.isCreateur === true) {
+      deleteRoom()
+    } else {
+      leaveRoom();
+    }
   }
 
+
+
+  salonStore.reset()
   console.log("quitter")
   router.push("/dashboard")
 }

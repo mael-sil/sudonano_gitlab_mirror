@@ -16,9 +16,6 @@ const router = useRouter();
 
   watch(joueurs, (newJoueurs) => {
     if (newJoueurs.length === 0) {
-      console.log('vide');
-
-      alert('Le créateur du salon a supprimé le salon')
       emit('close');
     }
   });

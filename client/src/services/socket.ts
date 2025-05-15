@@ -167,6 +167,13 @@ export function connectSocket(): Socket {
       saveState()
     })
 
+    socket.on('creator-deleted-room', () => {
+      salonStore.reset()
+      alert("le createur du salon a supprimé la room")
+      socket?.emit("leave-room-deleted")
+      saveState()
+    })
+
 
     socket.on('saved-state',(savedSalonState,savedGameState)=>{
       console.log(savedSalonState)
