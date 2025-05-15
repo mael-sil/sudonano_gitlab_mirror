@@ -38,6 +38,8 @@ export const useGameStore = defineStore('game', {
     hasError: false,
     isGameCompleted: false,
     isGameLocked: false,
+    isDeleted: false,
+    isBlur: false,
     blurredBlockInfo: null as BlockCoordinates | null,
     points: 0,
     notEnoughPoints: false,
@@ -151,6 +153,8 @@ export const useGameStore = defineStore('game', {
       this.selectedCell = null;
       this.isGameCompleted = false;
       this.isGameLocked = false;
+      this.isBlur= false
+      this.isDeleted= false
       this.points = 0;
       this.completedRows.fill(false);
       this.completedCols.fill(false);
@@ -173,6 +177,9 @@ export const useGameStore = defineStore('game', {
       this.isLoading= true
       this.hasError= false
       this.isGameCompleted= false
+      this.isGameLocked= false
+      this.isBlur= false
+      this.isDeleted= false
       this.isGameLocked= false
       this.blurredBlockInfo= null
       this.points= 0
@@ -320,7 +327,11 @@ export const useGameStore = defineStore('game', {
 
       if (!isBlockCompleteAndCorrect(this.currentBoard, this.solution, blockRow, blockCol)) {
         this.setBlurredBlock(blockRow, blockCol);
-      } else {
+        this.isBlur = true;
+        setTimeout(() => {
+          this.isBlur = false;},
+          2000
+       );
       }
     },
 
@@ -354,6 +365,11 @@ export const useGameStore = defineStore('game', {
 
 
       this._updateAllCompletionsAndGameStatus(row, col, false);
+      this.isDeleted = true;
+      setTimeout(() => {
+        this.isDeleted = false;},
+      2000
+       );
     },
        triggerFillRandomEmptyCellBonus() {
       if (this.isGameCompleted || !this.currentBoard.length || !this.solution.length) {
