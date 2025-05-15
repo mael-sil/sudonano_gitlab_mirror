@@ -81,7 +81,7 @@ function setNumber(chiffre: number) {
     cursor: pointer;
     padding: 2rem;
     margin-top: 0;
-    background-color: purple;
+    background-color: #974575;
     margin: 0.5rem;
   }
 
@@ -98,7 +98,7 @@ function setNumber(chiffre: number) {
   align-items: center;
   justify-content: center;
   border: none;
-  
+
 }
 
 @media (max-width: 800px) {

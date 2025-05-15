@@ -86,7 +86,7 @@ function quitter(){
 
 .modal {
   position: absolute;
-  border: 4px solid purple;
+  border: 4px solid #974575;
   background: black;
   padding: 2rem;
   border-radius: 0.5rem;
@@ -96,7 +96,7 @@ function quitter(){
 
 .fermer, .quitter {
   margin-top: 1rem;
-  background-color: purple;
+  background-color: #974575;
   color: white;
   border: none;
   padding: 0.5rem 1rem;

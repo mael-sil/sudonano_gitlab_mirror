@@ -37,6 +37,7 @@ const selectMalus = (malus: string) => {
 <style scoped>
 .choixNb{
   background-color: black;
+  border-color: #974575;
 }
 .titre{
   display: flex;
@@ -52,7 +53,7 @@ const selectMalus = (malus: string) => {
   gap: 1.5rem;
 }
 .nb {
-  background-color: purple;
+  background-color: #974575;
   color: white;
   border: none;
   height: 5rem;
