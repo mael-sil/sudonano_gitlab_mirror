@@ -160,8 +160,10 @@ watch(
   display: flex;
   flex-direction: row;
   justify-content: space-around;
+  align-items: center;
   padding: 2rem;
   margin-bottom: 2rem;
+  margin: 1rem;
 }
 .join {
   background-color: purple;
@@ -219,6 +221,7 @@ header{
       flex-direction: column;
       justify-content: center;
       margin-bottom: 4vh;
+      padding: 1.2rem;
     }
     .perso{
       align-items: center;
