@@ -107,7 +107,7 @@ button{
     }
 
     h1{
-      font-size: 10vw;
+      font-size: 3rem;
     }
 
 
