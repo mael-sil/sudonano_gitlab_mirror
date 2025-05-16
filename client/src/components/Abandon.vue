@@ -114,4 +114,11 @@ function quitter(){
   align-items: center;
 }
 
+@media (max-width: 600px) {
+  .modal{
+    padding: 1rem;
+    margin: 3rem;
+  }
+}
+
 </style>
