@@ -117,7 +117,7 @@ main{
 }
 
 .explications li::before {
-  content: "🔷 ";
+  content: "👾 ";
   margin-right: 0.5rem;
   color: #00d0ff;
 }

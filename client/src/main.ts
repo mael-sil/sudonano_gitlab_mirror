@@ -7,8 +7,17 @@ import { createPinia } from 'pinia'
 import './assets/main.css' // Adaptez le chemin vers votre fichier main.css
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 
+
+import { library } from '@fortawesome/fontawesome-svg-core'
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import { faCreativeCommons, faCreativeCommonsBy } from '@fortawesome/free-brands-svg-icons'
+
+library.add(faCreativeCommons, faCreativeCommonsBy)
+
 const app = createApp(App)
 const pinia = createPinia()
+
+app.component('font-awesome-icon', FontAwesomeIcon)
 
 pinia.use(piniaPluginPersistedstate)
 
