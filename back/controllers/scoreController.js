@@ -14,7 +14,7 @@ exports.addSoloGame = (req, res) => {
             if(err){
                 return res.status(500).json("Error adding solo game");
             }
-            return res.status(200)
+            return res.status(200).json("success adding solo game");
         })
 
     })
@@ -32,7 +32,7 @@ exports.addSoloVictory = (req, res) => {
             if(err){
                 return res.status(500).json("Error adding solo win");
             }
-            return res.status(200)
+            return res.status(200).json("success adding solo win");
         })
 
     })
@@ -50,7 +50,7 @@ exports.addMultiplayerGame = (req, res) => {
             if(err){
                 return res.status(500).json("Error adding multiplayer game");
             }
-            return res.status(200)
+            return res.status(200).json("success adding multiplayer game");
         })
 
     })
@@ -68,7 +68,7 @@ exports.addMultiplayerVictory = (req, res) => {
             if(err){
                 return res.status(500).json("Error adding multiplayer win");
             }
-            return res.status(200)
+            return res.status(200).json("success adding multiplayer win");
         })
 
     })
