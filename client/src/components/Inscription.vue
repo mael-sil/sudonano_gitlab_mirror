@@ -71,7 +71,7 @@ function listenRegister(event: Event): void {
 
       <div class="field">
         <label for="mail">Email :</label>
-        <input type="text" id="mail" name="mail" placeholder="Adresse email" required>
+        <input type="email" id="mail" name="mail" placeholder="Adresse email" required>
       </div>
       <div class="field">
         <label for="username">Nom d'utilisateur :</label>
@@ -79,12 +79,15 @@ function listenRegister(event: Event): void {
       </div>
       <div class="field">
         <label for="password">Mot de Passe :</label>
-        <input type="password" id="password" name="password" placeholder="Mot de passe" required>
+        <input pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+          title="Doit contenir au moins un chiffre, une lettre majuscule, une lettre minuscule, et au moins 8 caractères."
+          type="password" id="password" name="password" placeholder="Mot de passe" required>
       </div>
       <div class="field">
         <label for="validation-password">Confirmer le mot de Passe :</label>
-        <input type="password" id="validation-password" name="validation-password" placeholder="Mot de passe"
-          required>
+        <input pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+          title="Doit contenir au moins un chiffre, une lettre majuscule, une lettre minuscule, et au moins 8 caractères."
+          type="password" id="validation-password" name="validation-password" placeholder="Mot de passe" required>
       </div>
       <div id="inscription_erreur" :class="{ error: errorRegister, hidden: !errorRegister, errorField: true }">
         <p>{{ errorMessage }}</p>
