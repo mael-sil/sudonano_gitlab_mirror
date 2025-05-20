@@ -60,7 +60,18 @@ function connexion(event : Event): void{
 img{
   margin-left: 2rem;
   width: 10rem;
+  animation: pulse 1.5s ease infinite alternate;
 }
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.2);
+  }
+}
+
 
 h1{
   font-size: 5rem;
