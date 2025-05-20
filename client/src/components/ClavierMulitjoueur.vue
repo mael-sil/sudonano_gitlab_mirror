@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useGameStore } from '@/stores/gameStore'
 import { ref, computed } from 'vue'
-
+import AlienCoinIcon from './SuDoCoin.vue';
 
 const emit = defineEmits(['toggle-overlay'])
 
@@ -24,12 +24,18 @@ function setNumber(chiffre: number) {
 
 <div class="attaques">
     <button class="malus" @click="$emit('toggle-overlay', 'Malus')">
-      Malus {{ gameStore.points }} pts
+      Malus {{ gameStore.points }}
+      <span class="coin-perspective-wrapper">
+          <AlienCoinIcon :width="20" :height="20" />
+        </span>
 
     </button>
     <button class="bonus" @click="$emit('toggle-overlay', 'Bonus')">
-      Bonus {{ gameStore.points }} pts
-    </button>
+      Bonus {{ gameStore.points }}
+      <span class="coin-perspective-wrapper">
+          <AlienCoinIcon :width="20" :height="20" />
+        </span>
+      </button>
 </div>
 
 <div id="boutons">
@@ -89,20 +95,39 @@ function setNumber(chiffre: number) {
   background-color: rgb(120, 52, 175);
   }
 
-  .attaques{
-    gap: 1rem;
-    display: flex;
-  }
 
-  .malus, .bonus {
-  width: 5.5rem;
-  height: 2.5rem;
-  text-align: center;
+.attaques {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+
+.malus,
+.bonus {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: none;
+  gap: 0.1em;
 
+  text-align: center;
+  background-color: #974575;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+.coin-perspective-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 500px;
 }
 
 @media (max-width: 800px) {
