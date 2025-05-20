@@ -20,7 +20,7 @@ import Footer from '../components/PiedPage.vue'
       <p class="intro"> Bienvenue dans SudoNano, un jeu de Sudoku multijoueur où la logique seule ne suffit pas ! Défie tes amis ou d'autres joueurs en ligne dans des parties stratégiques où chaque coup compte.
        Remplis la grille de Sudoku plus vite que tes adversaires... mais attention ! Ils peuvent te tendre des pièges ! </p>
     </div>
-    <img src="/index1.png" alt="img1" class="img1"/>
+    <img src="/grille.png" alt="img1" class="img1"/>
 
     </div>
     <div id="nouveauté">
@@ -34,7 +34,7 @@ import Footer from '../components/PiedPage.vue'
 
          </ul>
       </div>
-    <img src="/index2.png" alt="img2" class="img2"/>
+    <img src="/salon.png" alt="img2" class="img2"/>
     </div>
 
 
@@ -82,25 +82,29 @@ main{
   height: 30rem;
   border-radius: 1.5rem;
   box-shadow: 0 0 30px rgba(255, 0, 255, 0.6);
-  margin: 1rem;
+  margin: 1rem 4rem;
+  padding: 1rem;
 }
 
 #texte1, #texte2{
-  max-width: 40rem;
+  width: 40rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  justify-content: center;
+  margin: 1rem 4rem;
 }
 
 .titre1, .titre2{
-  font-size: 2.5rem;
+  font-size: 3rem;
   margin-bottom: 1rem;
   color: #ffffff;
+  margin-top: 0;
 }
 
 .intro,
 .explications {
-  font-size: 1.2rem;
+  font-size: 1.6rem;
   line-height: 1.6;
   color: #828282;
 }
@@ -113,13 +117,13 @@ main{
 }
 
 .explications li::before {
-  content: "🔷 ";
+  content: "👾 ";
   margin-right: 0.5rem;
   color: #00d0ff;
 }
 
 
-@media (max-width: 1216px)
+@media (max-width: 1494px)
   {
 
     main{
@@ -131,8 +135,8 @@ main{
     }
 
     .img1{
-      width: 20rem;
-      height: 20rem;
+      width: 19rem;
+      height: 19rem;
     }
 
     .img2{
@@ -148,20 +152,25 @@ main{
     }
 
     .titre1, .titre2{
-      font-size: 3vh;
+      font-size: 2.2rem;
     }
 
     .explications, .intro{
-      font-size: 2vh;
+      font-size: 1rem;
     }
     .titre1, .titre2, .intro, .explications{
 
       justify-content: flex-start;
-      text-align: justify;
+      text-align: left;
 
     }
   }
 
+@media (max-width: 750px) {
+  #texte1, #texte2{
+    width: 20rem;
+  }
+}
 
 
 </style>

@@ -80,6 +80,9 @@ exports.login = (req, res) => {
 };
 
 exports.verifyToken = (req, res) => {
+
+  console.log("verifyToken")
+  console.log("headers:", req.headers)
   const authHeader = req.headers["authorization"];
 
   if (!authHeader) {
