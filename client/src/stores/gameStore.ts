@@ -108,7 +108,7 @@ export const useGameStore = defineStore('game', {
 
       try {
         this.initialPuzzle = stringToGrid(data.puzzle);
-        this.currentBoard = stringToGrid(data.solution);
+        this.currentBoard = stringToGrid(data.puzzle);
         this.solution = stringToGrid(data.solution);
         this.resetGameMetrics();
       } catch (e) {
@@ -333,7 +333,7 @@ export const useGameStore = defineStore('game', {
         this.isBlur = true;
         setTimeout(() => {
           this.isBlur = false;},
-          2000
+          5000
        );
       }
     },
@@ -419,7 +419,7 @@ export const useGameStore = defineStore('game', {
 
       setTimeout(() => {
         this.clearOpponentGridVision();
-      }, 30000);
+      }, 6000);
     },
 
     clearOpponentGridVision() {
