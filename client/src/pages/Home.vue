@@ -62,41 +62,42 @@ main{
 
 
 
-#intro{
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
+#intro, #nouveauté{
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 3rem;
+  justify-items: center;
+  align-items: center;
 }
 
-#nouveauté{
-  display: flex;
-  justify-content: space-between;
-  flex-direction: row-reverse;
-  gap: 1rem;
-}
 
 
 .img1, .img2 {
-  width: 30rem;
-  height: 30rem;
+  width: 25rem;
+  height: 25rem;
   border-radius: 1.5rem;
   box-shadow: 0 0 30px rgba(255, 0, 255, 0.6);
-  margin: 1rem 4rem;
   padding: 1rem;
 }
 
+.img2{
+  grid-area: 1 / 1 / 2 / 2;
+}
+
+#texte2{
+  grid-area: 1 / 2 / 3 / 2;
+}
+
 #texte1, #texte2{
-  width: 40rem;
+  width: 28rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
   justify-content: center;
-  margin: 1rem 4rem;
 }
 
 .titre1, .titre2{
-  font-size: 3rem;
+  font-size: 2.6rem;
   margin-bottom: 1rem;
   color: #ffffff;
   margin-top: 0;
@@ -104,7 +105,7 @@ main{
 
 .intro,
 .explications {
-  font-size: 1.6rem;
+  font-size: 1.4rem;
   line-height: 1.6;
   color: #828282;
 }
@@ -123,7 +124,7 @@ main{
 }
 
 
-@media (max-width: 1494px)
+@media (max-width: 1000px)
   {
 
     main{
