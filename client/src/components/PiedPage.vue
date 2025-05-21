@@ -5,15 +5,28 @@
 <template>
   <div class='pied'>
     <div class="content">
-      <div class="icons">
-        <img src='/fbicon.svg' alt="Facebook">
-        <img src='/igicon.svg' alt="Instagram">
+      <div class="element">
+        <a href="https://forge.univ-lyon1.fr/sudonano/sudonano">
+          <img src='/gitlab-logo-400.svg' alt="Gitlab">
+
+        </a>
+      </div>
+      <div id="droit-image" class="element">
+        <font-awesome-icon :icon="['fab', 'creative-commons']" />
+        <font-awesome-icon :icon="['fab', 'creative-commons-by']" />
+        <a href="https://www.flickr.com/photos/verborrea/53134950198/">Image de fond de Manolo Gómez (modifié)</a>
+      </div>
+      <div class="element">
+        <a id="about">About</a>
       </div>
     </div>
   </div>
 </template>
 
 <style scoped>
+svg{
+  padding-right: 0.2rem;
+}
 .pied {
   display: flex;
   background-image: linear-gradient(to top, rgba(0, 0, 0, 0) 70%, black 100%),url('/fond.jpg');
@@ -24,7 +37,22 @@
   padding: 0rem 2rem;
 }
 
-.content {
+a{
+  color: white;
+  text-decoration: none;
+}
+
+#droit-image, #droit-image a{
+  opacity: 90%;
+
+}
+
+#about{
+  font-size: 1.2rem;
+  padding: 0rem 1rem;
+}
+
+.icons {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -37,20 +65,42 @@
   align-self: flex-start;
 }
 
-.icons {
+.content {
   display: flex;
+  flex-direction: row;
   align-items: flex-end;
-  margin-bottom: 30px;
+  justify-content: space-between;
   gap: 10px;
   height: 100%;
   width: 100%;
 }
 
-img {
-  filter: invert(1);
-  width: 30px;
-  height: 30px;
+.element{
+  height: 50px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
+img  {
+  width: 120px;
+
+}
+
+@media (max-width: 600px){
+  img  {
+  width: 90px;
+  }
+
+  .pied{
+    padding: 0;
+  }
+
+  #droit-image a{
+    font-size: 0.6rem;
+  }
+}
+
 @media (max-width: 341px), (min-width: 341px) and (max-width:341) {
     .pied {
       display: flex;

@@ -36,7 +36,7 @@ router.beforeEach((to, from, next) => {
     salonStore.setPseudoLocal('')
   }
 
-  console.log('index.js: ', salonStore)
+  console.log('index.js: ', salonStore.$state)
 
   const token = localStorage.getItem('token')
 
@@ -54,6 +54,7 @@ router.beforeEach((to, from, next) => {
       next()
     }
   } else {
+    console.log("verify token",token)
     fetch('https://localhost:3000/auth/verify-token', {
       method: 'POST',
       headers: {
@@ -63,6 +64,7 @@ router.beforeEach((to, from, next) => {
     })
       .then(function (response) {
         if (response.ok) {
+          console.log()
           return response.json()
         } else {
           console.log(response.status)

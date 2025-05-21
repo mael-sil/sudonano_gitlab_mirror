@@ -91,7 +91,7 @@ const clearValidity = () => {
   color: white;
   border: none;
   height: 4rem;
-  width: auto;
+  width: 100%;
   font-size: 1.2rem;
   transition: all 0.5s ease;
   cursor: pointer;
@@ -114,6 +114,12 @@ const clearValidity = () => {
   font-size: 1.2rem;
   border-radius: 4px;
   text-align: center;
+}
+
+@media (max-width: 600px) {
+  .inp1{
+    padding: 0.2rem 0rem;
+  }
 }
 
 </style>

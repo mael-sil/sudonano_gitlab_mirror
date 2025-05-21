@@ -38,7 +38,7 @@ async function postMultiplayerGame(username: string): Promise<boolean> {
 
 async function postMultiplayerWin(username: string): Promise<boolean> {
   try {
-    await apiClient.post('/add-vultiplayer-victory', { username })
+    await apiClient.post('/add-multiplayer-victory', { username })
     return true
   } catch (error) {
     console.error('Erreur lors de l\'envoi du score solo:', error)

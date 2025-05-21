@@ -1,14 +1,13 @@
 <script setup lang="ts">
 import { onMounted, watch, onBeforeUnmount, ref } from 'vue';
 import { useGameStore } from '@/stores/gameStore';
-import { BLANK_CHAR } from '@/engine/gameEngine'; // Pour le bouton effacer
 import { useRouter } from 'vue-router';
 import { useSalonStore } from '@/stores/salonStore';
 import { winGame } from '@/services/socket';
 import { useScoreService } from '@/services/score';
 import { storeToRefs } from 'pinia';
 
-
+import AlienCoinIcon from './SuDoCoin.vue';
 
 const router = useRouter();
 
@@ -122,11 +121,12 @@ onMounted(() => {
     gameStore.fetchAndInitializePuzzle();
   }
 });
+
+
 </script>
 
 <template>
 
-  <!-- Affichage selon l'état de chargement -->
   <div v-if="gameStore.isLoading">Chargement du puzzle...</div>
   <div v-else-if="gameStore.hasError">Une erreur est survenue lors du chargement du puzzle</div>
   <div id="game-container">
@@ -143,8 +143,11 @@ onMounted(() => {
 
       <progress id="avancée" max="100" :value="gameStore.gameProgressPercentage"> {{gameStore.gameProgressPercentage}}%</progress>
      </div>
-      <h2 v-if="gameStore.typeJeu === 'multi'">{{ gameStore.points }} Pts</h2>
-      <h2 v-else>{{ gameStore.points }} Pts</h2>
+      <h2 v-if="gameStore.typeJeu === 'multi'">{{ gameStore.points }}
+         <span class="coin-perspective-wrapper">
+          <AlienCoinIcon :width="40" :height="40" />
+        </span>
+        </h2>
     </div>
 
     <div class="difficulty">
@@ -231,7 +234,29 @@ progress{
 }
 
 
+#progressBar{
 
+    font-size: 1.5em;
+    margin-block-start: 0.83em;
+    font-weight: bold;
+    margin-right: 1vw
+
+;
+}
+
+progress{
+  transition: width 0.5s ease-in-out;
+  color: purple;
+
+}
+
+
+.coin-perspective-wrapper {
+  display: inline-block;
+  vertical-align: middle;
+  perspective: 500px;
+  margin-left: 5px;
+}
 .difficulty {
   margin-bottom: 10px;
   font-weight: bold;

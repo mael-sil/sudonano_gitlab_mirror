@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router';
 import Connexion from './Connexion.vue';
+import AlienMonster from './AlienMonster.vue';
 
 const router = useRouter();
 
@@ -8,35 +9,29 @@ function connexion(event : Event): void{
   event.preventDefault();
   router.push('/dashboard')
 }
-
-
 </script>
 
-
 <template>
-
   <div id="header">
     <p>By Mael Ito Salomé</p>
 
     <div class="titre">
-    <h1> SudoNano </h1>
-    <img src="/alien.png" alt="alien"/>
+      <h1> SudoNano </h1>
+      <AlienMonster class="header-alien" />
     </div>
-   <p>Sauras-tu résoudre la grille avant tes adversaires tout en évitant leurs pièges ? </p>
 
-   <form>
-     <button name="play" id="play" @click="connexion"> PLAY GAME </button>
-   </form>
+    <div class="intro-section">
+      <p class="intro-text">Sauras-tu résoudre la grille avant tes adversaires tout en évitant leurs pièges ?</p>
+    </div>
 
+    <form>
+      <button name="play" id="play" @click="connexion"> PLAY GAME </button>
+    </form>
   </div>
 </template>
 
 <style scoped>
-
-
-
 #header{
-
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -50,16 +45,17 @@ function connexion(event : Event): void{
   text-shadow: 5px 5px 5px black;
 }
 
-
-
 .titre{
   display: flex;
   align-items: center;
 }
 
-img{
+
+.header-alien {
   margin-left: 2rem;
   width: 10rem;
+  height: 10rem;
+
 }
 
 h1{
@@ -72,11 +68,23 @@ p:first-of-type{
   color: white;
 }
 
-p{
+
+.intro-text {
   font-size: 1.3rem;
   color: #e0e0e0;
   font-weight: bold;
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
 }
+
+
+.intro-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 
 button{
   background-color: black;
@@ -92,31 +100,22 @@ button{
 }
 #play:hover {
   transform: scale(1.2);
-
 }
 
-
-@media (max-width: 800px)
-  {
-    #header{
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 1rem;
-
-    }
-
-    h1{
-      font-size: 10vw;
-    }
-
-
-    p{
-      font-size: 0.6rem;
-    }
-
-    img{
-      width: 8vh;;
-    }
+@media (max-width: 800px) {
+  #header{
+    padding: 1rem;
   }
+  h1{
+    font-size: 3rem;
+  }
+  .intro-text {
+    font-size: 1rem;
+  }
+  .header-alien {
+    width: 8vh;
+    height: 8vh;
+  }
+
+}
 </style>

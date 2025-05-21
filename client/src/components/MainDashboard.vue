@@ -77,8 +77,7 @@ function solo(event : Event): void{
     </div>
     <div class="boutons">
       <h2 class="mess"> Rejoindre une partie </h2>
-      <button class="join" @click="$emit('toggle-overlay', 'multiplayer')"> Partage une partie avec d'autres joueurs
-        connectés</button>
+      <button class="join" @click="$emit('toggle-overlay', 'multiplayer')" disabled> Rejoint une partie public (à venir)</button>
       <button class="join" @click="$emit('toggle-overlay', 'friends')"> Partage une partie avec tes amis</button>
       <button class="join" @click="solo"> Jouer au Sudoku en solo</button>
     </div>
@@ -151,6 +150,13 @@ img:hover {
   width: 30rem;
   font-size: 1.2rem;
   transition: all 0.5s ease;
+}
+
+button:disabled {
+  background-color: #ccc;
+  color: #666;
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 
 .join:hover {

@@ -127,4 +127,32 @@ function listenQuit(){
   color: white;
 }
 
+@media (max-width: 700px) {
+  .hautPage{
+    display: flex;
+    flex-direction: column;
+    align-items: baseline;
+    justify-content: start;
+  }
+
+  .boutons{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  button{
+    margin: 0;
+  }
+
+  h1{
+    margin-bottom: 0;
+  }
+
+  .envoiCode{
+    margin-top: 0;
+  }
+}
+
 </style>
