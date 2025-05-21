@@ -52,7 +52,7 @@ function connexion(event : Event): void{
 
 
 .header-alien {
-  margin-left: 2rem;
+  margin-left: 1rem;
   width: 10rem;
   height: 10rem;
 
