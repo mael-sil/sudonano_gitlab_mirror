@@ -131,7 +131,18 @@ onMounted(() => {
   <div v-else-if="gameStore.hasError">Une erreur est survenue lors du chargement du puzzle</div>
   <div id="game-container">
     <div id="titre">
-      <h2>Progression : {{gameStore.gameProgressPercentage}}%</h2>
+      <div id="progressBar">
+
+
+    <label for="avancée">Progression : </label>
+
+      <div class="progress-container">
+        <progress id="avancée" max="100" :value="gameStore.gameProgressPercentage">{{gameStore.gameProgressPercentage}}%</progress>
+        <div class="progress-emoji" :style="{ left: gameStore.gameProgressPercentage + '%' }">🚀</div>
+      </div>
+
+      <progress id="avancée" max="100" :value="gameStore.gameProgressPercentage"> {{gameStore.gameProgressPercentage}}%</progress>
+     </div>
       <h2 v-if="gameStore.typeJeu === 'multi'">{{ gameStore.points }} Pts</h2>
       <h2 v-else>{{ gameStore.points }} Pts</h2>
     </div>
@@ -202,6 +213,23 @@ onMounted(() => {
   margin-left: 20px;
   margin-right: 20px;
 }
+
+#progressBar{
+
+    font-size: 1.5em;
+    margin-block-start: 0.83em;
+    font-weight: bold;
+    margin-right: 1vw
+
+;
+}
+
+progress{
+  transition: width 0.5s ease-in-out;
+  color: purple;
+
+}
+
 
 
 .difficulty {
@@ -362,7 +390,7 @@ onMounted(() => {
   .sudoku-container {
     width: 80vw;
     max-width: 400px;
-    margin-left: 0;
+
   }
 
 
