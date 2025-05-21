@@ -17,10 +17,7 @@ let zzz3El: SVGTextElement | null = null;
 
 let sleepTimeline: gsap.core.Timeline | null = null;
 
-const props = defineProps({
-  width: { type: String, default: '10rem' },
-  height: { type: String, default: '10rem' }
-});
+
 
 function initAlienElementsAndSleep() {
   if (alienSvgRef.value) {
@@ -140,7 +137,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="alien-monster-component" :style="{ width: props.width, height: props.height }">
+  <div class="alien-monster-component">
     <svg ref="alienSvgRef" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg" class="alien-svg-content">
 
       <g id="alien-root">
@@ -190,6 +187,16 @@ onUnmounted(() => {
 
 <style scoped>
 
-.alien-monster-component { display: inline-block; vertical-align: middle; }
+.alien-monster-component { display: inline-block; vertical-align: middle; width: 10rem; height: 10rem;}
 .alien-svg-content { width: 100%; height: 100%; display: block; overflow: visible; }
+
+
+@media (max-width: 800px) {
+  .alien-monster-component{
+    width: 8rem;
+    height: 8rem;
+  }
+}
+
+
 </style>
