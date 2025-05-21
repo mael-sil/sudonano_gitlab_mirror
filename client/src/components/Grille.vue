@@ -122,6 +122,12 @@ onMounted(() => {
   }
 });
 
+let currentProgress = 0;
+    const progressBar = document.querySelector('.progress-bar');
+    const emoji = document.getElementById('moving-emoji');
+    const percentageText = document.getElementById('percentage');
+    const progressInput = document.getElementById('progress-input');
+
 
 </script>
 
@@ -131,18 +137,15 @@ onMounted(() => {
   <div v-else-if="gameStore.hasError">Une erreur est survenue lors du chargement du puzzle</div>
   <div id="game-container">
     <div id="titre">
-      <div id="progressBar">
 
 
-    <label for="avancée">Progression : </label>
-
-      <div class="progress-container">
-        <progress id="avancée" max="100" :value="gameStore.gameProgressPercentage">{{gameStore.gameProgressPercentage}}%</progress>
-        <div class="progress-emoji" :style="{ left: gameStore.gameProgressPercentage + '%' }">🚀</div>
+       <div class="progress-container" >
+      <div class="progress-bar" :style="{ width: gameStore.gameProgressPercentage + '%' }"></div>
+       <div class="emoji" :style="{ left: gameStore.gameProgressPercentage + '%' }">🚀</div>
       </div>
 
-      <progress id="avancée" max="100" :value="gameStore.gameProgressPercentage"> {{gameStore.gameProgressPercentage}}%</progress>
-     </div>
+
+
       <h2 v-if="gameStore.typeJeu === 'multi'">{{ gameStore.points }}
          <span class="coin-perspective-wrapper">
           <AlienCoinIcon :width="40" :height="40" />
@@ -215,40 +218,35 @@ onMounted(() => {
   color: white;
   margin-left: 20px;
   margin-right: 20px;
+  align-items: stretch;
+
 }
 
-#progressBar{
-
-    font-size: 1.5em;
-    margin-block-start: 0.83em;
-    font-weight: bold;
-    margin-right: 1vw
-
-;
+.progress-container {
+  position: relative;
+  height: 15px;
+  background-color: #e0e0e0;
+  border-radius: 5px;
+  margin: 30px 0;
+  width: 70%;
+  max-width: 250vw;
 }
 
-progress{
+.progress-bar {
+  height: 100%;
+  background-color: purple; /* Couleur de votre choix */
+  border-radius: 5px;
   transition: width 0.5s ease-in-out;
-  color: purple;
-
 }
 
-
-#progressBar{
-
-    font-size: 1.5em;
-    margin-block-start: 0.83em;
-    font-weight: bold;
-    margin-right: 1vw
-
-;
+.emoji {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%) translateX(-50%);
+  font-size: 24px;
+  transition: left 0.5s ease-in-out;
 }
 
-progress{
-  transition: width 0.5s ease-in-out;
-  color: purple;
-
-}
 
 
 .coin-perspective-wrapper {
@@ -261,7 +259,6 @@ progress{
   margin-bottom: 10px;
   font-weight: bold;
   color: white;
-  margin-left: 30px;
   text-align: center;
 }
 

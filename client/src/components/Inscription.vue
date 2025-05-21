@@ -24,6 +24,8 @@ function listenRegister(event: Event): void {
   return;
 }
 
+
+
   fetch('https://localhost:3000/auth/register', {
     method: 'POST',
     headers: {
