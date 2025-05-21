@@ -156,7 +156,7 @@ onMounted(() => {
         Une de tes cases a été effacée
     </p>
     <p v-else-if="gameStore.notEnoughPoints" class="penalty-message">
-        T'as pas assez de points le s
+        T'as pas assez de SudoCoin le s
     </p>
 
     <div class="sudoku-container">
