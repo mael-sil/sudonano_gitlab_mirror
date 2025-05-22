@@ -17,7 +17,7 @@
         <a href="https://www.flickr.com/photos/verborrea/53134950198/">Image de fond de Manolo Gómez (modifié)</a>
       </div>
       <div class="element">
-        <a id="about">About</a>
+        <RouterLink to="about">About</RouterLink>
       </div>
     </div>
   </div>

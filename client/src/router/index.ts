@@ -6,10 +6,12 @@ import Game from '../pages/Game.vue'
 import { useSalonStore } from '@/stores/salonStore'
 import { useGameStore } from '@/stores/gameStore'
 import { disconnectSocket } from '@/services/socket'
+import About from '@/pages/About.vue'
 
 const routes = [
   { path: '/', component: Home },
   { path: '/authentification', component: Authentification },
+  { path: '/about', component: About },
 
   // Avec l'authentification activé
   { path: '/dashboard', component: Dashboard, meta: { requiresAuth: true } },
