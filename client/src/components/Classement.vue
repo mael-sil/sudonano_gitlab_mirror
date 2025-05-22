@@ -26,7 +26,7 @@ function getSuffix(index: number) {
       </div>
       <div id="profil">
         <div class="avatar">
-          <img :src="joueur.iconPath" alt="test" />
+          <img :src="joueur.iconPath" :alt="`Icône de ${joueur.name}`" />
         </div>
         <div class="infos">
         <p class="nom"> {{ joueur.name }} </p>

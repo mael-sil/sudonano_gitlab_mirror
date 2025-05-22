@@ -20,7 +20,7 @@ import Footer from '../components/PiedPage.vue'
       <p class="intro"> Bienvenue dans SudoNano, un jeu de Sudoku multijoueur où la logique seule ne suffit pas ! Défie tes amis ou d'autres joueurs en ligne dans des parties stratégiques où chaque coup compte.
        Remplis la grille de Sudoku plus vite que tes adversaires... mais attention ! Ils peuvent te tendre des pièges ! </p>
     </div>
-    <img src="/grille.png" alt="img1" class="img1"/>
+    <img src="/grille.png" alt="capture de la grille de sudoku" class="img1"/>
 
     </div>
     <div id="nouveauté">
@@ -34,7 +34,7 @@ import Footer from '../components/PiedPage.vue'
 
          </ul>
       </div>
-    <img src="/salon.png" alt="img2" class="img2"/>
+    <img src="/salon.png" alt="capture du salon de joueurs" class="img2"/>
     </div>
 
 
