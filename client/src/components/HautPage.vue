@@ -10,7 +10,7 @@
       <h1 class="caption">SudoNano</h1>
       <div class="modif">
         <slot>
-          <img src="/alien.png" alt="alien"/>
+          <img src="/alien.png" alt="logo alien"/>
         </slot>
       </div>
     </div>
