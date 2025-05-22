@@ -25,7 +25,7 @@ const selectMalus = (malus: string) => {
       > Brouillage (4
       <span class="coin-perspective-wrapper">
           <AlienCoinIcon :width="25" :height="25" />
-        </span>
+      </span>
       )</button>
       <button
         class="nb"
@@ -70,7 +70,7 @@ const selectMalus = (malus: string) => {
   align-items: center;
   justify-content: center;
   gap: 0.1em;
-
+  white-space: nowrap;
   text-align: center;
   background-color: #974575;
   color: white;
@@ -119,5 +119,12 @@ const selectMalus = (malus: string) => {
     font-size: 0.9rem;
     padding: 1rem;
   }
+  .coin-perspective-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  perspective: 500px;
+}
   }
 </style>

@@ -105,6 +105,7 @@ function quitter(){
 }
 .fermer:hover, .quitter:hover {
   transform: scale(1.2);
+  background-color: #6c157e;
 }
 
 

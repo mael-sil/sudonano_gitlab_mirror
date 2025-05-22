@@ -62,7 +62,7 @@ const selectBonus = (bonus: string) => {
   align-items: center;
   justify-content: center;
   gap: 0.1em;
-
+  white-space: nowrap;
   text-align: center;
   background-color: #974575;
   color: white;
