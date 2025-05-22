@@ -141,7 +141,7 @@ let currentProgress = 0;
 
        <div class="progress-container" >
       <div class="progress-bar" :style="{ width: gameStore.gameProgressPercentage + '%' }"></div>
-       <div class="emoji" :style="{ left: gameStore.gameProgressPercentage + '%' }">🚀</div>
+      <img height="35rem" width="35rem" src="/rocket.svg" class="emoji" :style="{ left: gameStore.gameProgressPercentage-0.6 + '%' }">
       </div>
 
 
