@@ -139,7 +139,7 @@ let currentProgress = 0;
     <div id="titre">
 
 
-       <div class="progress-container" >
+       <div class="progress-container" :class="{solo: gameStore.typeJeu === 'solo'}">
       <div class="progress-bar" :style="{ width: gameStore.gameProgressPercentage + '%' }"></div>
        <div class="emoji" :style="{ left: gameStore.gameProgressPercentage + '%' }">🚀</div>
       </div>
@@ -230,6 +230,10 @@ let currentProgress = 0;
   margin: 30px 0;
   width: 70%;
   max-width: 250vw;
+}
+.solo {
+  margin-left: 2.3vw;
+  width: 80%;
 }
 
 .progress-bar {

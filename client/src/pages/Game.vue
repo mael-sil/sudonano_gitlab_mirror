@@ -183,7 +183,7 @@ main{
 
 #global{
   display: flex;
-  justify-content: space-around;
+  justify-content: space-evenly;
   flex-wrap: wrap
 }
 
