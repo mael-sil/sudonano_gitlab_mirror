@@ -17,7 +17,11 @@
 <style scoped>
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity 0.3s ease-out;
+  transition: opacity 0.6s ease-out;
+  position: absolute; /* CLEF pour la superposition */
+  top: 0;
+  left: 0;
+  width: 100%;
 }
 
 .fade-enter-from,

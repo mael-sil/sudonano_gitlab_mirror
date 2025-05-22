@@ -78,8 +78,11 @@ main{
   border-radius: 1.5rem;
   box-shadow: 0 0 30px rgba(255, 0, 255, 0.6);
   padding: 1rem;
+  transition: all 0.8s ease;
 }
-
+.img1:hover, .img2:hover {
+  transform: scale(1.05);
+}
 .img2{
   grid-area: 1 / 1 / 2 / 2;
 }

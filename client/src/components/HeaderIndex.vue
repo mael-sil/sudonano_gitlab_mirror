@@ -70,11 +70,21 @@ p:first-of-type{
 
 
 .intro-text {
-  font-size: 1.3rem;
-  color: #e0e0e0;
+  font-size: 1.6rem;
+
   font-weight: bold;
   margin-top: 1rem;
   margin-bottom: 1.5rem;
+  animation: pulse 2s ease infinite alternate;
+}
+@keyframes pulse {
+  0% {
+    color: #e0e0e0;
+  }
+
+  100% {
+    color: #a565a5;
+  }
 }
 
 

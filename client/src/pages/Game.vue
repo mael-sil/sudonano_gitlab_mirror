@@ -214,6 +214,7 @@ main{
 }
 .abandonner:hover {
   transform: scale(1.2);
+  background-color: #6c157e;
 }
 .overlay {
   display: flex;
