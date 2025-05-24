@@ -6,7 +6,7 @@ import Game from '../pages/Game.vue'
 import { useSalonStore } from '@/stores/salonStore'
 import { useGameStore } from '@/stores/gameStore'
 import { disconnectSocket } from '@/services/socket'
-import About from '@/pages/About.vue'
+import About from '@/pages/AboutPage.vue'
 
 const routes = [
   { path: '/', component: Home },

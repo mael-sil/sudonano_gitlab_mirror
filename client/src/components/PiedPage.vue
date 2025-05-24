@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import { useRoute } from 'vue-router'
 
+const route = useRoute()
 </script>
 
 <template>
   <div class='pied'>
-    <div class="content">
+    <div class="content" :class="{hidden: route.path === '/game'}">
       <div class="element">
         <a href="https://forge.univ-lyon1.fr/sudonano/sudonano">
           <img src='/gitlab-logo-400.svg' alt="Gitlab">
@@ -16,7 +18,7 @@
         <font-awesome-icon :icon="['fab', 'creative-commons-by']" />
         <a href="https://www.flickr.com/photos/verborrea/53134950198/">Image de fond de Manolo Gómez (modifié)</a>
       </div>
-      <div class="element">
+      <div id="about" class="element">
         <RouterLink to="about">About</RouterLink>
       </div>
     </div>
@@ -24,6 +26,12 @@
 </template>
 
 <style scoped>
+
+hidden{
+  visibility: hidden;
+}
+
+
 svg{
   padding-right: 0.2rem;
 }
