@@ -10,9 +10,9 @@ import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 
 import { library } from '@fortawesome/fontawesome-svg-core'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { faCreativeCommons, faCreativeCommonsBy } from '@fortawesome/free-brands-svg-icons'
+import { faCreativeCommons, faCreativeCommonsBy, faLinkedin  } from '@fortawesome/free-brands-svg-icons'
 
-library.add(faCreativeCommons, faCreativeCommonsBy)
+library.add(faCreativeCommons, faCreativeCommonsBy, faLinkedin)
 
 const app = createApp(App)
 const pinia = createPinia()
