@@ -60,7 +60,7 @@ function listenQuit(){
       </div>
     </div>
     <div class="boutons">
-      <button class="begin" @click="choisirMulti">Commencer la partie</button>
+      <button class="begin" @click="choisirMulti" :disabled="joueurs.length<2">Commencer la partie</button>
       <button class="quit" @click="listenQuit">Fermer le salon</button>
     </div>
   </div>
@@ -94,6 +94,14 @@ function listenQuit(){
   justify-content: space-around;
   gap: 1.5rem;
 }
+
+button:disabled {
+  background-color: #ccc;
+  color: #666;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
 .begin, .quit {
   cursor: pointer;
   background-color: #974575;

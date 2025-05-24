@@ -71,6 +71,7 @@ button {
 
 button:hover {
   background-color: rgb(120, 52, 175);
+  border: 2px solid white;
  }
 
 
