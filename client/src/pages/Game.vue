@@ -162,10 +162,11 @@ const applyBonus = (bonusType: string) => {
       </div>
 
 
-    <div id="classement-container" v-if="gameStore.typeJeu === 'multi'">
+
+  </div>
+  <div id="classement-container" v-if="gameStore.typeJeu === 'multi'">
       <Classement  />
     </div>
-  </div>
   </main>
 
 
@@ -198,8 +199,11 @@ main{
 
 #classement-container{
   color: white;
-  width: 100vw;
-  padding: 2vh;
+  padding: 4rem 2rem;
+  display: flex;
+  justify-content: center;
+  flex-direction: row;
+  align-items: center;
 }
 
 .abandonner {
@@ -278,11 +282,7 @@ main{
         flex-direction: column-reverse;
     }
 
-    #classement-container {
-      order: -1;
-      margin-bottom: 1.5rem;
-      padding: 0;
-    }
+
 
 
 }

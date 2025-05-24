@@ -40,11 +40,10 @@ function getSuffix(index: number) {
 </template>
 <style scoped>
 #all{
-  border-radius: 3vw;
+  border-radius: 1rem;
   background-color: black;
   box-shadow: 0 0 30px rgba(255, 0, 255, 0.6);
   padding: 2vh;
-  margin-bottom: 2rem;
 }
 h2{
   color: white;
@@ -52,10 +51,13 @@ h2{
 
 }
 #classement{
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  display: flex;
+  flex-direction: row;
   gap: 1rem;
-  width: 100%;
+  width: fit-content;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
 }
 .participant{
   display: flex;
@@ -63,8 +65,8 @@ h2{
   align-items: center;
   justify-content: space-between;
   border-radius: 1rem;
-  width: 100%;
-  height: 100%;
+  width: 10rem;
+  height: auto;
 
 }
 #profil{
@@ -100,8 +102,8 @@ img{
 }
 .infos .nom {
   font-weight: bold;
-  white-space: nowrap;
   text-align: center;
+  word-break: break-all;
 }
 
 .score {
@@ -119,28 +121,8 @@ img{
 h2{
   text-align: center;
 }
-#all{
-  margin-top: 2rem;
-  margin-bottom: 0;
-}
 
-#classement{
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  flex-wrap: nowrap;
-  width: 100%;
-  gap: 0.5rem;
-}
-.participant {
-  flex: 1 1 0;
-  min-width: 0;
-  padding: 0.3rem;
 
-}
-#profil{
-  flex-direction: column;
-}
 
 .avatar{
   margin-right: 0;
@@ -154,25 +136,10 @@ h2{
 h2{
   text-align: center;
 }
-#all{
-  width: fit-content;
-  margin-bottom: 0;
-  padding: 0;
-  box-shadow: 0 0 10px rgba(255, 0, 255, 0.6);
-}
 
-#classement{
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  flex-wrap: nowrap;
-  width: 100vw;
 
-}
-.participant {
-  flex: 1 1 0;
-  padding: 0.2vh;
-  width: 100vw;
+.participant{
+  width: 5rem;
 }
 
 #profil{
