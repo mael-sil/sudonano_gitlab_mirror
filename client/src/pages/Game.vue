@@ -185,16 +185,14 @@ main{
 #global{
   display: flex;
   justify-content: space-evenly;
-  flex-wrap: wrap
+  flex-wrap: wrap;
+  align-items: center;
 }
 
 #clavier{
-  grid-column:3/4 ;
-  grid-row:1/3 ;
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 5.6rem;
 }
 
 #classement-container{

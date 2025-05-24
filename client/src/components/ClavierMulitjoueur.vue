@@ -90,9 +90,11 @@ function setNumber(chiffre: number) {
     background-color: #974575;
     margin: 0.5rem;
     transition: all 0.8s ease;
+    border: 2px solid transparent;
   }
   button:hover {
   background-color: rgb(120, 52, 175);
+  border: 2px solid white;
   }
 
 
@@ -114,7 +116,7 @@ function setNumber(chiffre: number) {
   text-align: center;
   background-color: #974575;
   color: white;
-  border: none;
+  border: 2px solid transparent; 
   padding: 8px 12px;
   font-size: 1rem;
   transition: all 0.3s ease;
@@ -134,34 +136,16 @@ function setNumber(chiffre: number) {
 
 
 
-  #boutons{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-  }
+
 
   #boutons button{
-    width: 50px;
-    height: 50px;
+    width: 4rem;
+    height: 4rem;
     font-size: 0.9rem;
     padding: 1rem;
   }
 
-  .ligne1  {
-    display: flex;
-    gap: 0.5rem;
-    justify-content: center;
-    position: relative;
-  }
 
-
-  .ligne2 {
-    display: grid;
-    grid-template-columns: repeat(5, auto);
-    gap: 0.5rem;
-    justify-content: center;
-  }
 
 }
 
