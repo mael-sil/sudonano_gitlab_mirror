@@ -130,6 +130,7 @@ watch(
   <main class="dashboard-container">
 
     <header>
+      <button class="pub"> Découvrez aussi <img src="/mcd.png" id="mcd" alt="log de mot compte double"></button>
       <button class="deco" @click="logout"> Se déconnecter</button>
     </header>
 
@@ -188,7 +189,7 @@ watch(
   transition: all 0.5s ease;
 }
 
-.deco {
+.deco, .pub {
   cursor: pointer;
   background-color: black;
   color: white;
@@ -197,10 +198,33 @@ watch(
   height: 3rem;
   font-size: 1.2rem;
   transition: all 0.5s ease;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+
 }
+.deco{
+  margin-right: 1rem;
+  margin-left: 0.5rem;
+
+}
+
+
 .deco:hover{
   background-color: #6c157e;
   transform: scale(1.1);
+}
+
+.pub{
+  margin-left: 1rem;
+  margin-right: 0.5rem;
+  padding: 0.5rem 1rem
+}
+
+.pub:hover{
+  background-color: #6c157e;
+  transform: scale(1.06);
 }
 .dashboard-container {
   display: flex;
@@ -225,8 +249,7 @@ watch(
 header{
   display: flex;
   width: 100%;
-  justify-content: flex-end;
-  margin-right: 5vh;
+  justify-content: space-between;
 
 }
 
@@ -240,14 +263,27 @@ header{
     .perso{
       align-items: center;
     }
-    .deco {
+    .deco, .pub {
       align-items: center;
       padding-left: 20px;
       padding-right: 20px;
       height: auto;
+      flex-direction: column;
+      font-size: 1rem;
     }
+
+    #mcd {
+    height: 1.5rem;
+}
 
 
   }
+
+
+#mcd {
+    max-width: 100%;
+    height: 2.5rem;
+    object-fit: contain;
+}
 </style>
 
