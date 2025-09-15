@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
+import { API_CONFIG } from '@/config/api';
 
 const router = useRouter();
 
@@ -14,11 +15,12 @@ function listenLogin(event: Event): void{
   console.log(formData)
 
 
-  fetch('https://localhost:3000/auth/login', {
+  fetch(`${API_CONFIG.BASE_URL}/auth/login`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
       },
+      credentials: 'include',
       body: JSON.stringify({
         username: formData.get('username'),
         password: formData.get('password')

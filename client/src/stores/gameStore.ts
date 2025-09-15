@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia';
+import { API_CONFIG } from '@/config/api';
 import {
   stringToGrid,
   isMoveCorrect,
@@ -125,7 +126,7 @@ export const useGameStore = defineStore('game', {
       if (this.typeJeu === 'solo'){
       try {
 
-        const apiUrl = 'https://localhost:3000/api/sudoku';
+        const apiUrl = `${API_CONFIG.BASE_URL}/api/sudoku`;
         const response = await fetch(apiUrl, { method: 'GET' });
         if (!response.ok) {
           throw new Error(`Erreur HTTP: ${response.status}`);

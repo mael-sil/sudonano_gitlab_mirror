@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
+import { API_CONFIG } from '@/config/api';
 
 const router = useRouter();
 
@@ -26,11 +27,12 @@ function listenRegister(event: Event): void {
 
 
 
-  fetch('https://localhost:3000/auth/register', {
+  fetch(`${API_CONFIG.BASE_URL}/auth/register`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json'
     },
+    credentials: 'include',
     body: JSON.stringify({
       mail: formData.get('mail'),
       username: formData.get('username'),

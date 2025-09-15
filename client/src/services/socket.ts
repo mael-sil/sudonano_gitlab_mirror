@@ -1,5 +1,6 @@
 import { io, Socket } from 'socket.io-client'
 import type { Player } from '@/models/player'
+import { API_CONFIG } from '@/config/api'
 
 let socket: Socket | null = null
 
@@ -29,7 +30,7 @@ export function connectSocket(): Socket {
   if (!socket) {
     console.log('Connecting with username:', salonStore.pseudoLocal)
 
-    socket = io('https://localhost:3000', {
+    socket = io(API_CONFIG.SOCKET_URL, {
       secure: true,
       rejectUnauthorized: false, // pour dev si cert auto-signé
       auth: {

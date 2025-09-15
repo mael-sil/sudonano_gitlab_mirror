@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory } from 'vue-router'
 import Home from '../pages/Home.vue'
 import Authentification from '../pages/Authentification.vue'
 import Dashboard from '../pages/Dashboard.vue'
@@ -6,6 +6,7 @@ import Game from '../pages/Game.vue'
 import { useSalonStore } from '@/stores/salonStore'
 import { useGameStore } from '@/stores/gameStore'
 import { disconnectSocket } from '@/services/socket'
+import { API_CONFIG } from '@/config/api'
 import About from '@/pages/AboutPage.vue'
 
 const routes = [
@@ -23,7 +24,7 @@ const routes = [
 ]
 
 const router = createRouter({
-  history: createWebHistory(),
+  history: createWebHashHistory(),
   routes,
 })
 
@@ -57,12 +58,14 @@ router.beforeEach((to, from, next) => {
     }
   } else {
     console.log("verify token",token)
-    fetch('https://localhost:3000/auth/verify-token', {
+    fetch(`${API_CONFIG.BASE_URL}/auth/verify-token`, {
       method: 'POST',
+      credentials: 'include',
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${token}`,
       },
+
     })
       .then(function (response) {
         if (response.ok) {

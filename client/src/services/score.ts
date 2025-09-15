@@ -1,8 +1,9 @@
 import axios, { type AxiosInstance } from 'axios'
 import type { Result } from '@/models/result';
+import { getScoreUrl } from '@/config/api';
 
 const apiClient: AxiosInstance = axios.create({
-  baseURL: 'https://localhost:3000/score',
+  baseURL: getScoreUrl(),
   headers: { Accept: 'application/json' },
 })
 
